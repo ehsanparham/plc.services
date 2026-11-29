@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.29">
-<meta name="app-display-version" content="1.2.114">
+<meta name="app-version" content="1.9.30">
+<meta name="app-display-version" content="1.2.115">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -967,7 +967,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.114</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.115</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -975,7 +975,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="irow"><label class="fl" for="inArea">ناحیه</label><input class="in" id="inArea" autocomplete="off"><label class="fl" for="inDate">تاریخ</label><input class="in" id="inDate" placeholder="مثال: 1405/07/20" inputmode="text" dir="ltr"></div>
   <div class="supshow" id="inSupShow"></div>
   <button class="btn go" type="submit">ورود به سامانه</button>
-</form><button class="btn" type="button" id="infoReport">Report</button></section>
+</form></section>
 
 <header class="bar">
   <div class="bar-top">
@@ -995,7 +995,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.114</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.115</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2475,7 +2475,7 @@ function htmlToJpg(wrap, w, h, host){
   });
 }
 function makeFreqImage(fr, titles){   // the same table as the Excel file (Freq_Report): same columns, order, widths, header colour and borders
-  var fw = [6,18,16,9,10,8,8,36,36], heads = ['ردیف','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX','مقادیر Transmitter','مقادیر Receiver'];
+  var fw = [6,18,16,9,10,8,8], heads = ['ردیف','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX'];
   var px = fw.map(function(c){ return Math.round(c * 7 + 5); }), w = px.reduce(function(a,b){ return a + b; }, 0);
   function esc2(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var bd = 'border:1px solid #999;', cell = 'box-sizing:border-box;padding:2px 4px;text-align:center;vertical-align:middle;white-space:pre-wrap;word-break:break-word;font:14.67px/20px Calibri,Carlito,Arial,sans-serif;' + bd;
@@ -2484,7 +2484,7 @@ function makeFreqImage(fr, titles){   // the same table as the Excel file (Freq_
   h += '<div style="height:20px"></div><table dir="rtl" style="border-collapse:collapse;table-layout:fixed;width:' + w + 'px"><colgroup>' + px.map(function(p){ return '<col style="width:' + p + 'px">'; }).join('') + '</colgroup><thead><tr>' +
     heads.map(function(t){ return '<th style="' + cell + 'background:#D9E8F5;font-weight:bold;height:20px">' + esc2(t) + '</th>'; }).join('') + '</tr></thead><tbody>';
   fr.forEach(function(o,i){
-    var vs = [String(i+1), o.post, o.line, o.num, o.dev, o.tx, o.rx, o.txv, o.rxv];
+    var vs = [String(i+1), o.post, o.line, o.num, o.dev, o.tx, o.rx];
     h += '<tr>' + vs.map(function(v, ci){ return '<td style="' + cell + (ci >= 5 ? 'direction:ltr;unicode-bidi:plaintext;' : '') + '">' + esc2(v) + '</td>'; }).join('') + '</tr>';
   });
   h += '</tbody></table><div style="height:12px"></div></div>';
@@ -3326,7 +3326,7 @@ function renderFreqPg(page, hd){
     fr.forEach(function(o,i){ h += '<tr><td>' + (i+1) + '</td><td>' + esc(o.post || '—') + '</td><td>' + esc(o.line || '—') + '</td><td>' + esc(o.num || '—') + '</td><td dir="ltr">' + esc(o.tx || '—') + '</td><td dir="ltr">' + esc(o.rx || '—') + '</td><td>' + esc(o.ch || '—') + '</td><td>' + esc(o.dev || o.form) + '</td><td>' + esc(o.date) + '</td></tr>'; });
     h += '</tbody></table></div>';
   }
-  h += '<div class="row2"><button class="btn sec" id="frClose">‹ بازگشت به Report</button>' + (fr.length ? '<button class="btn sec" id="frImg">🖼 نمایش تصویر فرکانس ها</button><button class="btn pri" id="frXls">⬇ خروجی Excel</button>' : '') + '</div>';
+  h += '<div class="row2">' + (fr.length ? '<button class="btn sec" id="frImg">🖼 نمایش خروجی تصویر</button><button class="btn pri" id="frXls">⬇ خروجی اکسل</button>' : '') + '<button class="btn sec" id="frClose">‹ بازگشت به Report</button></div>';
   card.innerHTML = h;
   $('frClose').onclick = pgBack;
   if (fr.length){ $('frXls').onclick = function(){ exportFreqXlsx(); }; $('frImg').onclick = function(){ showFreqImage(); }; }
@@ -3338,15 +3338,15 @@ function exportFreqXlsx(){
   function dstr(k){ var s = String(k); return s.length === 8 ? s.slice(0,4)+'/'+s.slice(4,6)+'/'+s.slice(6) : '—'; }
   var dFrom = FILT.from.trim() ? faDigits(FILT.from.trim()) : dstr(mn), dTo = FILT.to.trim() ? faDigits(FILT.to.trim()) : dstr(mx);
   var titles = ['شرکت تعمیرات نیروی برق فارس', 'بانک فرکانس TX/RX ایستگاه‌ها'];
-  var r1 = [['ردیف','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX','مقادیر Transmitter','مقادیر Receiver']].concat(fr.map(function(o,i){ return [String(i+1), o.post, o.line, o.num, o.dev, o.tx, o.rx, o.txv, o.rxv]; }));
+  var r1 = [['ردیف','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX']].concat(fr.map(function(o,i){ return [String(i+1), o.post, o.line, o.num, o.dev, o.tx, o.rx]; }));
   var z = new JSZip();
   z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
   z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
   z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="فرکانس TX-RX" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'فرکانس TX-RX\'!$4:$4</definedName></definedNames></workbook>');
   z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
   z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9E8F5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF999999"/></left><right style="thin"><color rgb="FF999999"/></right><top style="thin"><color rgb="FF999999"/></top><bottom style="thin"><color rgb="FF999999"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs></styleSheet>');
-  var fw = [6,18,16,9,10,8,8,36,36], fx = sheetXml(r1, fw, titles), hr0 = titles.length + 2;
-  r1.forEach(function(r, ri){ if (ri === 0) return; var ln = 1; [7, 8].forEach(function(ci){ var c = 0; String(r[ci] || '').split('\n').forEach(function(t){ c += Math.max(1, Math.ceil(t.length / (fw[ci] * 0.95))); }); ln = Math.max(ln, c); });
+  var fw = [6,18,16,9,10,8,8], fx = sheetXml(r1, fw, titles), hr0 = titles.length + 2;
+  r1.forEach(function(r, ri){ if (ri === 0) return; var ln = 1; [4].forEach(function(ci){ var c = 0; String(r[ci] || '').split('\n').forEach(function(t){ c += Math.max(1, Math.ceil(t.length / (fw[ci] * 0.95))); }); ln = Math.max(ln, c); });
     if (ln > 1) fx = fx.replace('<row r="' + (hr0 + ri) + '">', '<row r="' + (hr0 + ri) + '" ht="' + (15 * ln + 3) + '" customHeight="1">'); });
   z.file('xl/worksheets/sheet1.xml', fx);
   var nm = 'Freq_Bank_' + dayStamp() + '.xlsx';
@@ -3587,7 +3587,7 @@ function refreshHeader(){
   $('hdrMeta').textContent = '\u200F - تاریخ: ' + (info.date || '—');
 }
 function enterInfo(){
-  clearTimeout(showWelcome._t); $('welcome').classList.remove('show'); $('welcome').classList.remove('out'); $('infoReport').style.display = can('rep_view') ? '' : 'none';
+  clearTimeout(showWelcome._t); $('welcome').classList.remove('show'); $('welcome').classList.remove('out'); 
   $('inSup').value = info.sup || DEFAULT_SUP;
   $('inDate').value = info.date || jalaliToday();
   $('inArea').value = (state.vals.plc && state.vals.plc.E10) || ''; showInSup();
@@ -3622,7 +3622,7 @@ function infoGo(toRep){
   infoOpen();
 }
 $('infoForm').addEventListener('submit', function(e){ e.preventDefault(); infoGo(false); });
-$('infoReport').addEventListener('click', function(){ infoGo(true); });
+
 $('hdrMeta').addEventListener('click', enterInfo);
 function showInSup(){ var sp = supFor($('inArea').value); $('inSupShow').textContent = sp ? 'ناظر ناحیه: ' + sp : ''; }
 makeCombo($('inArea'), {opts:AREAS, strict:true}, function(){ showInSup(); });
@@ -4079,6 +4079,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.30', d:'1.2.115', items:[{adm:'بانک فرکانس: مقادیر Transmitter و Receiver از خروجی Excel و تصویر هم حذف شد؛ ترتیب دکمه ها: نمایش خروجی تصویر، خروجی اکسل، بازگشت به Report. دکمه ی Report صفحه ی اول حذف شد.', usr:''}]},
     {v:'1.9.29', d:'1.2.114', items:[{adm:'بانک فرکانس: ستون های «مقادیر Transmitter» و «مقادیر Receiver» از لیست نمایشی حذف شد (در خروجی Excel و تصویر باقی است). لوگوی بالای صفحه فقط خود لوگو (بدون نام شرکت) و بزرگتر شد.', usr:''}]},
     {v:'1.9.28', d:'1.2.113', items:[{adm:'لوگوی بالای صفحه ی برنامه بدون کادر و پس زمینه ی سفید (شفاف) و خود لوگو سفید شد (در تم روشن Minimal لوگو تیره می ماند).', usr:''}]},
     {v:'1.9.27', d:'1.2.112', items:[{adm:'برگه های مأموریت (رو و پشت) مطابق فایل های ورد جدید: لوگوی جدید در رو، حذف لوگو از پشت برگه، افزودن «از» در تاریخ شروع.', usr:''}]},
