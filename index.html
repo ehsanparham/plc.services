@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.35">
-<meta name="app-display-version" content="1.2.120">
+<meta name="app-version" content="1.9.36">
+<meta name="app-display-version" content="1.2.121">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -970,7 +970,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.120</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.121</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -998,7 +998,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.120</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.121</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4028,6 +4028,75 @@ function stnCoord(t){   // 'lat,lon' (Persian digits / Arabic comma allowed) -> 
   return m[1] + ',' + m[2];
 }
 function stnSave(){ try { localStorage.setItem(STN_KEY, JSON.stringify(STN)); } catch(e){} }
+// navigation app chooser: the user picks Google Maps / Neshan / Balad / Waze / the phone's own app
+function stnNavChoose(r){
+  var p = r.c.split(','), la = p[0], lo = p[1], isAnd = /Android/i.test(navigator.userAgent || '');
+  var apps = [
+    ['Google Maps', 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo + '&travelmode=driving'],
+    ['نشان (Neshan)', 'https://neshan.org/maps/@' + la + ',' + lo + ',17.0z'],
+    ['بلد (Balad)', 'https://balad.ir/location?latitude=' + la + '&longitude=' + lo + '&zoom=17'],
+    ['Waze', 'https://waze.com/ul?ll=' + la + ',' + lo + '&navigate=yes']
+  ];
+  if (isAnd) apps.push(['برنامه های نصب شده روی گوشی', 'geo:' + la + ',' + lo + '?q=' + la + ',' + lo + '(' + encodeURIComponent(r.p) + ')']);
+  var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(5,15,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
+  var bx = document.createElement('div'); bx.style.cssText = 'background:#fff;color:#12326e;border-radius:18px;padding:18px 18px 14px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)';
+  var tt = document.createElement('div'); tt.style.cssText = 'font-weight:800;font-size:17px;margin-bottom:4px'; tt.textContent = 'مسیریابی با کدام برنامه؟';
+  var sb = document.createElement('div'); sb.style.cssText = 'font-size:13px;opacity:.7;margin-bottom:12px'; sb.textContent = 'پست ' + r.p; bx.appendChild(tt); bx.appendChild(sb);
+  apps.forEach(function(a){ var b = document.createElement('button'); b.type = 'button'; b.className = 'btn pri'; b.textContent = a[0]; b.style.cssText = 'width:100%;margin-bottom:8px'; b.onclick = function(){ document.body.removeChild(ov); if (a[1].indexOf('geo:') === 0) location.href = a[1]; else window.open(a[1], '_blank', 'noopener'); }; bx.appendChild(b); });
+  var cn = document.createElement('button'); cn.type = 'button'; cn.className = 'btn sec'; cn.textContent = 'انصراف'; cn.style.cssText = 'width:100%'; cn.onclick = function(){ document.body.removeChild(ov); }; bx.appendChild(cn);
+  ov.appendChild(bx); ov.addEventListener('click', function(e){ if (e.target === ov) document.body.removeChild(ov); }); document.body.appendChild(ov);
+}
+// map picker (OpenStreetMap tiles, needs internet only for the map pictures): drag the map under the centre pin, then confirm
+function stnPickMap(startC, done){
+  var la = 29.6, lo = 52.5, z = 8, m = startC && String(startC).match(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/);
+  if (m){ la = parseFloat(m[1]); lo = parseFloat(m[2]); z = 15; }
+  var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#0b1d44;display:flex;flex-direction:column;direction:rtl';
+  var top = document.createElement('div'); top.style.cssText = 'padding:10px 14px;color:#fff;font-weight:800;text-align:center;font-size:15px'; top.textContent = 'محل ایستگاه را زیر نشانه ی وسط نقشه قرار دهید'; ov.appendChild(top);
+  var mp = document.createElement('div'); mp.style.cssText = 'position:relative;flex:1;overflow:hidden;background:#dfe6ee;touch-action:none;cursor:grab;direction:ltr'; ov.appendChild(mp);
+  var pin = document.createElement('div'); pin.textContent = '📍'; pin.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);font-size:34px;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))'; mp.appendChild(pin);
+  var dot = document.createElement('div'); dot.style.cssText = 'position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#e11;z-index:5;pointer-events:none'; mp.appendChild(dot);
+  var at = document.createElement('div'); at.textContent = '© OpenStreetMap'; at.style.cssText = 'position:absolute;right:6px;bottom:4px;font-size:11px;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:4px;z-index:6;pointer-events:none'; mp.appendChild(at);
+  var zb = document.createElement('div'); zb.style.cssText = 'position:absolute;left:10px;top:10px;z-index:7;display:flex;flex-direction:column;gap:6px';
+  var mkz = function(t, fn){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.cssText = 'width:42px;height:42px;border-radius:10px;border:0;background:#fff;color:#12326e;font-size:22px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer'; b.onclick = fn; zb.appendChild(b); return b; };
+  mp.appendChild(zb);
+  var tiles = {};
+  function x2(l, zz){ return (l + 180) / 360 * Math.pow(2, zz) * 256; }
+  function y2(a, zz){ var s = Math.sin(a * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * Math.pow(2, zz) * 256; }
+  function px2lo(x, zz){ return x / (Math.pow(2, zz) * 256) * 360 - 180; }
+  function py2la(y, zz){ var n = Math.PI - 2 * Math.PI * y / (Math.pow(2, zz) * 256); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); }
+  function draw(){
+    var w = mp.clientWidth, h = mp.clientHeight, cx = x2(lo, z), cy = y2(la, z), n = Math.pow(2, z);
+    var x0 = Math.floor((cx - w / 2) / 256), x1 = Math.floor((cx + w / 2) / 256), y0 = Math.max(0, Math.floor((cy - h / 2) / 256)), y1 = Math.min(n - 1, Math.floor((cy + h / 2) / 256)), keep = {};
+    for (var tx = x0; tx <= x1; tx++) for (var ty = y0; ty <= y1; ty++){
+      var key = z + '/' + tx + '/' + ty; keep[key] = 1; var im = tiles[key];
+      if (!im){ im = document.createElement('img'); im.draggable = false; im.alt = ''; im.style.cssText = 'position:absolute;width:256px;height:256px;max-width:none;user-select:none'; im.src = 'https://tile.openstreetmap.org/' + z + '/' + (((tx % n) + n) % n) + '/' + ty + '.png'; tiles[key] = im; mp.insertBefore(im, pin); }
+      im.style.left = Math.round(tx * 256 - cx + w / 2) + 'px'; im.style.top = Math.round(ty * 256 - cy + h / 2) + 'px';
+    }
+    Object.keys(tiles).forEach(function(kk){ if (!keep[kk]){ mp.removeChild(tiles[kk]); delete tiles[kk]; } });
+    info.textContent = la.toFixed(6) + ' , ' + lo.toFixed(6);
+  }
+  function setZ(nz){ nz = Math.max(4, Math.min(19, nz)); if (nz === z) return; Object.keys(tiles).forEach(function(kk){ mp.removeChild(tiles[kk]); delete tiles[kk]; }); z = nz; draw(); }
+  mkz('+', function(){ setZ(z + 1); }); mkz('−', function(){ setZ(z - 1); });
+  mkz('◎', function(){ if (!navigator.geolocation){ toast('GPS در این دستگاه موجود نیست'); return; } toast('در حال یافتن موقعیت شما...'); navigator.geolocation.getCurrentPosition(function(p){ la = p.coords.latitude; lo = p.coords.longitude; if (z < 15) setZ(16); else draw(); }, function(){ toast('دریافت موقعیت ممکن نشد (اجازه ی GPS را بررسی کنید)'); }, {enableHighAccuracy: true, timeout: 15000}); }).title = 'موقعیت فعلی من';
+  var ptr = {}, lastD = 0, lastW = 0;
+  mp.addEventListener('pointerdown', function(e){ if (e.target.tagName === 'BUTTON') return; ptr[e.pointerId] = {x: e.clientX, y: e.clientY}; try { mp.setPointerCapture(e.pointerId); } catch(_){} lastD = 0; mp.style.cursor = 'grabbing'; });
+  mp.addEventListener('pointermove', function(e){
+    var p = ptr[e.pointerId]; if (!p) return; var ids = Object.keys(ptr);
+    if (ids.length === 2){ var a = ptr[ids[0]], b = ptr[ids[1]]; ptr[e.pointerId] = {x: e.clientX, y: e.clientY}; a = ptr[ids[0]]; b = ptr[ids[1]]; var d = Math.hypot(a.x - b.x, a.y - b.y); if (!lastD) lastD = d; if (d > lastD * 1.6){ setZ(z + 1); lastD = d; } else if (d < lastD / 1.6){ setZ(z - 1); lastD = d; } return; }
+    var dx = e.clientX - p.x, dy = e.clientY - p.y; ptr[e.pointerId] = {x: e.clientX, y: e.clientY};
+    var cx = x2(lo, z) - dx, cy = y2(la, z) - dy; lo = px2lo(cx, z); la = Math.max(-85, Math.min(85, py2la(cy, z))); draw();
+  });
+  var up = function(e){ delete ptr[e.pointerId]; lastD = 0; mp.style.cursor = 'grab'; };
+  mp.addEventListener('pointerup', up); mp.addEventListener('pointercancel', up);
+  mp.addEventListener('wheel', function(e){ e.preventDefault(); var t = Date.now(); if (t - lastW < 250) return; lastW = t; setZ(z + (e.deltaY < 0 ? 1 : -1)); }, {passive: false});
+  mp.addEventListener('dblclick', function(){ setZ(z + 1); });
+  var bt = document.createElement('div'); bt.style.cssText = 'padding:10px 14px 14px;text-align:center'; ov.appendChild(bt);
+  var info = document.createElement('div'); info.style.cssText = 'color:#fff;font-size:14px;margin-bottom:8px;direction:ltr;font-weight:700'; bt.appendChild(info);
+  var row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;justify-content:center'; bt.appendChild(row);
+  var ok = document.createElement('button'), no = document.createElement('button'); ok.type = no.type = 'button'; ok.className = 'btn pri'; no.className = 'btn sec'; ok.textContent = '✅ تأیید این موقعیت'; no.textContent = 'انصراف'; ok.style.flex = '2'; no.style.flex = '1'; no.style.background = 'rgba(255,255,255,.92)'; no.style.color = '#12326e'; row.appendChild(ok); row.appendChild(no);
+  ok.onclick = function(){ document.body.removeChild(ov); done(la.toFixed(6) + ',' + lo.toFixed(6)); }; no.onclick = function(){ document.body.removeChild(ov); };
+  document.body.appendChild(ov); setTimeout(draw, 30); window.addEventListener('resize', draw);
+}
 function renderStn(page, h){
   stnLoad(); h.textContent = 'Station Location';
   var isAdm = !!(session && session.admin), q = '', editId = null;
@@ -4043,6 +4112,8 @@ function renderStn(page, h){
     mkf('a','ناحیه','select',[''].concat(AREAS)); mkf('p','نام پست','input'); mkf('v','ولتاژ (کیلوولت)','select',['','400','230','132','66']); mkf('c','مختصات (عرض , طول)','input',null,true); mkf('u','لینک لوکیشن - اختیاری (نشان / Google Maps)','input',null,true);
     var bar = el('div','mambar two'); fcard.appendChild(bar);
     var okB = el('button','btn pri'), clB = el('button','btn sec'); okB.type = clB.type = 'button'; okB.textContent = '✅ ثبت ایستگاه'; clB.textContent = 'پاک کردن فرم'; bar.appendChild(okB); bar.appendChild(clB);
+    var pk = el('button','btn sec'); pk.type = 'button'; pk.textContent = '🗺 انتخاب لوکیشن از روی نقشه'; pk.style.cssText = 'display:block;margin:0 auto 10px;width:min(420px,100%)'; fcard.insertBefore(pk, bar);
+    pk.addEventListener('click', function(){ stnPickMap(stnCoord(fields.c.value), function(c){ fields.c.value = c; nt.textContent = 'مختصات از روی نقشه انتخاب شد؛ ایستگاه را ثبت کنید'; }); });
     var nt = el('div','mhint'); nt.style.textAlign = 'center'; fcard.appendChild(nt);
     var loadF = function(r){ fields.a.value = r ? r.a : ''; fields.p.value = r ? r.p : ''; fields.v.value = r ? (r.v || '') : ''; fields.c.value = r ? (r.c || '') : ''; fields.u.value = r ? (r.u || '') : ''; };
     clB.addEventListener('click', function(){ editId = null; okB.textContent = '✅ ثبت ایستگاه'; loadF(null); nt.textContent = ''; });
@@ -4080,7 +4151,7 @@ function renderStn(page, h){
       var cpy = function(t){ return function(){ var done = function(){ toast('کپی شد'); }; try { navigator.clipboard.writeText(t).then(done, function(){ prompt('کپی کنید:', t); }); } catch(e){ prompt('کپی کنید:', t); } }; };
       if (r.c){
         mk('📍 نمایش روی نقشه', 'pri', function(){ window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.c), '_blank', 'noopener'); });
-        mk('🧭 مسیریابی', 'pri', function(){ window.open('https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(r.c), '_blank', 'noopener'); });
+        mk('🧭 مسیریابی', 'pri', function(){ stnNavChoose(r); });
         if (r.u) mk('🔗 نشان / لینک', 'sec', function(){ window.open(r.u, '_blank', 'noopener'); });
         mk('کپی مختصات', 'sec', cpy(r.c));
       } else {
@@ -4172,6 +4243,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.36', d:'1.2.121', items:[{adm:'Station Location: دکمه ی مسیریابی پنجره ی انتخاب برنامه (Google Maps، نشان، بلد، Waze و برنامه های گوشی) را نشان می دهد. ثبت لوکیشن از روی نقشه (کشیدن نقشه زیر نشانه، زوم، موقعیت فعلی GPS). مختصات و لینک ایستگاه ها در فایل پشتیبان ذخیره و بازیابی می شود.', usr:''}]},
     {v:'1.9.35', d:'1.2.120', items:[{adm:'Station Location: ثبت مختصات (عرض , طول) برای هر ایستگاه؛ دکمه های نمایش روی نقشه، مسیریابی (Google Maps) و کپی مختصات؛ لینک نشان اختیاری شد. مختصات پست 66 کیلوولت سپیدان ثبت شد.', usr:''}]},
     {v:'1.9.34', d:'1.2.119', items:[{adm:'منوی اصلی سطر چهارم: گزینه ی Station Location (ویژه ی ادمین؛ برای کاربران دیگر از منوی دسترسی قابل فعال شدن است). فهرست ایستگاه ها با لینک لوکیشن، دکمه ی نمایش روی نقشه، کپی لینک، افزودن/ویرایش/حذف (ادمین) و پشتیبان گیری. نمونه: پست 66 کیلوولت سپیدان.', usr:''}]},
     {v:'1.9.33', d:'1.2.118', items:[{adm:'شماره تلفن مستقیم نیروگاه گناوه (07733559752) به دفترچه تلفن اضافه شد.', usr:'شماره تلفن مستقیم نیروگاه گناوه به دفترچه تلفن اضافه شد.'}]},
