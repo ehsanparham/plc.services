@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.38">
-<meta name="app-display-version" content="1.2.123">
+<meta name="app-version" content="1.9.43">
+<meta name="app-display-version" content="1.2.128">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -596,12 +596,13 @@ body[data-repmain="1"] #btnSaveAll{display:inline-flex !important}
   .actions>#btnMenu{order:4;flex:0 0 100px !important;width:100px !important;min-width:0}
   .actions>#btnSaveAll{order:5}
 }
-.drwov{position:fixed;inset:0;z-index:99990;visibility:hidden;transition:visibility 0s .3s}
+.drwov{position:fixed;inset:0;z-index:99990;visibility:hidden;transition:visibility 0s .2s}
 .drwov.open{visibility:visible;transition-delay:0s}
-.drwdim{position:absolute;inset:0;background:rgba(2,8,27,.62);opacity:0;transition:opacity .28s}
+.drwdim{position:absolute;inset:0;background:rgba(2,8,27,.62);opacity:0;transition:opacity .2s linear;will-change:opacity}
 .drwov.open .drwdim{opacity:1}
-.drwp{position:absolute;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,#123478,#0a1a40);color:#fff;padding:14px 10px 24px;overflow-y:auto;border-radius:22px 0 0 22px;box-shadow:-10px 0 30px rgba(0,0,0,.55);direction:rtl}
-.drwov.open .drwp{transform:none}
+.drwp{position:absolute;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translate3d(104%,0,0);transition:transform .2s cubic-bezier(.25,.9,.3,1);will-change:transform;backface-visibility:hidden;background:linear-gradient(180deg,#123478,#0a1a40);color:#fff;padding:14px 10px 24px;overflow-y:auto;border-radius:22px 0 0 22px;box-shadow:-10px 0 30px rgba(0,0,0,.55);direction:rtl}
+.drwov.open .drwp{transform:translate3d(0,0,0)}
+.drwov:not(.open) .drwp{transition-timing-function:cubic-bezier(.4,0,1,1)}
 .drwh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800;font-size:17px}
 .drwx{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}
 .drwsec{font-size:12px;opacity:.65;margin:14px 8px 4px}
@@ -610,6 +611,9 @@ body[data-repmain="1"] #btnSaveAll{display:inline-flex !important}
 .dri.on{background:rgba(255,255,255,.2);box-shadow:inset -3px 0 0 #7fb2ff}
 .dri .di{width:24px;text-align:center;font-size:18px}.dri .dt{flex:1;unicode-bidi:plaintext}.dri .dc{opacity:.7;font-size:12px}
 .dri.sub{padding-right:46px;font-size:14px}
+.dri.ltr{direction:ltr;text-align:left}.dri.ltr .dt{unicode-bidi:normal}
+.dri .bl{height:22px;max-width:76px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 6px;margin-left:auto;flex:0 0 auto}
+.dri.ltr .dt{flex:0 1 auto}
 
 body[data-report="1"] .savewrap,body[data-report="1"] #btnClear,body[data-report="1"] .hint{display:none}
 @media (max-width:640px){
@@ -993,7 +997,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.123</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.128</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1021,7 +1025,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.123</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.128</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1202,7 +1206,7 @@ function fontCss(c){
   return 'font-family:'+fontStack(c.font)+';font-size:'+px(c.sz).toFixed(2)+'px;'+(c.b?'font-weight:700;':'')+(c.i?'font-style:italic;':'')+(c.color?'color:'+c.color+';':'');
 }
 
-function render(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || (state.pg === 'mam' && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view'))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'freq' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
+function render(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view'))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
 function renderClassic(o){
   o = o || {};
   var sh = o.sh || SHEETS[state.active], vals = o.vals || state.vals[sh.key], rtl = !!sh.rtl;
@@ -2136,7 +2140,9 @@ function renderPhone(){
 }
 
 // ---------- hamburger drawer (built from the real tab buttons so every permission rule stays in one place)
-var DR_ICON = {PLC:'📋', LMU:'📡', SELTA:'📻', ABB:'🔧', DiMAT:'🛰️'}, DR_OPEN_STN = false;
+var DR_ICON = {PLC:'📋', LMU:'📡', SELTA:'📻', ABB:'🔧', DiMAT:'🛰️'}, DR_OPEN = {};
+var MAM_EDIT = null;
+function goMam(k){ if (state.pg !== k){ MAM_EDIT = null; state.pg = k; state.report = true; state.search = false; state.phone = false; state.daily = false; render(); fadeStage(); $('desk').scrollTop = 0; } }
 function drwOpen(){ var o = $('drw'); if (o) o.classList.add('open'); }
 function drwClose(){ var o = $('drw'); if (o) o.classList.remove('open'); }
 function goStn(key){ if (state.pg !== key){ STN_EDIT = null; state.pg = key; state.tps = ''; state.report = false; state.search = false; state.phone = false; state.daily = false; render(); fadeStage(); $('desk').scrollTop = 0; } }
@@ -2146,30 +2152,52 @@ function buildDrawer(nav){
   var p = $('drwp'); p.innerHTML = '';
   var hd = el('div','drwh'), tt = el('span'), xb = el('button','drwx'); tt.textContent = 'منو'; xb.type = 'button'; xb.textContent = '✕'; xb.setAttribute('aria-label','بستن'); xb.addEventListener('click', drwClose); hd.appendChild(tt); hd.appendChild(xb); p.appendChild(hd);
   var btns = [].slice.call(nav.children).filter(function(t){ return t.tagName === 'BUTTON'; });
-  var forms = btns.filter(function(t){ return /\b(r1|r2)\b/.test(t.className); }), rep = btns.filter(function(t){ return /\brp\b/.test(t.className); }), info = btns.filter(function(t){ return /\b(r3|r3h)\b/.test(t.className); });
-  function item(t, parent){
-    var txt = t.textContent, ic = '', m = txt.match(/^([^\sA-Za-z0-9؀-ۿ]+)\s+(.*)$/);
-    if (m){ ic = m[1]; txt = m[2]; } else { var k2 = txt.match(/^(PLC|LMU|SELTA|ABB|DiMAT)/); ic = k2 ? DR_ICON[k2[1]] : '•'; }
-    var b = el('button','dri' + (t.classList.contains('on') ? ' on' : '')); b.type = 'button';
-    var i1 = el('span','di'), t1 = el('span','dt'); i1.textContent = ic; t1.textContent = txt; b.appendChild(i1); b.appendChild(t1);
-    b.addEventListener('click', function(){ drwClose(); setTimeout(function(){ t.click(); }, 60); }); (parent || p).appendChild(b);
-  }
+  var forms = btns.filter(function(t){ return /\b(r1|r2)\b/.test(t.className); }), rep = btns.filter(function(t){ return /\brp\b/.test(t.className); })[0], info = btns.filter(function(t){ return /\b(r3|r3h)\b/.test(t.className); });
+  var adm = !!(session && session.admin);
+  function go(fn){ drwClose(); setTimeout(fn, 60); }
   function sec(txt){ var s = el('div','drwsec'); s.textContent = txt; p.appendChild(s); }
-  if (forms.length){ item(forms[0]); if (forms.length > 1){ sec('فرم‌های Test Sheet'); forms.slice(1).forEach(function(t){ item(t); }); } }
+  function row(ic, txt, on, fn, cls, logo){
+    var b = el('button','dri' + (cls ? ' ' + cls : '') + (/^[\x00-\x7F\s]+$/.test(txt) && !/ltr/.test(cls || '') ? ' ltr' : '') + (on ? ' on' : '')); b.type = 'button';
+    var i1 = el('span','di'), t1 = el('span','dt'); i1.textContent = ic; t1.textContent = txt; b.appendChild(i1); b.appendChild(t1);
+    if (logo){ var im = document.createElement('img'); im.className = 'bl'; im.src = logo; im.alt = ''; im.setAttribute('draggable','false'); b.appendChild(im); }
+    b.addEventListener('click', function(){ go(fn); }); p.appendChild(b); return b;
+  }
+  function group(key, ic, txt, subs){
+    subs = subs.filter(function(x){ return x; }); if (!subs.length) return;
+    var on = subs.some(function(x){ return x.on; }), open = !!DR_OPEN[key] || on;
+    var g = el('button','dri' + (/^[\x00-\x7F\s]+$/.test(txt) ? ' ltr' : '') + (on ? ' on' : '')); g.type = 'button';
+    var a1 = el('span','di'), a2 = el('span','dt'), a3 = el('span','dc'); a1.textContent = ic; a2.textContent = txt; a3.textContent = open ? '▴' : '▾'; g.appendChild(a1); g.appendChild(a2); g.appendChild(a3); p.appendChild(g);
+    var els = subs.map(function(x){ var b = row(x.ic, x.txt, x.on, x.fn, 'sub'); b.style.display = open ? '' : 'none'; return b; });
+    g.addEventListener('click', function(){ DR_OPEN[key] = !(DR_OPEN[key] || on); var op = !!DR_OPEN[key] || on; a3.textContent = op ? '▴' : '▾'; els.forEach(function(b){ b.style.display = op ? '' : 'none'; }); });
+  }
+  var DF = {plc:['📋','PLC CheckList'], lmu:['📡','LMU CheckList'], selta:['📋','SELTA Test Sheet'], abb:['📋','ABB Test Sheet'], dimat:['📋','DIMAT Test Sheet']};
+  var fm = {}; forms.forEach(function(t, i){ if (SHEETS[i]) fm[SHEETS[i].key] = t; });
+  function frow(k){ var t = fm[k]; if (!t) return; var d = DF[k] || ['📋', t.textContent]; row(d[0], d[1], t.classList.contains('on'), function(){ t.click(); }, 'ltr', BRAND[k]); }
+  if (fm.plc || fm.lmu){ sec('فرم‌های چک لیست'); frow('plc'); frow('lmu'); }
+  if (fm.selta || fm.abb || fm.dimat){ sec('فرم‌های تست شیت'); frow('selta'); frow('abb'); frow('dimat'); }
   var hasStn = can('stn_view');
   if (info.length || hasStn){
-    sec('اطلاعات'); info.forEach(function(t){ item(t); });
+    sec('اطلاعات');
     if (hasStn){
-      var on = state.pg === 'stn' || state.pg === 'stnadd', open = DR_OPEN_STN || on;
-      var sb = el('button','dri' + (on ? ' on' : '')); sb.type = 'button';
-      var i1 = el('span','di'), t1 = el('span','dt'), c1 = el('span','dc'); i1.textContent = '📍'; t1.textContent = 'Station Location'; c1.textContent = open ? '▴' : '▾'; sb.appendChild(i1); sb.appendChild(t1); sb.appendChild(c1); p.appendChild(sb);
-      var subs = [];
-      var mkSub = function(txt, ic, key){ var b = el('button','dri sub' + (state.pg === key ? ' on' : '')); b.type = 'button'; b.style.display = open ? '' : 'none'; var a1 = el('span','di'), a2 = el('span','dt'); a1.textContent = ic; a2.textContent = txt; b.appendChild(a1); b.appendChild(a2); b.addEventListener('click', function(){ drwClose(); setTimeout(function(){ goStn(key); }, 60); }); p.appendChild(b); subs.push(b); };
-      mkSub('لوکیشن ایستگاه ها', '🗺️', 'stn'); if (session && session.admin) mkSub('افزودن لوکیشن ایستگاه', '➕', 'stnadd');
-      sb.addEventListener('click', function(){ DR_OPEN_STN = !DR_OPEN_STN; var op = DR_OPEN_STN || on; c1.textContent = op ? '▴' : '▾'; subs.forEach(function(b){ b.style.display = op ? '' : 'none'; }); });
+      group('stn', '📍', 'Station Location', [
+        {ic:'🗺️', txt:'لوکیشن ایستگاه ها', on: state.pg === 'stn', fn: function(){ goStn('stn'); }},
+        adm ? {ic:'➕', txt:'افزودن لوکیشن ایستگاه', on: state.pg === 'stnadd', fn: function(){ goStn('stnadd'); }} : null]);
     }
+    info.forEach(function(t){
+      var txt = t.textContent, m = txt.match(/^([^\sA-Za-z0-9؀-ۿ]+)\s+(.*)$/);
+      row(m ? m[1] : '•', m ? m[2] : txt, t.classList.contains('on'), function(){ t.click(); });
+    });
   }
-  if (rep.length){ sec('گزارش'); rep.forEach(function(t){ item(t); }); }
+  var repOn = state.report && !state.search && !state.phone && !state.pg && !state.daily;
+  var subsR = [];
+  if (rep) subsR.push({ic:'📑', txt:'گزارش سرویس ها و پشتیبانی', on: repOn, fn: function(){ rep.click(); }});
+  if (can('daq_view')) subsR.push({ic:'📥', txt:'گزارش برداشت اطلاعات', on: state.pg === 'daq', fn: askDaq});
+  if (adm) subsR.push({ic:'📡', txt:'بانک فرکانس ها', on: state.pg === 'freq', fn: askFreq});
+  if (can('daily_view')) subsR.push({ic:'📋', txt:'تست شیت روزانه', on: !!state.daily && !state.report, fn: dailyStart});
+  if (rep || subsR.length) group('rep', '📊', 'Report', subsR);
+  if (can('mam_view')) group('mam', '🧳', 'مأموریت ها', [
+    {ic:'➕', txt:'ثبت مأموریت', on: state.pg === 'mamadd', fn: function(){ goMam('mamadd'); }},
+    {ic:'📄', txt:'گزارش مأموریت', on: state.pg === 'mam', fn: function(){ goMam('mam'); }}]);
 }
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') drwClose(); });
 
@@ -3115,11 +3143,11 @@ function mamPrintPdf(list, kind, base){
   }
   step();
 }
-function renderMam(page, h){
-  mamLoad(); h.textContent = 'مأموریت‌ها';
+function renderMam(page, h, mode){
+  mamLoad(); h.textContent = mode === 'add' ? 'ثبت مأموریت' : 'گزارش مأموریت';
   var sel = {}, FR = {from: '', to: ''}, cur = {p:'', s:'', d1:'', d2:'', c:'', t:''}, editId = null, fields = {};
   // ---- entry form (one mission at a time) ----
-  var fcard = el('div','mcard'); page.appendChild(fcard);
+  var fcard = el('div','mcard'); if (mode === 'add') page.appendChild(fcard);
   var ft = el('div','mamsub'); ft.textContent = 'ثبت مأموریت جدید'; fcard.appendChild(ft);
   var form = el('div','mamform'); fcard.appendChild(form);
   function mk(key, label, kind, opts, wide){
@@ -3149,10 +3177,11 @@ function renderMam(page, h){
     else { rec.id = 'm' + Date.now() + Math.floor(Math.random() * 1000); rec.ts = Date.now(); MAM.recs.push(rec); }
     mamSave(); var was = editId; editId = null; okBtn.textContent = '✅ ثبت مأموریت'; loadForm(null); drawList();
     note(was ? 'تغییرات ذخیره شد' : 'مأموریت در بایگانی ثبت شد', true);
+    if (was){ toast('تغییرات ذخیره شد'); MAM_EDIT = null; state.pg = 'mam'; render(); fadeStage(); $('desk').scrollTop = 0; }
   });
   fb('پاک کردن فرم','sec', function(){ editId = null; okBtn.textContent = '✅ ثبت مأموریت'; loadForm(null); note('', true); });
   // ---- archive + export by date range ----
-  var acard = el('div','mcard'); page.appendChild(acard);
+  var acard = el('div','mcard'); if (mode !== 'add') page.appendChild(acard);
   var at = el('div','mamsub'); at.textContent = 'بایگانی مأموریت‌ها'; acard.appendChild(at);
   var rg = el('div','mamform'); acard.appendChild(rg);
   function di(key, label){
@@ -3198,13 +3227,14 @@ function renderMam(page, h){
       var c0 = document.createElement('td'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!sel[r.id]; cb.addEventListener('change', function(){ sel[r.id] = cb.checked; allCb.checked = list.every(function(q){ return sel[q.id]; }); }); c0.appendChild(cb); tr.appendChild(c0);
       [String(i + 1), r.p, r.d1, r.c || '—', r.s].forEach(function(v, ci){ var td = document.createElement('td'); td.textContent = v; if (ci === 2){ td.setAttribute('dir','ltr'); } if (ci === 1 || ci === 4) td.className = 'mtl'; tr.appendChild(td); });
       var td = document.createElement('td'), e1 = el('button','btn sec'), e2 = el('button','btn sec'); e1.type = e2.type = 'button'; e1.textContent = 'ویرایش'; e2.textContent = 'حذف'; e2.style.marginInlineStart = '6px';
-      e1.addEventListener('click', function(){ editId = r.id; loadForm(r); okBtn.textContent = '💾 ذخیره ی تغییرات'; note('در حال ویرایش ماموریت؛ پس از اصلاح، دکمه ی ذخیره را بزنید', true); fcard.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+      e1.addEventListener('click', function(){ MAM_EDIT = r.id; state.pg = 'mamadd'; render(); fadeStage(); $('desk').scrollTop = 0; });
       e2.addEventListener('click', function(){ if (confirm('این مأموریت حذف شود؟')){ MAM.recs = MAM.recs.filter(function(x){ return x.id !== r.id; }); if (editId === r.id){ editId = null; okBtn.textContent = '✅ ثبت مأموریت'; loadForm(null); } mamSave(); drawList(); } });
       td.appendChild(e1); td.appendChild(e2); tr.appendChild(td); tbd.appendChild(tr);
     });
     tb.appendChild(tbd); wrap.appendChild(tb); lbox.appendChild(wrap);
   }
   drawList();
+  if (mode === 'add' && MAM_EDIT){ var er = MAM.recs.filter(function(x){ return x.id === MAM_EDIT; })[0]; if (er){ editId = er.id; loadForm(er); okBtn.textContent = '💾 ذخیره ی تغییرات'; note('در حال ویرایش مأموریت؛ پس از اصلاح، دکمه ی ذخیره را بزنید', true); } }
 }
 
 function renderReport(){
@@ -3226,10 +3256,6 @@ function renderReport(){
   var cb = el('button','btn sec rgb'); cb.type = 'button'; cb.textContent = 'پاک‌کردن فیلترها'; cb.addEventListener('click', function(){ FILT = {from:'',to:'',form:'',user:'',q:''}; renderReport(); }); field(' ', cb);
   var xbox = null, xbar = null;   // users who were given the daily sheet / data-collection report / missions get their own small button row (the filter card stays admin-only)
   function xbtn(t, cls, fn){ if (session && session.admin) return btn(t, cls, fn); if (!xbox){ xbox = el('div','mcard'); xbar = el('div','mrbar'); xbox.appendChild(xbar); } var b = el('button','btn '+cls); b.textContent = t; b.addEventListener('click', fn); xbar.appendChild(b); return b; }
-  if (can('daily_view')) xbtn('📋 تست شیت روزانه','sec', dailyStart);
-  if (can('mam_view')) xbtn('🧳 مأموریت‌ها','sec', function(){ state.pg = 'mam'; state.report = true; state.search = false; state.phone = false; state.daily = false; render(); fadeStage(); $('desk').scrollTop = 0; });
-  btn('📡 بانک فرکانس‌ها','sec', askFreq);
-  if (can('daq_view')) xbtn('📥 گزارش برداشت اطلاعات','sec', askDaq);
   if (can('rep_backup')) btn('پشتیبان‌گیری (JSON)','sec', askBackup);
   if (can('rep_restore')) btn('بازیابی از پشتیبان','sec', restoreRecs);
   if (can('rep_export')) btn('⬇ خروجی Excel گزارش','pri', function(){ exportReport(); }, true);
@@ -4250,7 +4276,8 @@ function renderPg(){
   var stage = $('stage'); stage.innerHTML = ''; stage.className = 'stage mod';
   var page = el('div','mpage'); page.setAttribute('dir','rtl'); stage.appendChild(page);
   var head = el('div','mhead ctr'), h = el('h2'); head.appendChild(h); page.appendChild(head);
-  if (state.pg === 'mam'){ renderMam(page, h); return; }
+  if (state.pg === 'mam'){ renderMam(page, h, 'list'); return; }
+  if (state.pg === 'mamadd'){ renderMam(page, h, 'add'); return; }
   if (state.pg === 'stn'){ renderStn(page, h, 'list'); return; }
   if (state.pg === 'stnadd'){ renderStn(page, h, 'add'); return; }
   if (state.pg === 'freq'){ renderFreqPg(page, h); return; }
@@ -4318,6 +4345,11 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.43', d:'1.2.128', items:[{adm:'منوی همبرگری: گزینه های انگلیسی از چپ و گزینه های فارسی از راست نوشته می شوند.', usr:''}]},
+    {v:'1.9.42', d:'1.2.127', items:[{adm:'منوی همبرگری بازچیده شد: فرم های چک لیست و تست شیت با لوگوی برند، بخش اطلاعات، منوی Report با چهار زیرشاخه و منوی مأموریت ها با دو زیرشاخه (ثبت مأموریت و گزارش مأموریت). دکمه های مربوطه از صفحه ی Report برداشته شد.', usr:''}]},
+    {v:'1.9.41', d:'1.2.126', items:[{adm:'باز و بسته شدن منوی کشویی سریع تر و نرم تر از سمت راست.', usr:''}]},
+    {v:'1.9.40', d:'1.2.125', items:[{adm:'نسخه ی ویندوز: دکمه ی منو بیرون از باکس آبی و هم سطر با عنوان هر صفحه قرار گرفت.', usr:''}]},
+    {v:'1.9.39', d:'1.2.124', items:[{adm:'نسخه ی ویندوز: دکمه ی منو به سمت راست، زیر لوگو منتقل شد.', usr:''}]},
     {v:'1.9.38', d:'1.2.123', items:[{adm:'منوی بالای صفحه (تب ها) به منوی همبرگری با کشوی سمت راست تبدیل شد؛ دکمه ی منو کنار «پاک کردن فرم». دکمه ی «ذخیره فرم های تکمیل شده» فقط در صفحه ی Report. Station Location دو زیرشاخه ی «لوکیشن ایستگاه ها» و «افزودن لوکیشن ایستگاه» دارد.', usr:'منوی بالای صفحه به منوی همبرگری (کشوی سمت راست) تبدیل شد.'}]},
     {v:'1.9.37', d:'1.2.122', items:[{adm:'Station Location: فیلد نام پست منوی کشویی (بر اساس ناحیه ی انتخابی، مانند فرم PLC) شد و فیلد ولتاژ وسط صفحه قرار گرفت.', usr:''}]},
     {v:'1.9.36', d:'1.2.121', items:[{adm:'Station Location: دکمه ی مسیریابی پنجره ی انتخاب برنامه (Google Maps، نشان، بلد، Waze و برنامه های گوشی) را نشان می دهد. ثبت لوکیشن از روی نقشه (کشیدن نقشه زیر نشانه، زوم، موقعیت فعلی GPS). مختصات و لینک ایستگاه ها در فایل پشتیبان ذخیره و بازیابی می شود.', usr:''}]},
