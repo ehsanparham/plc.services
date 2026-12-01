@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.45">
-<meta name="app-display-version" content="1.2.130">
+<meta name="app-version" content="1.9.47">
+<meta name="app-display-version" content="1.2.132">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -598,6 +598,9 @@ body[data-repmain="1"] #btnSaveAll{display:inline-flex !important}
 }
 .drwov{position:fixed;inset:0;z-index:99990;pointer-events:none;contain:layout paint style}
 .drwov.open{pointer-events:auto}
+.drwov.dragging{pointer-events:auto}
+.drwov.dragging .drwp,.drwov.dragging .drwdim{transition:none !important}
+body{overscroll-behavior-x:none}
 .drwdim{position:absolute;inset:0;background:rgba(2,8,27,.62);opacity:0;transition:opacity .22s ease-out;will-change:opacity;transform:translateZ(0)}
 .drwov.open .drwdim{opacity:1}
 .drwp{position:absolute;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translate3d(104%,0,0);transition:transform .24s cubic-bezier(.22,1,.36,1);will-change:transform;backface-visibility:hidden;contain:layout paint;background:linear-gradient(180deg,#123478,#0a1a40);color:#fff;padding:14px 10px 24px;overflow-y:auto;border-radius:22px 0 0 22px;box-shadow:-10px 0 30px rgba(0,0,0,.55);direction:rtl}
@@ -999,7 +1002,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.130</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.132</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1027,7 +1030,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.130</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.132</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2854,6 +2857,43 @@ function saveAllForms(list, names){
 $('btnSaveAll').addEventListener('click', askSaveAll);
 $('btnMenu').addEventListener('pointerdown', function(e){ if (e.pointerType === 'touch' || e.button === 0){ drwOpen(); drwSkip = Date.now(); } });
 $('btnMenu').addEventListener('click', function(){ if (Date.now() - drwSkip > 600) drwOpen(); });
+/* swipe to open / close the drawer (follows the finger) */
+(function(){
+  var sx = 0, sy = 0, st = 0, mode = null, W = 0, startOpen = false, ov = null, pn = null, dm = null, px = 0, last = 0, lt = 0, vx = 0;
+  function blocked(t){ if (!t || !t.closest || t.closest('input,select,textarea,.leaflet-container,.nsel,[data-noswipe],.cbx,.zmBar')) return true;
+    for (var n = t; n && n !== document.body; n = n.parentNode){ if (n.nodeType === 1 && n.scrollWidth > n.clientWidth + 2){ var ox = getComputedStyle(n).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } } return false; }
+  function setPos(v){ var mx = W * 1.04; px = Math.max(0, Math.min(mx, v)); pn.style.transform = 'translate3d(' + px + 'px,0,0)'; dm.style.opacity = String(1 - px / mx); }
+  function finish(cancel){
+    if (mode !== 'drag'){ mode = null; return; }
+    var mx = W * 1.04, open;
+    if (cancel) open = startOpen; else if (Math.abs(vx) > 0.45) open = vx < 0; else open = px < mx * 0.5;
+    ov.classList.remove('dragging'); pn.style.transform = ''; dm.style.opacity = '';
+    if (open){ ov.classList.add('open'); ov.setAttribute('aria-hidden','false'); } else { ov.classList.remove('open'); ov.setAttribute('aria-hidden','true'); }
+    mode = null;
+  }
+  document.addEventListener('touchstart', function(e){
+    mode = null; if (e.touches.length !== 1) return;
+    ov = $('drw'); var bm = $('btnMenu'); if (!ov || !bm || !bm.offsetParent) return;
+    pn = $('drwp'); dm = ov.querySelector('.drwdim'); startOpen = ov.classList.contains('open'); var t = e.touches[0], tg = e.target;
+    if (!startOpen){ if (!tg.closest || !tg.closest('#desk,.bar,#stage,.menurow') || blocked(tg) || t.clientX < window.innerWidth * 0.5) return; }
+    else if (tg.closest && tg.closest('.drwp') && tg.closest('.drwp').scrollWidth > tg.closest('.drwp').clientWidth + 2) return;
+    sx = t.clientX; sy = t.clientY; st = Date.now(); last = sx; lt = st; vx = 0; mode = 'pending'; W = pn.offsetWidth;
+  }, {passive: true});
+  document.addEventListener('touchmove', function(e){
+    if (!mode) return; var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy, now = Date.now();
+    if (mode === 'pending'){
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)){ mode = null; return; }
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.4){
+        if ((!startOpen && dx < 0) || (startOpen && dx > 0)){ mode = 'drag'; ov.classList.add('dragging'); closeCbx(); } else { mode = null; return; }
+      } else return;
+    }
+    if (now > lt){ vx = (t.clientX - last) / (now - lt); last = t.clientX; lt = now; }
+    setPos((startOpen ? 0 : W * 1.04) + dx);
+  }, {passive: true});
+  document.addEventListener('touchend', function(){ finish(false); }, {passive: true});
+  document.addEventListener('touchcancel', function(){ finish(true); }, {passive: true});
+})();
+
 
 // ================= Records archive + report =================
 var REC_KEY = 'plc_records_v1';
@@ -4371,6 +4411,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.47', d:'1.2.132', items:[{adm:'منوی کشویی با کشیدن انگشت روی صفحه (از راست به چپ) باز و (از چپ به راست) بسته می شود و هم زمان با انگشت حرکت می کند.', usr:''}]},
+    {v:'1.9.46', d:'1.2.131', items:[{adm:'منوی کشویی با کشیدن انگشت روی صفحه (از راست به چپ) باز و (از چپ به راست) بسته می شود و هم زمان با انگشت حرکت می کند.', usr:''}]},
     {v:'1.9.45', d:'1.2.130', items:[{adm:'خط 836 بین پست بینک و پست گناوه (ناحیه ی بوشهر) اضافه شد؛ منوهای کشویی فرم ها و بقیه ی بخش ها مثل منوی بخش ثبت لوکیشن (منوی پیش فرض سیستم) باز می شوند.', usr:'خط جدید به ناحیه ی بوشهر اضافه شد.'}]},
     {v:'1.9.44', d:'1.2.129', items:[{adm:'منوی کشویی: باز شدن بلافاصله با لمس دکمه و انیمیشن نرم تر و روان تر (بدون تاخیر).', usr:''}]},
     {v:'1.9.43', d:'1.2.128', items:[{adm:'منوی همبرگری: گزینه های انگلیسی از چپ و گزینه های فارسی از راست نوشته می شوند.', usr:''}]},
