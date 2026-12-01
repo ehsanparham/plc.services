@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.36">
-<meta name="app-display-version" content="1.2.121">
+<meta name="app-version" content="1.9.38">
+<meta name="app-display-version" content="1.2.123">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -588,9 +588,32 @@ body[data-theme="gradient"] .drop,body[data-theme="gradient"] .cbx{box-shadow:0 
 
 /* report */
 body[data-phone="1"] #btnSaveAll{display:none !important}
+/* hamburger menu: the tab strip is replaced by a right-side drawer */
+#tabs.tabs{display:none !important}
+#btnSaveAll{display:none !important}
+body[data-repmain="1"] #btnSaveAll{display:inline-flex !important}
+@media (max-width:640px){
+  .actions>#btnMenu{order:4;flex:0 0 100px !important;width:100px !important;min-width:0}
+  .actions>#btnSaveAll{order:5}
+}
+.drwov{position:fixed;inset:0;z-index:99990;visibility:hidden;transition:visibility 0s .3s}
+.drwov.open{visibility:visible;transition-delay:0s}
+.drwdim{position:absolute;inset:0;background:rgba(2,8,27,.62);opacity:0;transition:opacity .28s}
+.drwov.open .drwdim{opacity:1}
+.drwp{position:absolute;top:0;right:0;bottom:0;width:min(300px,84vw);transform:translateX(104%);transition:transform .3s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,#123478,#0a1a40);color:#fff;padding:14px 10px 24px;overflow-y:auto;border-radius:22px 0 0 22px;box-shadow:-10px 0 30px rgba(0,0,0,.55);direction:rtl}
+.drwov.open .drwp{transform:none}
+.drwh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800;font-size:17px}
+.drwx{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}
+.drwsec{font-size:12px;opacity:.65;margin:14px 8px 4px}
+.dri{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:13px;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:right;direction:rtl}
+.dri:hover{background:rgba(255,255,255,.1)}
+.dri.on{background:rgba(255,255,255,.2);box-shadow:inset -3px 0 0 #7fb2ff}
+.dri .di{width:24px;text-align:center;font-size:18px}.dri .dt{flex:1;unicode-bidi:plaintext}.dri .dc{opacity:.7;font-size:12px}
+.dri.sub{padding-right:46px;font-size:14px}
+
 body[data-report="1"] .savewrap,body[data-report="1"] #btnClear,body[data-report="1"] .hint{display:none}
 @media (max-width:640px){
-  body[data-report="1"] .actions>.umenu:last-of-type{flex:1 1 100%}
+  body[data-report="1"] .actions>.umenu:last-of-type{flex:1 1 0}
   body[data-report="1"] .actions>#btnSaveAll{order:8;flex:1 1 100%}
   body[data-report="1"] .actions>#btnBackup:not([style*="none"]){order:7;flex:1 1 calc(50% - 4px);min-width:0}
   body[data-report="1"] .actions>#btnBackup:not([style*="none"]) ~ #btnSaveAll{order:8;flex:1 1 calc(50% - 4px);min-width:0}
@@ -970,7 +993,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.121</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.123</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -988,7 +1011,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
       <div class="zoom"><button id="zOut" title="کوچک‌تر">−</button><span id="zVal">100%</span><button id="zIn" title="بزرگ‌تر">+</button><button id="zFit" title="تناسب با عرض صفحه" style="font-size:12px;width:auto;padding:0 10px">Fit</button></div>
       <div class="umenu"><button id="thBtn" title="تغییر تم و رنگ" aria-label="تم">🎨</button><div class="drop" id="thDrop"></div></div>
       <div class="umenu srbox"><button id="srBtn" title="Search" aria-label="Search" style="display:none">🔍</button></div>
-      <button class="btn ghost" id="btnBackup" style="display:none">🗄 پشتیبان‌گیری</button><button class="btn ghost" id="btnSaveAll">💾 ذخیره فرم‌های تکمیل‌شده</button><button class="btn ghost" id="btnClear">پاک‌کردن فرم</button>
+      <button class="btn ghost" id="btnBackup" style="display:none">🗄 پشتیبان‌گیری</button><button class="btn ghost" id="btnSaveAll">💾 ذخیره فرم‌های تکمیل‌شده</button><button class="btn ghost" id="btnMenu" aria-label="منو" title="منو">☰ منو</button><button class="btn ghost" id="btnClear">پاک‌کردن فرم</button>
       <div class="umenu"><button id="umBtn">👤 <span id="umName"></span> ▾</button>
         <div class="drop" id="umDrop"><button id="miPw">تغییر رمز عبور من</button><button id="miSup">تغییر نام مهندس ناظر</button><button id="miPerms" style="display:none">مدیریت دسترسی‌ها</button><button id="miAdmin" style="display:none">مدیریت کاربران</button><button id="miLog" style="display:none">ثبت ورود و خروج کاربران</button><button id="miHist">سابقه ی بروزرسانی ها</button><hr><button id="miOut">خروج از حساب</button></div></div>
     </div>
@@ -998,7 +1021,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.121</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.123</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1179,7 +1202,7 @@ function fontCss(c){
   return 'font-family:'+fontStack(c.font)+';font-size:'+px(c.sz).toFixed(2)+'px;'+(c.b?'font-weight:700;':'')+(c.i?'font-style:italic;':'')+(c.color?'color:'+c.color+';':'');
 }
 
-function render(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || (state.pg === 'mam' && !can('mam_view')) || (state.pg === 'stn' && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view'))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'freq' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
+function render(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || (state.pg === 'mam' && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view'))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'freq' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
 function renderClassic(o){
   o = o || {};
   var sh = o.sh || SHEETS[state.active], vals = o.vals || state.vals[sh.key], rtl = !!sh.rtl;
@@ -2112,6 +2135,44 @@ function renderPhone(){
   refresh(); markTab();
 }
 
+// ---------- hamburger drawer (built from the real tab buttons so every permission rule stays in one place)
+var DR_ICON = {PLC:'📋', LMU:'📡', SELTA:'📻', ABB:'🔧', DiMAT:'🛰️'}, DR_OPEN_STN = false;
+function drwOpen(){ var o = $('drw'); if (o) o.classList.add('open'); }
+function drwClose(){ var o = $('drw'); if (o) o.classList.remove('open'); }
+function goStn(key){ if (state.pg !== key){ STN_EDIT = null; state.pg = key; state.tps = ''; state.report = false; state.search = false; state.phone = false; state.daily = false; render(); fadeStage(); $('desk').scrollTop = 0; } }
+function buildDrawer(nav){
+  var o = $('drw');
+  if (!o){ o = el('div','drwov'); o.id = 'drw'; var dm = el('div','drwdim'); dm.addEventListener('click', drwClose); o.appendChild(dm); var pn = el('div','drwp'); pn.id = 'drwp'; o.appendChild(pn); document.body.appendChild(o); }
+  var p = $('drwp'); p.innerHTML = '';
+  var hd = el('div','drwh'), tt = el('span'), xb = el('button','drwx'); tt.textContent = 'منو'; xb.type = 'button'; xb.textContent = '✕'; xb.setAttribute('aria-label','بستن'); xb.addEventListener('click', drwClose); hd.appendChild(tt); hd.appendChild(xb); p.appendChild(hd);
+  var btns = [].slice.call(nav.children).filter(function(t){ return t.tagName === 'BUTTON'; });
+  var forms = btns.filter(function(t){ return /\b(r1|r2)\b/.test(t.className); }), rep = btns.filter(function(t){ return /\brp\b/.test(t.className); }), info = btns.filter(function(t){ return /\b(r3|r3h)\b/.test(t.className); });
+  function item(t, parent){
+    var txt = t.textContent, ic = '', m = txt.match(/^([^\sA-Za-z0-9؀-ۿ]+)\s+(.*)$/);
+    if (m){ ic = m[1]; txt = m[2]; } else { var k2 = txt.match(/^(PLC|LMU|SELTA|ABB|DiMAT)/); ic = k2 ? DR_ICON[k2[1]] : '•'; }
+    var b = el('button','dri' + (t.classList.contains('on') ? ' on' : '')); b.type = 'button';
+    var i1 = el('span','di'), t1 = el('span','dt'); i1.textContent = ic; t1.textContent = txt; b.appendChild(i1); b.appendChild(t1);
+    b.addEventListener('click', function(){ drwClose(); setTimeout(function(){ t.click(); }, 60); }); (parent || p).appendChild(b);
+  }
+  function sec(txt){ var s = el('div','drwsec'); s.textContent = txt; p.appendChild(s); }
+  if (forms.length){ item(forms[0]); if (forms.length > 1){ sec('فرم‌های Test Sheet'); forms.slice(1).forEach(function(t){ item(t); }); } }
+  var hasStn = can('stn_view');
+  if (info.length || hasStn){
+    sec('اطلاعات'); info.forEach(function(t){ item(t); });
+    if (hasStn){
+      var on = state.pg === 'stn' || state.pg === 'stnadd', open = DR_OPEN_STN || on;
+      var sb = el('button','dri' + (on ? ' on' : '')); sb.type = 'button';
+      var i1 = el('span','di'), t1 = el('span','dt'), c1 = el('span','dc'); i1.textContent = '📍'; t1.textContent = 'Station Location'; c1.textContent = open ? '▴' : '▾'; sb.appendChild(i1); sb.appendChild(t1); sb.appendChild(c1); p.appendChild(sb);
+      var subs = [];
+      var mkSub = function(txt, ic, key){ var b = el('button','dri sub' + (state.pg === key ? ' on' : '')); b.type = 'button'; b.style.display = open ? '' : 'none'; var a1 = el('span','di'), a2 = el('span','dt'); a1.textContent = ic; a2.textContent = txt; b.appendChild(a1); b.appendChild(a2); b.addEventListener('click', function(){ drwClose(); setTimeout(function(){ goStn(key); }, 60); }); p.appendChild(b); subs.push(b); };
+      mkSub('لوکیشن ایستگاه ها', '🗺️', 'stn'); if (session && session.admin) mkSub('افزودن لوکیشن ایستگاه', '➕', 'stnadd');
+      sb.addEventListener('click', function(){ DR_OPEN_STN = !DR_OPEN_STN; var op = DR_OPEN_STN || on; c1.textContent = op ? '▴' : '▾'; subs.forEach(function(b){ b.style.display = op ? '' : 'none'; }); });
+    }
+  }
+  if (rep.length){ sec('گزارش'); rep.forEach(function(t){ item(t); }); }
+}
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') drwClose(); });
+
 function markTab(){
   var bb = $('btnBackup'); if (bb) bb.style.display = (session && !session.admin && state.report && !state.search) ? '' : 'none';
   var nav = $('tabs'); nav.innerHTML='';
@@ -2127,9 +2188,10 @@ function pgTab(lbl, key, on){ var t = el('button','tab r3h'+(on?' on':'')); t.te
   if (can('phone_view')){ n3++; var pb = el('button','tab r3'+(state.phone?' on':'')); pb.textContent = '📞 Station Telephone'; pb.addEventListener('click', function(){ if (!state.phone){ state.phone=true; state.pg=''; state.report=false; state.search=false; render(); fadeStage(); $('desk').scrollTop=0; } }); nav.appendChild(pb);
     }
   if (can('map_view')) pgTab('🗺️ PLC Map', 'map', state.pg === 'map'); if (can('tps_view')) pgTab('🔌 TPS Wireing', 'tps', state.pg === 'tps');
-  if (can('stn_view')){ nav.appendChild(el('span','tabbr')); var stb = el('button','tab r4'+(state.pg === 'stn'?' on':'')); stb.textContent = '📍 Station Location'; stb.addEventListener('click', function(){ if (state.pg !== 'stn'){ state.pg = 'stn'; state.tps = ''; state.report = false; state.search = false; state.phone = false; state.daily = false; render(); fadeStage(); $('desk').scrollTop = 0; } }); nav.appendChild(stb); }
   if (!adm && can('sea_view')){ n3++; var sb = el('button','tab r3'+(state.search?' on':'')); sb.textContent = '🔍 Search'; sb.addEventListener('click', function(){ if (!state.search){ state.search=true; state.report=false; state.phone=false; state.pg = ''; render(); fadeStage(); $('desk').scrollTop=0; } }); nav.appendChild(sb); }
   nav.className = 'tabs n3-' + n3 + ((can('phone_view') || can('map_view') || can('tps_view') || can('stn_view')) ? ' many' : '');
+  document.body.setAttribute('data-repmain', (state.report && !state.search && !state.phone && !state.pg && !state.daily) ? '1' : '');
+  buildDrawer(nav);
   var sr = $('srBtn'); if (sr){ sr.style.display = adm ? '' : 'none'; sr.classList.toggle('on', !!state.search); }
 }
 
@@ -2737,6 +2799,7 @@ function saveAllForms(list, names){
   } else viaDownloads();
 }
 $('btnSaveAll').addEventListener('click', askSaveAll);
+$('btnMenu').addEventListener('click', drwOpen);
 
 // ================= Records archive + report =================
 var REC_KEY = 'plc_records_v1';
@@ -4014,7 +4077,7 @@ function zoomPage(parent, src, title){
   return z;
 }
 // ---------- Station Location (admin): station name + shared map link; opens in the map app
-var STN_KEY = 'plc_stn_v1', STN = {recs: []}, STN_LOADED = false;
+var STN_KEY = 'plc_stn_v1', STN = {recs: []}, STN_LOADED = false, STN_EDIT = null;
 function stnLoad(){
   if (STN_LOADED) return STN; STN_LOADED = true;
   try { var o = JSON.parse(localStorage.getItem(STN_KEY) || 'null'); if (o && Array.isArray(o.recs)) STN = o; else { STN = {recs: [{id: 's_sepidan', a: 'شیراز', p: 'سپیدان', v: '66', c: '30.245471942527605,51.99490005317378', u: 'https://nshn.ir/rbPhEtIxU5RP'}]}; stnSave(); } } catch(e){ STN = {recs: []}; }
@@ -4097,36 +4160,47 @@ function stnPickMap(startC, done){
   ok.onclick = function(){ document.body.removeChild(ov); done(la.toFixed(6) + ',' + lo.toFixed(6)); }; no.onclick = function(){ document.body.removeChild(ov); };
   document.body.appendChild(ov); setTimeout(draw, 30); window.addEventListener('resize', draw);
 }
-function renderStn(page, h){
-  stnLoad(); h.textContent = 'Station Location';
+function renderStn(page, h, mode){
+  stnLoad(); h.textContent = mode === 'add' ? 'افزودن لوکیشن ایستگاه' : 'لوکیشن ایستگاه ها';
   var isAdm = !!(session && session.admin), q = '', editId = null;
-  var fcard = el('div','mcard'); page.appendChild(fcard);
+  var fcard = el('div','mcard'); if (mode === 'add') page.appendChild(fcard);
   var form = el('div','mamform'); var fields = {};
-  if (isAdm){
+  if (mode === 'add' && !isAdm){ var na = el('div','mhint'); na.textContent = 'افزودن لوکیشن فقط برای ادمین امکان پذیر است.'; fcard.appendChild(na); }
+  if (mode === 'add' && isAdm){
     var ft = el('div','mamsub'); ft.textContent = 'افزودن ایستگاه'; fcard.appendChild(ft); fcard.appendChild(form);
     var mkf = function(key, label, tag, opts, wide){
       var f = el(tag,'mi'); if (tag === 'select'){ opts.forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o || '— انتخاب —'; f.appendChild(op); }); } else { f.setAttribute('autocomplete','off'); f.spellcheck = false; }
       if (key === 'u'){ f.setAttribute('dir','ltr'); f.placeholder = 'https://nshn.ir/...'; } if (key === 'c'){ f.setAttribute('dir','ltr'); f.placeholder = '30.2454, 51.9949'; }
       var w = el('div','mlf' + (wide ? ' w2' : '')), s = el('span'); s.textContent = label; w.appendChild(s); w.appendChild(f); form.appendChild(w); fields[key] = f;
     };
-    mkf('a','ناحیه','select',[''].concat(AREAS)); mkf('p','نام پست','input'); mkf('v','ولتاژ (کیلوولت)','select',['','400','230','132','66']); mkf('c','مختصات (عرض , طول)','input',null,true); mkf('u','لینک لوکیشن - اختیاری (نشان / Google Maps)','input',null,true);
+    mkf('a','ناحیه','select',[''].concat(AREAS)); mkf('p','نام پست','select',['']); mkf('v','ولتاژ (کیلوولت)','select',['','400','230','132','66'],true); fields.v.parentNode.style.cssText = 'text-align:center'; fields.v.style.cssText = 'max-width:260px;margin:0 auto;display:block'; mkf('c','مختصات (عرض , طول)','input',null,true); mkf('u','لینک لوکیشن - اختیاری (نشان / Google Maps)','input',null,true);
     var bar = el('div','mambar two'); fcard.appendChild(bar);
     var okB = el('button','btn pri'), clB = el('button','btn sec'); okB.type = clB.type = 'button'; okB.textContent = '✅ ثبت ایستگاه'; clB.textContent = 'پاک کردن فرم'; bar.appendChild(okB); bar.appendChild(clB);
     var pk = el('button','btn sec'); pk.type = 'button'; pk.textContent = '🗺 انتخاب لوکیشن از روی نقشه'; pk.style.cssText = 'display:block;margin:0 auto 10px;width:min(420px,100%)'; fcard.insertBefore(pk, bar);
     pk.addEventListener('click', function(){ stnPickMap(stnCoord(fields.c.value), function(c){ fields.c.value = c; nt.textContent = 'مختصات از روی نقشه انتخاب شد؛ ایستگاه را ثبت کنید'; }); });
     var nt = el('div','mhint'); nt.style.textAlign = 'center'; fcard.appendChild(nt);
-    var loadF = function(r){ fields.a.value = r ? r.a : ''; fields.p.value = r ? r.p : ''; fields.v.value = r ? (r.v || '') : ''; fields.c.value = r ? (r.c || '') : ''; fields.u.value = r ? (r.u || '') : ''; };
+    var fillPosts = function(area, cur){
+      var list = (POSTS[area] || []).slice(); if (cur && list.indexOf(cur) < 0) list.push(cur);
+      fields.p.innerHTML = ''; [''].concat(list).forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o || (area ? '— انتخاب پست —' : '— ابتدا ناحیه —'); fields.p.appendChild(op); });
+      fields.p.value = cur || '';
+    };
+    fields.a.addEventListener('change', function(){ fillPosts(fields.a.value, ''); }); fillPosts('', '');
+    var loadF = function(r){ fields.a.value = r ? r.a : ''; fillPosts(r ? r.a : '', r ? r.p : ''); fields.v.value = r ? (r.v || '') : ''; fields.c.value = r ? (r.c || '') : ''; fields.u.value = r ? (r.u || '') : ''; };
     clB.addEventListener('click', function(){ editId = null; okB.textContent = '✅ ثبت ایستگاه'; loadF(null); nt.textContent = ''; });
     okB.addEventListener('click', function(){
       var r = {a: fields.a.value, p: fields.p.value.trim(), v: fields.v.value, c: stnCoord(fields.c.value), u: fields.u.value.trim()};
-      if (!r.p){ nt.textContent = 'نام پست را وارد کنید'; return; }
+      if (!r.p){ nt.textContent = 'ناحیه و نام پست را انتخاب کنید'; return; }
       if (fields.c.value.trim() && !r.c){ nt.textContent = 'مختصات نامعتبر است؛ مثال: 30.2454, 51.9949'; return; }
       if (r.u && !/^https?:\/\/\S+$/i.test(r.u)){ nt.textContent = 'لینک لوکیشن باید با https:// شروع شود'; return; }
       if (!r.c && !r.u){ nt.textContent = 'مختصات یا لینک لوکیشن را وارد کنید'; return; }
       if (editId){ STN.recs.forEach(function(x){ if (x.id === editId){ x.a = r.a; x.p = r.p; x.v = r.v; x.c = r.c; x.u = r.u; } }); } else { r.id = 's' + Date.now() + Math.floor(Math.random() * 1000); STN.recs.push(r); }
-      stnSave(); nt.textContent = editId ? 'تغییرات ذخیره شد' : 'ایستگاه ثبت شد'; editId = null; okB.textContent = '✅ ثبت ایستگاه'; loadF(null); drawList();
+      var wasEdit = !!editId; stnSave(); nt.textContent = wasEdit ? 'تغییرات ذخیره شد' : 'ایستگاه ثبت شد'; editId = null; okB.textContent = '✅ ثبت ایستگاه'; loadF(null);
+      if (wasEdit){ toast('تغییرات ذخیره شد'); state.pg = 'stn'; render(); fadeStage(); $('desk').scrollTop = 0; }
     });
+    if (STN_EDIT){ var er = STN.recs.filter(function(x){ return x.id === STN_EDIT; })[0]; STN_EDIT = null; if (er){ editId = er.id; loadF(er); okB.textContent = '💾 ذخیره ی تغییرات'; nt.textContent = 'در حال ویرایش؛ پس از اصلاح، دکمه ی ذخیره را بزنید'; } }
+    var bk0 = el('button','btn sec'); bk0.type = 'button'; bk0.textContent = '‹ لیست ایستگاه ها'; bk0.style.cssText = 'display:block;margin:10px auto 0'; fcard.appendChild(bk0); bk0.addEventListener('click', function(){ goStn('stn'); });
   }
+  if (mode !== 'list') return;
   var lcard = el('div','mcard'); page.appendChild(lcard);
   var lt = el('div','mamsub'); lt.textContent = 'فهرست ایستگاه ها'; lcard.appendChild(lt);
   var sb = el('input','mi'); sb.placeholder = 'جستجوی نام پست یا ناحیه'; sb.setAttribute('autocomplete','off'); sb.style.maxWidth = '420px'; sb.style.margin = '0 auto'; lcard.appendChild(sb);
@@ -4160,7 +4234,7 @@ function renderStn(page, h){
       }
       if (isAdm){
         var e1 = el('button','btn sec'), e2 = el('button','btn sec'); e1.type = e2.type = 'button'; e1.textContent = 'ویرایش'; e2.textContent = 'حذف'; e1.style.marginInlineStart = e2.style.marginInlineStart = '6px';
-        e1.addEventListener('click', function(){ editId = r.id; loadF(r); okB.textContent = '💾 ذخیره ی تغییرات'; nt.textContent = 'در حال ویرایش؛ پس از اصلاح، دکمه ی ذخیره را بزنید'; fcard.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+        e1.addEventListener('click', function(){ STN_EDIT = r.id; state.pg = 'stnadd'; render(); fadeStage(); $('desk').scrollTop = 0; });
         e2.addEventListener('click', function(){ if (confirm('این ایستگاه حذف شود؟')){ STN.recs = STN.recs.filter(function(x){ return x.id !== r.id; }); stnSave(); drawList(); } });
         td.appendChild(e1); td.appendChild(e2);
       }
@@ -4177,7 +4251,8 @@ function renderPg(){
   var page = el('div','mpage'); page.setAttribute('dir','rtl'); stage.appendChild(page);
   var head = el('div','mhead ctr'), h = el('h2'); head.appendChild(h); page.appendChild(head);
   if (state.pg === 'mam'){ renderMam(page, h); return; }
-  if (state.pg === 'stn'){ renderStn(page, h); return; }
+  if (state.pg === 'stn'){ renderStn(page, h, 'list'); return; }
+  if (state.pg === 'stnadd'){ renderStn(page, h, 'add'); return; }
   if (state.pg === 'freq'){ renderFreqPg(page, h); return; }
   if (state.pg === 'daq'){ renderDaqPg(page, h); return; }
   if (state.pg === 'map'){ h.textContent = 'PLC Map'; zoomPage(page, PG_IMG.map, 'PLC Map'); return; }
@@ -4243,6 +4318,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.38', d:'1.2.123', items:[{adm:'منوی بالای صفحه (تب ها) به منوی همبرگری با کشوی سمت راست تبدیل شد؛ دکمه ی منو کنار «پاک کردن فرم». دکمه ی «ذخیره فرم های تکمیل شده» فقط در صفحه ی Report. Station Location دو زیرشاخه ی «لوکیشن ایستگاه ها» و «افزودن لوکیشن ایستگاه» دارد.', usr:'منوی بالای صفحه به منوی همبرگری (کشوی سمت راست) تبدیل شد.'}]},
+    {v:'1.9.37', d:'1.2.122', items:[{adm:'Station Location: فیلد نام پست منوی کشویی (بر اساس ناحیه ی انتخابی، مانند فرم PLC) شد و فیلد ولتاژ وسط صفحه قرار گرفت.', usr:''}]},
     {v:'1.9.36', d:'1.2.121', items:[{adm:'Station Location: دکمه ی مسیریابی پنجره ی انتخاب برنامه (Google Maps، نشان، بلد، Waze و برنامه های گوشی) را نشان می دهد. ثبت لوکیشن از روی نقشه (کشیدن نقشه زیر نشانه، زوم، موقعیت فعلی GPS). مختصات و لینک ایستگاه ها در فایل پشتیبان ذخیره و بازیابی می شود.', usr:''}]},
     {v:'1.9.35', d:'1.2.120', items:[{adm:'Station Location: ثبت مختصات (عرض , طول) برای هر ایستگاه؛ دکمه های نمایش روی نقشه، مسیریابی (Google Maps) و کپی مختصات؛ لینک نشان اختیاری شد. مختصات پست 66 کیلوولت سپیدان ثبت شد.', usr:''}]},
     {v:'1.9.34', d:'1.2.119', items:[{adm:'منوی اصلی سطر چهارم: گزینه ی Station Location (ویژه ی ادمین؛ برای کاربران دیگر از منوی دسترسی قابل فعال شدن است). فهرست ایستگاه ها با لینک لوکیشن، دکمه ی نمایش روی نقشه، کپی لینک، افزودن/ویرایش/حذف (ادمین) و پشتیبان گیری. نمونه: پست 66 کیلوولت سپیدان.', usr:''}]},
