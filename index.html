@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.47">
-<meta name="app-display-version" content="1.2.132">
+<meta name="app-version" content="1.9.48">
+<meta name="app-display-version" content="1.2.133">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1002,7 +1002,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.132</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.133</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1030,7 +1030,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.132</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.133</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2855,8 +2855,7 @@ function saveAllForms(list, names){
   } else viaDownloads();
 }
 $('btnSaveAll').addEventListener('click', askSaveAll);
-$('btnMenu').addEventListener('pointerdown', function(e){ if (e.pointerType === 'touch' || e.button === 0){ drwOpen(); drwSkip = Date.now(); } });
-$('btnMenu').addEventListener('click', function(){ if (Date.now() - drwSkip > 600) drwOpen(); });
+$('btnMenu').addEventListener('click', drwOpen);
 /* swipe to open / close the drawer (follows the finger) */
 (function(){
   var sx = 0, sy = 0, st = 0, mode = null, W = 0, startOpen = false, ov = null, pn = null, dm = null, px = 0, last = 0, lt = 0, vx = 0;
@@ -4411,6 +4410,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.48', d:'1.2.133', items:[{adm:'دکمه ی منو با لمس مثل دکمه ی پروفایل (هنگام برداشتن انگشت) باز می شود.', usr:''}]},
     {v:'1.9.47', d:'1.2.132', items:[{adm:'منوی کشویی با کشیدن انگشت روی صفحه (از راست به چپ) باز و (از چپ به راست) بسته می شود و هم زمان با انگشت حرکت می کند.', usr:''}]},
     {v:'1.9.46', d:'1.2.131', items:[{adm:'منوی کشویی با کشیدن انگشت روی صفحه (از راست به چپ) باز و (از چپ به راست) بسته می شود و هم زمان با انگشت حرکت می کند.', usr:''}]},
     {v:'1.9.45', d:'1.2.130', items:[{adm:'خط 836 بین پست بینک و پست گناوه (ناحیه ی بوشهر) اضافه شد؛ منوهای کشویی فرم ها و بقیه ی بخش ها مثل منوی بخش ثبت لوکیشن (منوی پیش فرض سیستم) باز می شوند.', usr:'خط جدید به ناحیه ی بوشهر اضافه شد.'}]},
