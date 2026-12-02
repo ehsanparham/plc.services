@@ -1,6 +1,6 @@
 // Offline shell. The installed copy is kept until the user confirms the update window (the page clears this cache and reloads).
 const CACHE='plc-app-shell';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./img/plc_map.webp','./img/tps_selta.webp','./img/tps_abb.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.match(f).then(m=>m||fetch(new Request(f,{cache:'reload'})).then(r=>r.ok?c.put(f,r):0).catch(()=>0))))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
