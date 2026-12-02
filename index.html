@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.50">
-<meta name="app-display-version" content="1.2.135">
+<meta name="app-version" content="1.9.51">
+<meta name="app-display-version" content="1.2.136">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -624,12 +624,13 @@ body{overscroll-behavior-x:none}
 .mgday{font-weight:800;font-size:16px;text-align:center;margin:16px 0 8px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.16)}
 .botbar{display:none}
 @media (max-width:640px){
-  .botbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;direction:ltr;justify-content:space-around;align-items:stretch;padding:7px 8px;border-radius:30px;background:var(--mbi,linear-gradient(135deg,rgba(12,36,84,.97),rgba(22,64,140,.96))),var(--mbc,#0c2454);color:var(--mfg,#fff);border:1px solid rgba(127,127,127,.35);box-shadow:0 8px 24px rgba(0,0,0,.4);font-weight:700;transition:transform .26s cubic-bezier(.22,1,.36,1);will-change:transform}
+  .botbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;direction:ltr;justify-content:space-around;align-items:stretch;padding:7px 8px;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05)),var(--mgi,none),var(--mgc,rgba(12,36,84,.55));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);color:var(--mfg,#fff);border:1px solid rgba(255,255,255,.38);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);font-weight:700;transition:transform .26s cubic-bezier(.22,1,.36,1);will-change:transform}
   .botbar.bbh,body:has(#drw.open) .botbar,body:has(#drw.dragging) .botbar{transform:translate3d(0,170%,0)}
   .botbar .bbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;margin:0 2px;border:0;border-radius:22px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer;opacity:.88}
   .botbar .bbi .bi{font-size:20px;line-height:22px;height:22px;display:flex;align-items:center}
   .botbar .bbi.on{background:rgba(127,127,127,.3);box-shadow:inset 0 0 0 1px rgba(127,127,127,.4);opacity:1}
   .botbar .bbi.dis{opacity:.38}
+  .botbar .bbl{height:22px;max-width:54px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 5px;box-sizing:border-box}
   #desk{padding-bottom:104px !important}
 }
 .dri.ltr{direction:ltr;text-align:left}.dri.ltr .dt{unicode-bidi:normal}
@@ -1018,7 +1019,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.135</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.136</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1036,7 +1037,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
       <div class="zoom"><button id="zOut" title="کوچک‌تر">−</button><span id="zVal">100%</span><button id="zIn" title="بزرگ‌تر">+</button><button id="zFit" title="تناسب با عرض صفحه" style="font-size:12px;width:auto;padding:0 10px">Fit</button></div>
       <div class="umenu"><button id="thBtn" title="تغییر تم و رنگ" aria-label="تم">🎨</button><div class="drop" id="thDrop"></div></div>
       <div class="umenu srbox"><button id="srBtn" title="Search" aria-label="Search" style="display:none">🔍</button></div>
-      <button class="btn ghost" id="btnBackup" style="display:none">🗄 پشتیبان‌گیری</button><button class="btn ghost" id="btnSaveAll">💾 ذخیره فرم‌های تکمیل‌شده</button><button class="btn ghost" id="btnMenu" aria-label="منو" title="منو">☰ منو</button><button class="btn ghost" id="btnClear">پاک‌کردن فرم</button>
+      <button class="btn ghost" id="btnBackup" style="display:none">🗄 پشتیبان‌گیری</button><button class="btn ghost" id="btnSaveAll">💾 ذخیره فرم‌های تکمیل‌شده</button><button class="btn ghost" id="btnMenu" aria-label="منو" title="منو">☰ منو</button><button class="btn ghost" id="btnClear">سرویس جدید</button>
       <div class="umenu"><button id="umBtn">👤 <span id="umName"></span> ▾</button>
         <div class="drop" id="umDrop"><button id="miPw">تغییر رمز عبور من</button><button id="miSup">تغییر نام مهندس ناظر</button><button id="miPerms" style="display:none">مدیریت دسترسی‌ها</button><button id="miAdmin" style="display:none">مدیریت کاربران</button><button id="miLog" style="display:none">ثبت ورود و خروج کاربران</button><button id="miHist">سابقه ی بروزرسانی ها</button><hr><button id="miOut">خروج از حساب</button></div></div>
     </div>
@@ -1046,7 +1047,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.135</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.136</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2198,6 +2199,8 @@ function syncMenuColors(){
     var bi = cs.backgroundImage, bc = cs.backgroundColor, fg = cs.color;
     var transparent = (bi === 'none') && (/rgba\(\s*0,\s*0,\s*0,\s*0\)/.test(bc) || bc === 'transparent');
     if (transparent){ bi = 'linear-gradient(135deg,rgba(12,36,84,.97),rgba(22,64,140,.96))'; bc = '#0c2454'; fg = '#fff'; }
+    function soft(v){ return String(v).replace(/rgba\(([^)]*?),\s*([0-9.]+)\)/g, 'rgba($1,.5)').replace(/rgb\(([^)]*?)\)/g, 'rgba($1,.5)'); }
+    de.setProperty('--mgi', bi === 'none' ? 'none' : soft(bi)); de.setProperty('--mgc', soft(bc));
     de.setProperty('--mbi', solid(bi)); de.setProperty('--mbc', solid(bc)); de.setProperty('--mfg', fg);
   } catch (e) {}
 }
@@ -2268,17 +2271,19 @@ function buildBotBar(){
   b.innerHTML = ''; b.classList.remove('bbh'); if (!session) return;
   var none = !state.report && !state.search && !state.phone && !state.pg && !state.daily;
   function idx(k){ for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].key === k) return i; return -1; }
-  function it(ic, txt, on, dis, fn){ var x = el('button','bbi' + (on ? ' on' : '') + (dis ? ' dis' : '')); x.type = 'button'; var a = el('span','bi'), c = el('span'); if (/^</.test(ic)) a.innerHTML = ic; else a.textContent = ic; c.textContent = txt; x.appendChild(a); x.appendChild(c); x.addEventListener('click', fn); b.appendChild(x); }
+  function it(ic, txt, on, dis, fn, logo){ var x = el('button','bbi' + (on ? ' on' : '') + (dis ? ' dis' : '')); x.type = 'button'; var a = el('span','bi'), c = el('span'); if (logo){ var im = document.createElement('img'); im.className = 'bbl'; im.src = logo; im.alt = ''; a.appendChild(im); } else if (/^</.test(ic)) a.innerHTML = ic; else a.textContent = ic; c.textContent = txt; x.appendChild(a); x.appendChild(c); x.addEventListener('click', fn); b.appendChild(x); }
   function form(i){ if (i < 0) return; if (i !== state.active || !none){ state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = i; render(); fadeStage(); $('desk').scrollTop = 0; } }
   var pi = idx('plc'), li = idx('lmu');
   it('📋', 'PLC', none && state.active === pi, false, function(){ form(pi); });
   it('📡', 'LMU', none && state.active === li, false, function(){ form(li); });
   var dk = DEV_FORM[String((state.vals.plc || {}).M10 || '').trim().toLowerCase()], di = dk ? idx(dk) : -1;
-  it('🏷', dk ? dk.toUpperCase() : 'Device', none && di >= 0 && state.active === di, di < 0, function(){ if (di < 0) toast('ابتدا نام دستگاه را در فرم PLC انتخاب کنید'); else form(di); });
+  it('🏷', dk ? dk.toUpperCase() : 'Device', none && di >= 0 && state.active === di, di < 0, function(){ if (di < 0) toast('ابتدا نام دستگاه را در فرم PLC انتخاب کنید'); else form(di); }, dk ? BRAND[dk] : '');
   var pin = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
   var ph = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>';
   if (can('stn_view')) it(pin, 'Location', state.pg === 'stn' || state.pg === 'stnadd', false, function(){ goStn('stn'); });
   if (can('phone_view')) it(ph, 'Phone', !!state.phone && !state.search, false, function(){ var t = [].filter.call($('tabs').children, function(x){ return /Station Telephone/.test(x.textContent); })[0]; if (t) t.click(); });
+  var rt = [].filter.call($('tabs').children, function(x){ return /\brp\b/.test(x.className); })[0];
+  if (rt) it('📊', 'Report', !!state.report && !state.search && !state.phone && !state.pg && !state.daily, false, function(){ rt.click(); });
 }
 window.addEventListener('scroll', function(e){
   var b = $('botbar'); if (!b) return; var t = e.target, se = document.scrollingElement;
@@ -4489,6 +4494,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.51', d:'1.2.136', items:[{adm:'عنوان دکمه ی «پاک کردن فرم» به «سرویس جدید» تغییر کرد. منوی پایین: لوگوی برند دستگاه، افکت شیشه ای و گزینه ی Report.', usr:'عنوان دکمه ی «پاک کردن فرم» به «سرویس جدید» تغییر کرد.'}]},
     {v:'1.9.50', d:'1.2.135', items:[{adm:'ثبت در بایگانی: اگر بعد از ثبت، با همان فرم باز، فقط تاریخ اصلاح شود و بقیه ی اطلاعات یکی باشد، همان رکورد قبلی جایگزین می شود و رکورد جدید ثبت نمی شود.', usr:'ثبت در بایگانی: با اصلاح تاریخِ فرمِ تازه ثبت شده، رکورد قبلی جایگزین می شود.'}]},
     {v:'1.9.49', d:'1.2.134', items:[{adm:'منوی پایین صفحه (فقط موبایل)، قفل اسکرول و رنگ تم برای منوی کشویی، گزینه ی Niawell در مدل شارژر، نمایش فقط فامیلی کاربران عادی روی دکمه ی پروفایل، و فهرست فرم های Report به صورت جدول های تفکیک شده بر اساس روز.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.48', d:'1.2.133', items:[{adm:'دکمه ی منو با لمس مثل دکمه ی پروفایل (هنگام برداشتن انگشت) باز می شود.', usr:''}]},
