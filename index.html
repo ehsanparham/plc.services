@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.54">
-<meta name="app-display-version" content="1.2.139">
+<meta name="app-version" content="1.9.56">
+<meta name="app-display-version" content="1.2.141">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -611,10 +611,10 @@ body{overscroll-behavior-x:none}
 .drwh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800;font-size:17px}
 .drwx{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:16px;cursor:pointer}
 .drwsec{font-size:15px;font-weight:700;opacity:.8;margin:16px 8px 5px}
-.stnpop{position:fixed;z-index:99995;min-width:190px;padding:6px;border-radius:14px;background:#fff;color:#0c2454;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 1px rgba(12,36,84,.12);opacity:0;transform:scale(.92);transition:opacity .14s ease-out,transform .16s cubic-bezier(.22,1,.36,1)}
+.stnpop{position:fixed;z-index:99995;min-width:190px;max-height:min(60vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:14px;background:#fff;color:#0c2454;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 1px rgba(12,36,84,.12);opacity:0;transform:scale(.92);transition:opacity .14s ease-out,transform .16s cubic-bezier(.22,1,.36,1)}
 .stnpop.open{opacity:1;transform:none}
 .stnpi{display:block;width:100%;text-align:right;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.stnpi:hover,.stnpi:active{background:rgba(12,36,84,.09)}.stnpi.dg{color:#b3261e}
+.stnpi:hover,.stnpi:active{background:rgba(12,36,84,.09)}.stnpi.dg{color:#b3261e}.stnpi.cur{background:rgba(12,36,84,.12);font-weight:800}
 .stnview{padding:5px 14px;font-size:13px}
 .dri{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:13px;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:right;direction:rtl}
 .dri:hover{background:rgba(255,255,255,.1)}
@@ -1024,7 +1024,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.139</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.141</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1052,7 +1052,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.139</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.141</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1445,7 +1445,7 @@ function makeCombo(f, cfg, onPick){
       else if (openCbx && openCbx.f === f && !cfg.strict && items().length === 1 && normFa(items()[0]) !== normFa(f.value)){ f.value = items()[0]; onPick(f.value); }
     } else if (e.key === 'Escape'){ closeCbx(); }
   }, true);
-  if (cfg.strict) nativePick(f, cfg, onPick);
+  if (cfg.strict && !/Android/i.test(navigator.userAgent || '')) nativePick(f, cfg, onPick);   // Android's native list is a full-screen dialog, so there the small animated list is kept
 }
 function nativePick(f, cfg, onPick){
   var s = document.createElement('select'), tries = 0, ro = null;
@@ -4426,17 +4426,35 @@ function renderStn(page, h, mode){
 function stnPop(btn, items){
   var old = $('stnpop'); if (old){ old.parentNode.removeChild(old); if (old._for === btn) return; }
   var pop = el('div','stnpop'); pop.id = 'stnpop'; pop._for = btn;
-  items.forEach(function(it){ var b = el('button','stnpi' + (it.danger ? ' dg' : '')); b.type = 'button'; b.textContent = it.txt; b.addEventListener('click', function(){ close(); it.fn(); }); pop.appendChild(b); });
+  items.forEach(function(it){ var b = el('button','stnpi' + (it.danger ? ' dg' : '')); b.type = 'button'; b.textContent = it.txt; if (it.cur) b.classList.add('cur'); b.addEventListener('click', function(){ close(); it.fn(); }); pop.appendChild(b); });
   document.body.appendChild(pop);
-  var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+  pop.style.minWidth = Math.max(190, btn.offsetWidth) + 'px'; var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
   var left = Math.min(Math.max(8, r.right - w), vw - w - 8), top = r.bottom + 6, up = false; if (top + h > vh - 8 && r.top - h - 6 > 8){ top = r.top - h - 6; up = true; }
   pop.style.left = left + 'px'; pop.style.top = Math.max(8, top) + 'px'; pop.style.transformOrigin = (up ? 'bottom' : 'top') + ' right';
   requestAnimationFrame(function(){ pop.classList.add('open'); });
-  function close(){ document.removeEventListener('pointerdown', away, true); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); document.removeEventListener('keydown', key, true); if (pop.parentNode) pop.parentNode.removeChild(pop); }
+  function close(){ document.removeEventListener('pointerdown', away, true); window.removeEventListener('scroll', sc, true); window.removeEventListener('resize', close); document.removeEventListener('keydown', key, true); if (pop.parentNode) pop.parentNode.removeChild(pop); }
+  function sc(e){ if (!pop.contains(e.target)) close(); }
   function away(e){ if (!pop.contains(e.target) && e.target !== btn){ close(); } }
   function key(e){ if (e.key === 'Escape') close(); }
-  document.addEventListener('pointerdown', away, true); window.addEventListener('scroll', close, true); window.addEventListener('resize', close); document.addEventListener('keydown', key, true);
+  document.addEventListener('pointerdown', away, true); window.addEventListener('scroll', sc, true); window.addEventListener('resize', close); document.addEventListener('keydown', key, true);
+  var cur = pop.querySelector('.cur'); if (cur) pop.scrollTop = Math.max(0, cur.offsetTop - 60);
 }
+/* Android: every plain <select> opens the same small animated list (the native one is a full-screen dialog there) */
+(function(){
+  if (!/Android/i.test(navigator.userAgent || '')) return;
+  function open(sel){
+    var items = [].map.call(sel.options, function(o){ return {txt: o.textContent || '— خالی —', cur: o.value === sel.value, fn: function(){ if (sel.value !== o.value){ sel.value = o.value; sel.dispatchEvent(new Event('input', {bubbles: true})); sel.dispatchEvent(new Event('change', {bubbles: true})); } }}; });
+    stnPop(sel, items);
+  }
+  function hook(sel){
+    if (sel._ad || sel.classList.contains('nsel') || sel.multiple) return; sel._ad = 1;
+    sel.addEventListener('mousedown', function(e){ e.preventDefault(); sel.blur(); open(sel); });
+    sel.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown'){ e.preventDefault(); open(sel); } });
+  }
+  function scan(n){ if (!n || n.nodeType !== 1) return; if (n.tagName === 'SELECT') hook(n); else if (n.querySelectorAll) [].forEach.call(n.querySelectorAll('select'), hook); }
+  scan(document.body);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes, scan); }); }).observe(document.body, {childList: true, subtree: true});
+})();
 function renderPg(){
   markTab();
   document.body.setAttribute('data-report','1'); document.body.setAttribute('data-phone','1');
@@ -4512,6 +4530,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.56', d:'1.2.141', items:[{adm:'اندروید: همه ی منوهای کشویی (حتی منوهای ساده ی جستجو و فیلتر) به صورت لیست کوچک و انیمیشنی باز می شوند.', usr:'منوهای کشویی در اندروید کوچک و روان باز می شوند.'}]},
+    {v:'1.9.55', d:'1.2.140', items:[{adm:'اندروید: منوهای کشویی فیلدها دوباره به صورت لیست کوچک و انیمیشنی باز می شوند (نه صفحه ی تمام صفحه)؛ آیفون و ویندوز بدون تغییر.', usr:'منوهای کشویی فیلدها در اندروید کوچک و روان باز می شوند.'}]},
     {v:'1.9.54', d:'1.2.139', items:[{adm:'بدون تغییر در موبایل (تصویرها در پوشه ی img کنار برنامه).', usr:''}]},
     {v:'1.9.53', d:'1.2.138', items:[{adm:'تصویرهای PLC Map و TPS Wireing از داخل فایل اصلی جدا و در پوشه ی img کنار برنامه قرار گرفتند (حجم فایل اصلی نصف شد).', usr:''}]},
     {v:'1.9.52', d:'1.2.137', items:[{adm:'عنوان بخش های منوی کشویی دو سایز بزرگ تر شد؛ در جدول Station Location گزینه های ستون عملیات داخل یک دکمه ی «مشاهده» (پنجره ی کشویی) جمع شد.', usr:''}]},
