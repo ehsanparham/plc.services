@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.48">
-<meta name="app-display-version" content="1.2.133">
+<meta name="app-version" content="1.9.50">
+<meta name="app-display-version" content="1.2.135">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -616,6 +616,22 @@ body{overscroll-behavior-x:none}
 .dri.on{background:rgba(255,255,255,.2);box-shadow:inset -3px 0 0 #7fb2ff}
 .dri .di{width:24px;text-align:center;font-size:18px}.dri .dt{flex:1;unicode-bidi:plaintext}.dri .dc{opacity:.7;font-size:12px}
 .dri.sub{padding-right:46px;font-size:14px}
+.drwp{background:var(--mbi,linear-gradient(180deg,#123478,#0a1a40)),var(--mbc,#0a1a40) !important;color:var(--mfg,#fff) !important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dri{color:inherit !important}.drwx{color:inherit !important;background:rgba(127,127,127,.22) !important}
+.dri:hover{background:rgba(127,127,127,.16) !important}.dri.on{background:rgba(127,127,127,.28) !important}
+#umBtn{white-space:nowrap}
+@media (max-width:640px){.actions>.umenu:last-of-type{min-width:fit-content !important;flex:0 0 auto !important}}
+.mgday{font-weight:800;font-size:16px;text-align:center;margin:16px 0 8px;padding:8px 10px;border-radius:12px;background:rgba(127,127,127,.16)}
+.botbar{display:none}
+@media (max-width:640px){
+  .botbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;direction:ltr;justify-content:space-around;align-items:stretch;padding:7px 8px;border-radius:30px;background:var(--mbi,linear-gradient(135deg,rgba(12,36,84,.97),rgba(22,64,140,.96))),var(--mbc,#0c2454);color:var(--mfg,#fff);border:1px solid rgba(127,127,127,.35);box-shadow:0 8px 24px rgba(0,0,0,.4);font-weight:700;transition:transform .26s cubic-bezier(.22,1,.36,1);will-change:transform}
+  .botbar.bbh,body:has(#drw.open) .botbar,body:has(#drw.dragging) .botbar{transform:translate3d(0,170%,0)}
+  .botbar .bbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;margin:0 2px;border:0;border-radius:22px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer;opacity:.88}
+  .botbar .bbi .bi{font-size:20px;line-height:22px;height:22px;display:flex;align-items:center}
+  .botbar .bbi.on{background:rgba(127,127,127,.3);box-shadow:inset 0 0 0 1px rgba(127,127,127,.4);opacity:1}
+  .botbar .bbi.dis{opacity:.38}
+  #desk{padding-bottom:104px !important}
+}
 .dri.ltr{direction:ltr;text-align:left}.dri.ltr .dt{unicode-bidi:normal}
 .dri .bl{height:22px;max-width:76px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 6px;margin-left:auto;flex:0 0 auto}
 .dri.ltr .dt{flex:0 1 auto}
@@ -1002,7 +1018,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.133</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.135</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1030,7 +1046,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.133</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.135</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1135,7 +1151,7 @@ function onAreaChange(form, areaRef, postRef){
 var COMBOS = {
   plc: {E10:{opts:AREAS, strict:true}, G10:postCombo('plc','E10'), I10:postCombo('plc','E10'), K10:numCombo('plc'), M10:{opts:DEVICES, strict:true}, K13:{opts:['20وات','40وات'], strict:true},
         E33:{opts:TPS_TYPES, strict:true}, E35:{opts:TPS_TYPES, strict:true}, E37:{opts:TPS_TYPES, strict:true}, E39:{opts:TPS_TYPES, strict:true},
-        N13:{opts:['پارس تارا','الکترومغناطیس','تبدیل انرژی پردیس','PSP','اسکات','ITI'], strict:true}},
+        N13:{opts:['پارس تارا','الکترومغناطیس','تبدیل انرژی پردیس','PSP','اسکات','Niawell','ITI'], strict:true}},
   dimat: {G4:{opts:['Single Channel','Double Channel'], strict:true}, C5:{opts:['Teleprotection','Data & voice','Data','Voice'], strict:true}},
   lmu: {D11:{opts:AREAS, strict:true}, G11:postCombo('lmu','D11'), I11:postCombo('lmu','D11'), K11:numCombo('lmu'), M11:{opts:['موج نیرو','فراپیام','تکاب','پارسیان','هفلی','ABB','Simens','BBC'], strict:true},
         O11:{opts:['A','B','B,C','A,B','A,B,C'], strict:true}, R11:{opts:['فاز به زمین','فاز به فاز'], strict:true}}
@@ -2174,9 +2190,25 @@ function goMam(k){ if (state.pg !== k){ MAM_EDIT = null; state.pg = k; state.rep
 function drwOpen(){ var o = $('drw'); if (o){ o.classList.add('open'); o.setAttribute('aria-hidden','false'); } }
 function drwClose(){ var o = $('drw'); if (o){ o.classList.remove('open'); o.setAttribute('aria-hidden','true'); } }
 function goStn(key){ if (state.pg !== key){ STN_EDIT = null; state.pg = key; state.tps = ''; state.report = false; state.search = false; state.phone = false; state.daily = false; render(); fadeStage(); $('desk').scrollTop = 0; } }
+/* menus (drawer / bottom bar) follow the header colours of the active theme */
+function syncMenuColors(){
+  try {
+    var h = document.querySelector('header.bar'); if (!h) return; var cs = getComputedStyle(h), de = document.documentElement.style;
+    function solid(v){ return String(v).replace(/rgba\(([^)]*?),\s*([0-9.]+)\)/g, function(m, rgb, a){ return 'rgba(' + rgb + ',' + Math.max(parseFloat(a), 0.96) + ')'; }); }
+    var bi = cs.backgroundImage, bc = cs.backgroundColor, fg = cs.color;
+    var transparent = (bi === 'none') && (/rgba\(\s*0,\s*0,\s*0,\s*0\)/.test(bc) || bc === 'transparent');
+    if (transparent){ bi = 'linear-gradient(135deg,rgba(12,36,84,.97),rgba(22,64,140,.96))'; bc = '#0c2454'; fg = '#fff'; }
+    de.setProperty('--mbi', solid(bi)); de.setProperty('--mbc', solid(bc)); de.setProperty('--mfg', fg);
+  } catch (e) {}
+}
+new MutationObserver(function(){ setTimeout(syncMenuColors, 60); }).observe(document.body, {attributes: true, attributeFilter: ['data-theme']});
+setTimeout(syncMenuColors, 400);
 function buildDrawer(nav){
   var o = $('drw');
-  if (!o){ o = el('div','drwov'); o.id = 'drw'; var dm = el('div','drwdim'); dm.addEventListener('click', drwClose); o.appendChild(dm); var pn = el('div','drwp'); pn.id = 'drwp'; o.appendChild(pn); document.body.appendChild(o); }
+  if (!o){ o = el('div','drwov'); o.id = 'drw'; var dm = el('div','drwdim'); dm.addEventListener('click', drwClose); o.appendChild(dm); var pn = el('div','drwp'); pn.id = 'drwp'; o.appendChild(pn);
+    function lockScroll(e){ if (!o.classList.contains('open')) return; var q = $('drwp'); if (q.contains(e.target) && q.scrollHeight > q.clientHeight + 1) return; e.preventDefault(); }
+    o.addEventListener('touchmove', lockScroll, {passive: false}); o.addEventListener('wheel', lockScroll, {passive: false});
+    document.body.appendChild(o); }
   var p = $('drwp'); p.innerHTML = '';
   var hd = el('div','drwh'), tt = el('span'), xb = el('button','drwx'); tt.textContent = 'منو'; xb.type = 'button'; xb.textContent = '✕'; xb.setAttribute('aria-label','بستن'); xb.addEventListener('click', drwClose); hd.appendChild(tt); hd.appendChild(xb); p.appendChild(hd);
   var btns = [].slice.call(nav.children).filter(function(t){ return t.tagName === 'BUTTON'; });
@@ -2229,6 +2261,31 @@ function buildDrawer(nav){
 }
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') drwClose(); });
 
+/* bottom navigation bar (phone): PLC, LMU, device brand form, location, phone */
+var BB_LAST = 0;
+function buildBotBar(){
+  var b = $('botbar'); if (!b){ b = document.createElement('nav'); b.id = 'botbar'; b.className = 'botbar'; document.body.appendChild(b); }
+  b.innerHTML = ''; b.classList.remove('bbh'); if (!session) return;
+  var none = !state.report && !state.search && !state.phone && !state.pg && !state.daily;
+  function idx(k){ for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].key === k) return i; return -1; }
+  function it(ic, txt, on, dis, fn){ var x = el('button','bbi' + (on ? ' on' : '') + (dis ? ' dis' : '')); x.type = 'button'; var a = el('span','bi'), c = el('span'); if (/^</.test(ic)) a.innerHTML = ic; else a.textContent = ic; c.textContent = txt; x.appendChild(a); x.appendChild(c); x.addEventListener('click', fn); b.appendChild(x); }
+  function form(i){ if (i < 0) return; if (i !== state.active || !none){ state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = i; render(); fadeStage(); $('desk').scrollTop = 0; } }
+  var pi = idx('plc'), li = idx('lmu');
+  it('📋', 'PLC', none && state.active === pi, false, function(){ form(pi); });
+  it('📡', 'LMU', none && state.active === li, false, function(){ form(li); });
+  var dk = DEV_FORM[String((state.vals.plc || {}).M10 || '').trim().toLowerCase()], di = dk ? idx(dk) : -1;
+  it('🏷', dk ? dk.toUpperCase() : 'Device', none && di >= 0 && state.active === di, di < 0, function(){ if (di < 0) toast('ابتدا نام دستگاه را در فرم PLC انتخاب کنید'); else form(di); });
+  var pin = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  var ph = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>';
+  if (can('stn_view')) it(pin, 'Location', state.pg === 'stn' || state.pg === 'stnadd', false, function(){ goStn('stn'); });
+  if (can('phone_view')) it(ph, 'Phone', !!state.phone && !state.search, false, function(){ var t = [].filter.call($('tabs').children, function(x){ return /Station Telephone/.test(x.textContent); })[0]; if (t) t.click(); });
+}
+window.addEventListener('scroll', function(e){
+  var b = $('botbar'); if (!b) return; var t = e.target, se = document.scrollingElement;
+  var s = (t === document || t === se) ? se : (t && t.id === 'desk' ? t : null); if (!s) return;
+  var y = s.scrollTop; if (y <= 24 || y < BB_LAST - 8) b.classList.remove('bbh'); else if (y > BB_LAST + 8 && y > 70) b.classList.add('bbh');
+  if (Math.abs(y - BB_LAST) > 8) BB_LAST = y;
+}, true);
 function markTab(){
   var bb = $('btnBackup'); if (bb) bb.style.display = (session && !session.admin && state.report && !state.search) ? '' : 'none';
   var nav = $('tabs'); nav.innerHTML='';
@@ -2247,7 +2304,7 @@ function pgTab(lbl, key, on){ var t = el('button','tab r3h'+(on?' on':'')); t.te
   if (!adm && can('sea_view')){ n3++; var sb = el('button','tab r3'+(state.search?' on':'')); sb.textContent = '🔍 Search'; sb.addEventListener('click', function(){ if (!state.search){ state.search=true; state.report=false; state.phone=false; state.pg = ''; render(); fadeStage(); $('desk').scrollTop=0; } }); nav.appendChild(sb); }
   nav.className = 'tabs n3-' + n3 + ((can('phone_view') || can('map_view') || can('tps_view') || can('stn_view')) ? ' many' : '');
   document.body.setAttribute('data-repmain', (state.report && !state.search && !state.phone && !state.pg && !state.daily) ? '1' : '');
-  buildDrawer(nav);
+  buildDrawer(nav); buildBotBar();
   var sr = $('srBtn'); if (sr){ sr.style.display = adm ? '' : 'none'; sr.classList.toggle('on', !!state.search); }
 }
 
@@ -2919,6 +2976,12 @@ function freezeDates(sh, vals, date){ // keep the date shown in a form fixed in 
   (sh.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim()) && (vals[c.ref] === undefined || String(vals[c.ref]).trim() === '') && date) vals[c.ref] = date; });
 }
 function recVals(r){ var v = JSON.parse(JSON.stringify(r.vals || {})), sh = shByKey(r.form); if (sh) freezeDates(sh, v, r.date); return v; }
+var LREG = {};   // last archived record per form: if only the date is corrected afterwards, that record is replaced instead of adding a new one
+function sameNoDate(sh, a, b){
+  var refs = []; (sh.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim())) refs.push(c.ref); });
+  function norm(v){ var o = {}; Object.keys(v || {}).sort().forEach(function(k){ if (refs.indexOf(k) < 0) o[k] = v[k]; }); return JSON.stringify(o); }
+  return norm(a) === norm(b);
+}
 function addRecord(sh){
   var vals = state.vals[sh.key];
   if (!hasData(sh.key)) return false;
@@ -2930,9 +2993,11 @@ function addRecord(sh){
     user: session ? session.name : '', uid: session ? session.u : '', form: sh.key, post: post, sup: supFor(vals[REFS[sh.key] && REFS[sh.key].area]) || (info && info.sup) || '', vals: snap};
   var eid = state.edit && state.edit[sh.key], er = null; if (eid) RECS.forEach(function(x){ if (x.id === eid) er = x; });
   addRecord.upd = false;
-  if (er && (er.uid === rec.uid || (session && session.admin))){ er.vals = snap; er.post = post; er.date = date; er.dk = rec.dk; er.ts = rec.ts; er.time = rec.time; er.sup = rec.sup; addRecord.upd = true; return saveRecs(); }   // an opened record is replaced, never duplicated (an admin may correct anybody's record; it keeps its original owner)
-  if (last && JSON.stringify(last.vals) === snapStr && last.date === date && last.uid === rec.uid){ last.ts = rec.ts; last.time = rec.time; return saveRecs(); }
-  RECS.push(rec); return saveRecs();
+  if (er && (er.uid === rec.uid || (session && session.admin))){ er.vals = snap; er.post = post; er.date = date; er.dk = rec.dk; er.ts = rec.ts; er.time = rec.time; er.sup = rec.sup; addRecord.upd = true; LREG[sh.key] = er.id; return saveRecs(); }   // an opened record is replaced, never duplicated (an admin may correct anybody's record; it keeps its original owner)
+  var lid = LREG[sh.key], lr = null; if (lid) RECS.forEach(function(x){ if (x.id === lid) lr = x; });
+  if (lr && lr.uid === rec.uid && lr.date !== date && sameNoDate(sh, lr.vals, snap)){ lr.vals = snap; lr.post = post; lr.date = date; lr.dk = rec.dk; lr.ts = rec.ts; lr.time = rec.time; lr.sup = rec.sup; addRecord.upd = true; return saveRecs(); }   // only the date was corrected: replace the record just archived
+  if (last && JSON.stringify(last.vals) === snapStr && last.date === date && last.uid === rec.uid){ last.ts = rec.ts; last.time = rec.time; LREG[sh.key] = last.id; return saveRecs(); }
+  RECS.push(rec); LREG[sh.key] = rec.id; return saveRecs();
 }
 function shByKey(k){ for (var i=0;i<SHEETS.length;i++) if (SHEETS[i].key === k) return SHEETS[i]; return null; }
 var REFS = {plc:{area:'E10',post:'G10',line:'I10',num:'K10',phone:'R27',device:'M10'}, lmu:{area:'D11',post:'G11',line:'I11',num:'K11',device:'M11',phase:'O11',coupling:'R11'}, selta:{post:'C3',line:'C4',num:'I3'}, abb:{post:'C3',line:'C4',num:'I3'}, dimat:{post:'C3',line:'C4',num:'K5'}};   // Dimat has no line number box: its "IP Address" box (K5) is what the report shows as the line number
@@ -3334,13 +3399,27 @@ function renderReport(){
     listBox.innerHTML = '';
     var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; listBox.appendChild(t2);
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = '—'; listBox.appendChild(e1); return; }
-    var tb = table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
+    function mkTable(list){ return table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
       var mine = session && (session.admin || r.uid === session.u);
       if (mine){ var b0 = el('button','btn sec'); b0.textContent = 'Excel'; b0.style.marginInlineEnd = '6px'; b0.addEventListener('click', function(){ exportRecordXlsx(r); }); td.appendChild(b0); }
       if (mine && can('rep_open')){ var b1 = el('button','btn sec'); b1.textContent = 'مشاهده و اصلاح'; b1.addEventListener('click', function(){ openRecord(r); }); td.appendChild(b1); }
       if (mine && can('rep_delete')){ var b2 = el('button','btn sec'); b2.textContent = 'حذف'; b2.style.marginInlineStart = '6px'; b2.addEventListener('click', function(){ if (confirm('این رکورد حذف شود؟')){ RECS = RECS.filter(function(x){ return x.id !== r.id; }); saveRecs(); refresh(); } }); td.appendChild(b2); }
-    });
-    listBox.appendChild(tb);
+    }); }
+    var gk = [], gm = {}; list.forEach(function(r){ var k = r.dk || r.date || ''; if (!gm[k]){ gm[k] = []; gk.push(k); } gm[k].push(r); });
+    gk.forEach(function(k){ var g = gm[k], h3 = el('div','mgday'); h3.textContent = 'فرم‌های ' + dayLabel(g[0].date || k); listBox.appendChild(h3); listBox.appendChild(mkTable(g)); });
+  }
+  function j2g(jy, jm, jd){
+    jy -= 979; jm -= 1; jd -= 1; var jdn = 365 * jy + Math.floor(jy / 33) * 8 + Math.floor((jy % 33 + 3) / 4);
+    for (var i = 0; i < jm; i++) jdn += i < 6 ? 31 : 30; jdn += jd; var gdn = jdn + 79, gy = 1600 + 400 * Math.floor(gdn / 146097), lp = true, gmo = [31,28,31,30,31,30,31,31,30,31,30,31];
+    gdn = gdn % 146097; if (gdn >= 36525){ gdn--; gy += 100 * Math.floor(gdn / 36524); gdn = gdn % 36524; if (gdn >= 365) gdn++; else lp = false; }
+    gy += 4 * Math.floor(gdn / 1461); gdn = gdn % 1461; if (gdn >= 366){ lp = false; gdn--; gy += Math.floor(gdn / 365); gdn = gdn % 365; }
+    for (var k = 0; gdn >= gmo[k] + (k === 1 && lp ? 1 : 0); k++) gdn -= gmo[k] + (k === 1 && lp ? 1 : 0); return [gy, k + 1, gdn + 1];
+  }
+  function dayLabel(d){
+    var s = faDigits(String(d || '')).replace(/[^0-9\/]/g, ''), p = s.split('/');
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return String(d || '—');
+    var g = j2g(+p[0], +p[1], +p[2]), wd = new Date(Date.UTC(g[0], g[1] - 1, g[2])).getUTCDay();
+    return ['یکشنبه','دوشنبه','سه شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'][wd] + ' ' + String(d);
   }
   function table(cols, rows, act){
     var wrap = el('div','mscroll nofit'); var t = el('table','mrt'); var thd = document.createElement('thead'), tr = document.createElement('tr');
@@ -3620,7 +3699,7 @@ function clearForm(sh){   // removes only what was typed / picked by hand; defau
     Object.keys(SYNC).forEach(function(q){ delete state.vals.lmu[SYNC[q]]; if (pv[q] !== undefined && String(pv[q]).trim() !== '') state.vals.lmu[SYNC[q]] = pv[q]; });
     state.base.lmu = JSON.parse(JSON.stringify(state.vals.lmu));
   }
-  delete devLast[key]; if (state.edit) delete state.edit[key];
+  delete devLast[key]; delete LREG[key]; if (state.edit) delete state.edit[key];
 }
 $('btnClear').addEventListener('click', function(){
   var sh = SHEETS[state.active];
@@ -3741,7 +3820,7 @@ function showWelcome(name){
   showWelcome._t = setTimeout(function(){ w.classList.add('out'); }, 3000);   // fades out after 3 s
 }
 function refreshHeader(){
-  $('umName').textContent = session ? session.name : '';
+  $('umName').textContent = session ? (session.admin ? session.name : (function(n){ var w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w.slice(1).join(' ') : w[0]; })(session.name)) : '';
   $('miAdmin').style.display = (session && session.admin) ? 'block' : 'none'; $('miLog').style.display = (session && session.admin) ? 'block' : 'none';
   $('miPerms').style.display = (session && session.admin) ? 'block' : 'none';
   $('hdrMeta').textContent = '\u200F - تاریخ: ' + (info.date || '—');
@@ -4410,6 +4489,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.50', d:'1.2.135', items:[{adm:'ثبت در بایگانی: اگر بعد از ثبت، با همان فرم باز، فقط تاریخ اصلاح شود و بقیه ی اطلاعات یکی باشد، همان رکورد قبلی جایگزین می شود و رکورد جدید ثبت نمی شود.', usr:'ثبت در بایگانی: با اصلاح تاریخِ فرمِ تازه ثبت شده، رکورد قبلی جایگزین می شود.'}]},
+    {v:'1.9.49', d:'1.2.134', items:[{adm:'منوی پایین صفحه (فقط موبایل)، قفل اسکرول و رنگ تم برای منوی کشویی، گزینه ی Niawell در مدل شارژر، نمایش فقط فامیلی کاربران عادی روی دکمه ی پروفایل، و فهرست فرم های Report به صورت جدول های تفکیک شده بر اساس روز.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.48', d:'1.2.133', items:[{adm:'دکمه ی منو با لمس مثل دکمه ی پروفایل (هنگام برداشتن انگشت) باز می شود.', usr:''}]},
     {v:'1.9.47', d:'1.2.132', items:[{adm:'منوی کشویی با کشیدن انگشت روی صفحه (از راست به چپ) باز و (از چپ به راست) بسته می شود و هم زمان با انگشت حرکت می کند.', usr:''}]},
     {v:'1.9.46', d:'1.2.131', items:[{adm:'منوی کشویی با کشیدن انگشت روی صفحه (از راست به چپ) باز و (از چپ به راست) بسته می شود و هم زمان با انگشت حرکت می کند.', usr:''}]},
