@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.58">
-<meta name="app-display-version" content="1.2.143">
+<meta name="app-version" content="1.9.59">
+<meta name="app-display-version" content="1.2.144">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -630,6 +630,7 @@ body{overscroll-behavior-x:none}
 .botbar{display:none}
 @media (max-width:640px){
   .botbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;direction:ltr;justify-content:space-around;align-items:stretch;padding:7px 8px;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05)),var(--mgi,none),var(--mgc,rgba(12,36,84,.55));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);color:var(--mfg,#fff);border:1px solid rgba(255,255,255,.38);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);font-weight:700;transition:transform .26s cubic-bezier(.22,1,.36,1);will-change:transform}
+  body:not([data-view="app"]) .botbar{display:none !important}
   .botbar.bbh,body:has(#drw.open) .botbar,body:has(#drw.dragging) .botbar{transform:translate3d(0,170%,0)}
   .botbar .bbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;margin:0 2px;border:0;border-radius:22px;background:transparent;color:inherit;font:inherit;font-size:11px;cursor:pointer;opacity:.88}
   .botbar .bbi .bi{font-size:20px;line-height:22px;height:22px;display:flex;align-items:center}
@@ -1024,7 +1025,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.143</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.144</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1052,7 +1053,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.143</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.144</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4620,6 +4621,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.59', d:'1.2.144', items:[{adm:'منوی متحرک پایین فقط بعد از ورود کامل به سامانه (پس از انتخاب ناحیه و تاریخ و زدن ورود) نمایش داده می شود و در صفحه ی ورود و انتخاب ناحیه/تاریخ و بعد از خروج دیده نمی شود.', usr:'منوی پایین فقط داخل سامانه نمایش داده می شود.'}]},
     {v:'1.9.58', d:'1.2.143', items:[{adm:'بانک فرکانس: اگر فرکانس یک ایستگاه هم در فرم چک لیست PLC (یا فرم دستگاه) و هم در «ثبت فرکانس ایستگاه» ثبت شود، فقط یک ردیف نمایش داده می شود (شماره خط خالی هم مانع تشخیص تکراری نیست). اگر یک ایستگاه فرکانس های متفاوت داشته باشد، همه ثبت و نمایش داده می شوند.', usr:''}]},
     {v:'1.9.57', d:'1.2.142', items:[{adm:'بانک فرکانس ها از Report به بخش اطلاعات (قبل از Station Location) منتقل و به Station Frequency Bank تغییر نام یافت. این بخش دو قسمت دارد: «فرکانس ایستگاه ها» (جدول با ستون ناحیه و قابلیت جستجو، در نمایش، Excel و تصویر) و «ثبت فرکانس ایستگاه» (ناحیه، نام پست، نام خط، شماره خط، نام دستگاه، TX و RX با Single/Double Channel؛ پس از ثبت، پیام ثبت فرکانس ایستگاه انتخاب شده نمایش داده می شود).', usr:''}]},
     {v:'1.9.56', d:'1.2.141', items:[{adm:'اندروید: همه ی منوهای کشویی (حتی منوهای ساده ی جستجو و فیلتر) به صورت لیست کوچک و انیمیشنی باز می شوند.', usr:'منوهای کشویی در اندروید کوچک و روان باز می شوند.'}]},
