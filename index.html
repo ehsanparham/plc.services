@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.56">
-<meta name="app-display-version" content="1.2.141">
+<meta name="app-version" content="1.9.58">
+<meta name="app-display-version" content="1.2.143">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1024,7 +1024,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.141</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.143</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1052,7 +1052,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.141</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.143</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1096,8 +1096,10 @@ var TPS_TYPES = ['DTT','Dis-SUB 1','DeF','Dis-SUB 2'];
 // Posts (substations) of each area: fill in as  'ناحیه': ['پست ۱','پست ۲', ...]
 var POSTS = {"داراب":["داراب","رستاق","جنت شهر","نقش شاپور","دارابگرد","فسارود","فسا"],"سورمق":["سورمق","صغاد","آباده","اقلید","ایزدخواست","پاسارگاد","حسن آباد","بیدگل","مرودشت","دهبید","خرمبید","علی آباد","آسپاس"],"پاسارگاد":["پاسارگاد","سورمق","فسا","سرچهان","قادرآباد","سیدان","ارسنجان","آباده طشک","سعادتشهر"],"مرودشت":["مرودشت","سورمق","بیدگل","حسن آباد","نیروگاه فارس","سهل آباد","تخت جمشید","صدرا","زرقان","مهجن آباد","پمپاژ","مجتمع گوشت","درودزن"],"لار":["لار","جهرم","نصیرخانی","نیروگاه جهرم","خنج","لطیفی","ایراهستان","کورده","گراش","اوز","قیصریه"],"نی ریز":["نیریز","فولاد نیریز","فسا","غدیرگه","دانشگاه آزاد نیریز","قطرویه","مشکان"],"فسا":["فسا","نیروگاه جهرم","ذوب آهن","نیروگاه فارس","پاسارگاد","نیریز","داراب","ایج","استهبان","کوشک قاضی","فسا دو","خرامه","ششده","زنگنه","زاهدشهر"],"کازرون":["نیروگاه کازرون","چنارشاهیجان","قائمیه","ملک مکان","برازجان","پریشان","بالاده","سلمان","پردیس","کازرون"],"قائمیه":["چنارشاهیجان","ملک مکان","نیروگاه کازرون","نورآباد","شولستان","بوشیگان","قائمیه","چغادک"],"شیراز":["ملک مکان","نیروگاه حافظ","نیروگاه کازرون","قائمیه","چنارشاهیجان","صدرا","نیروگاه فارس","دهنو","سفیر","شیراز","اکبرآباد","برف فروشان","خانه زنیان","سعدی","توربین","داریون","دیندارلو","نصر","مرودشت","دانشگاه","سپیدان","دالین","بانش","سینا","تله بیضا","امام زاده","فیروزآباد","فسا","بابا حاجی","سیمان فیروزآباد","کوار","شهروزشهر","شهرک صنعتی","صنعت","پایگاه","مدرس","ذوب آهن"],"جهرم":["نیروگاه جهرم","فسا","انرژی بر غدیر","سیمکان","لار","جهرم","نصیرخانی","نارنجستان","جهرم یک","خفر","بنارویه","حاجی آباد","جویم","دشت دال","امام شهر","قدمگاه","مبارک آباد","قیر"],"فیروزآباد":["فیروزآباد","نیروگاه فارس","میمند","شاکری","فراشبند","موشگان","دهرم","کربنات سدیم","ذوب آهن","فسا","نیروگاه حافظ"],"لامرد":["لامرد","انرژی بر غدیر","سیمان لامرد","جهاد","قائد","گله دار","دماوند","نفت","پارس","نیروگاه جهرم","نیروگاه عسلویه"],"بوشهر":["برازجان","نیروگاه گناوه","چغادک","نیروگاه کازرون","دهقاید","فرهنگ","برازجان2","تنگ ارم","طبیعت","بوشهرگازی","بوشهر2","نیروگاه اتمی بوشهر","دشتستان","جائینک","رستمی","عالی شهر","دشتی","کنگان","پتروپالایش","LNG","نیروگاه عسلویه","پارس","گازی کنگان","بهارستان","گناوه","بینک","میاندشت","تلمبه خانه","دیلم"]};   // names (posts + lines) of each area, from number_for_map.xlsx8-1405.xlsx
 var NUMS = {"داراب":[["داراب","رستاق",["604","605"]],["داراب","جنت شهر",["611"]],["داراب","نقش شاپور",["602"]],["داراب","دارابگرد",["601","602"]],["داراب","فسارود",["612","613"]],["داراب","فسا",["813","814"]]],"سورمق":[["سورمق","صغاد",["604"]],["سورمق","آباده",["609"]],["سورمق","اقلید",["611"]],["سورمق","ایزدخواست",["823"]],["سورمق","پاسارگاد",["921"]],["سورمق","حسن آباد",["818"]],["سورمق","بیدگل",["818"]],["سورمق","مرودشت",["818"]],["سورمق","دهبید",["607"]],["سورمق","خرمبید",["608"]],["سورمق","علی آباد",["602"]],["علی آباد","آسپاس",["614","634"]],["علی آباد","اقلید",["613"]]],"پاسارگاد":[["پاسارگاد","سورمق",["921"]],["پاسارگاد","فسا",["926"]],["پاسارگاد","سرچهان",["622","623"]],["پاسارگاد","قادرآباد",["625"]],["پاسارگاد","سیدان",["626"]],["پاسارگاد","ارسنجان",["620"]],["پاسارگاد","آباده طشک",["621"]],["پاسارگاد","سعادتشهر",["624","627"]]],"مرودشت":[["مرودشت","سورمق",["818"]],["مرودشت","بیدگل",["818"]],["مرودشت","حسن آباد",["818"]],["مرودشت","نیروگاه فارس",["830"]],["مرودشت","سهل آباد",["603","604"]],["مرودشت","تخت جمشید",["607"]],["مرودشت","صدرا",["809"]],["زرقان","سهل آباد",["603"]],["مهجن آباد","پمپاژ",["615"]],["مجتمع گوشت","درودزن",["632"]],["مجتمع گوشت","پمپاژ",["632"]]],"لار":[["لار","جهرم",["808"]],["لار","نصیرخانی",["808"]],["لار","نیروگاه جهرم",["834"]],["لار","خنج",["603","604"]],["لار","لطیفی",["609","610"]],["لار","ایراهستان",["612","613"]],["لار","کورده",["610"]],["لار","گراش",["605","607"]],["لار","اوز",["606","608"]],["لار","قیصریه",["611"]]],"نی ریز":[["نیریز","فولاد نیریز",["906"]],["نیریز","فسا",["928"]],["نیریز","غدیرگه",["611","612"]],["نیریز","دانشگاه آزاد نیریز",["617","618"]],["نیریز","قطرویه",["616"]],["نیریز","مشکان",["613","614"]]],"فسا":[["فسا","نیروگاه جهرم",["816","817","819","904"]],["فسا","ذوب آهن",["927"]],["فسا","نیروگاه فارس",["832","833"]],["فسا","پاسارگاد",["926"]],["فسا","نیریز",["928"]],["فسا","داراب",["813","814"]],["فسا","ایج",["606"]],["فسا","استهبان",["603","604","605"]],["فسا","کوشک قاضی",["621"]],["فسا","فسا دو",["622"]],["فسا","خرامه",["602"]],["فسا","ششده",["609","610"]],["ششده","زنگنه",["614"]],["کوشک قاضی","زاهدشهر",["627"]]],"کازرون":[["نیروگاه کازرون","چنارشاهیجان",["806","821","822"]],["نیروگاه کازرون","قائمیه",["914"]],["نیروگاه کازرون","ملک مکان",["939"]],["نیروگاه کازرون","برازجان",["804","805"]],["پریشان","بالاده",["635"]],["پریشان","سلمان",["619"]],["پریشان","پردیس",["619"]],["پریشان","کازرون",["609","610"]]],"قائمیه":[["چنارشاهیجان","ملک مکان",["817","819"]],["چنارشاهیجان","نیروگاه کازرون",["821","806","822"]],["چنارشاهیجان","نورآباد",["604"]],["چنارشاهیجان","شولستان",["605","606"]],["چنارشاهیجان","بوشیگان",["603"]],["قائمیه","ملک مکان",["910"]],["قائمیه","چغادک",["911"]],["قائمیه","نیروگاه کازرون",["914"]]],"شیراز":[["ملک مکان","نیروگاه حافظ",["935"]],["ملک مکان","نیروگاه کازرون",["939"]],["ملک مکان","قائمیه",["910"]],["ملک مکان","چنارشاهیجان",["819","817"]],["ملک مکان","صدرا",["829"]],["ملک مکان","نیروگاه فارس",["827","838"]],["ملک مکان","دهنو",["826"]],["ملک مکان","سفیر",["838"]],["شیراز","اکبرآباد",["632"]],["شیراز","برف فروشان",["632"]],["شیراز","خانه زنیان",["607"]],["سعدی","نیروگاه فارس",["801"]],["سعدی","صدرا",["815"]],["سعدی","توربین",["802"]],["سعدی","داریون",["601"]],["سعدی","دیندارلو",["601"]],["سعدی","نصر",["609","610"]],["صدرا","ملک مکان",["829"]],["صدرا","مرودشت",["809"]],["صدرا","دانشگاه",["803"]],["صدرا","سعدی",["815"]],["صدرا","سپیدان",["603"]],["صدرا","دالین",["603"]],["صدرا","بانش",["602"]],["صدرا","سینا",["608"]],["صدرا","تله بیضا",["604","617"]],["صدرا","امام زاده",["604","617"]],["نیروگاه فارس","ملک مکان",["827","838"]],["نیروگاه فارس","فیروزآباد",["835","836"]],["نیروگاه فارس","دهنو",["828"]],["نیروگاه فارس","سفیر",["838"]],["نیروگاه فارس","فسا",["832","833"]],["نیروگاه فارس","مرودشت",["830"]],["نیروگاه فارس","سعدی",["801"]],["نیروگاه فارس","دانشگاه",["839"]],["دهنو","بابا حاجی",["601","602"]],["دهنو","سیمان فیروزآباد",["634"]],["دهنو","کوار",["603"]],["دهنو","شهروزشهر",["610"]],["دهنو","شهرک صنعتی",["605"]],["دهنو","صنعت",["606"]],["دهنو","پایگاه",["609"]],["پایگاه","مدرس",["627","618"]],["دانشگاه","صدرا",["803"]],["دانشگاه","نیروگاه فارس",["839"]],["تله بیضا","صدرا",["617"]],["امام زاده","صدرا",["617"]],["ذوب آهن","فسا",["927"]],["فسا","ذوب آهن",["927"]],["ذوب آهن","نیروگاه حافظ",["933"]],["نیروگاه حافظ","ذوب آهن",["933"]]],"جهرم":[["نیروگاه جهرم","فسا",["904","816","817","819"]],["نیروگاه جهرم","انرژی بر غدیر",["908"]],["نیروگاه جهرم","سیمکان",["820"]],["نیروگاه جهرم","لار",["834"]],["نیروگاه جهرم","جهرم",["821","822"]],["جهرم","سیمکان",["823"]],["جهرم","نیروگاه جهرم",["821","822"]],["جهرم","لار",["808"]],["جهرم","نصیرخانی",["808"]],["جهرم","نارنجستان",["604"]],["جهرم","جهرم یک",["601","603"]],["جهرم","خفر",["602","605"]],["نصیرخانی","جهرم",["808"]],["نصیرخانی","لار",["808"]],["نصیرخانی","بنارویه",["618"]],["نصیرخانی","حاجی آباد",["609","618"]],["جویم","جهرم",["607","608"]],["سیمکان","جهرم",["823"]],["سیمکان","نیروگاه جهرم",["820"]],["سیمکان","دشت دال",["622"]],["سیمکان","امام شهر",["627"]],["سیمکان","قدمگاه",["622"]],["سیمکان","مبارک آباد",["625"]],["سیمکان","قیر",["623","624"]]],"فیروزآباد":[["فیروزآباد","نیروگاه فارس",["835","836"]],["فیروزآباد","میمند",["622"]],["فیروزآباد","شاکری",["602","605"]],["فیروزآباد","فراشبند",["612","613"]],["فیروزآباد","موشگان",["606"]],["موشگان","دهرم",["608"]],["موشگان","کربنات سدیم",["607"]],["ذوب آهن","فسا",["927"]],["فسا","ذوب آهن",["927"]],["ذوب آهن","نیروگاه حافظ",["933"]],["نیروگاه حافظ","ذوب آهن",["933"]]],"لامرد":[["لامرد","انرژی بر غدیر",["924"]],["لامرد","سیمان لامرد",["712","713"]],["لامرد","جهاد",["719"]],["لامرد","قائد",["718"]],["گله دار","دماوند",["937","934"]],["گله دار","نفت",["935"]],["گله دار","پارس",["903"]],["انرژی بر غدیر","لامرد",["924"]],["انرژی بر غدیر","نیروگاه جهرم",["908"]],["انرژی بر غدیر","نیروگاه عسلویه",["915","925"]]],"بوشهر":[["برازجان","نیروگاه گناوه",["810"]],["برازجان","چغادک",["826","837"]],["برازجان","نیروگاه کازرون",["804","805"]],["برازجان","دهقاید",["609"]],["برازجان","فرهنگ",["607"]],["برازجان","برازجان2",["604","611"]],["برازجان","تنگ ارم",["601"]],["برازجان","طبیعت",["601"]],["بوشهرگازی","بوشهر2",["827"]],["بوشهرگازی","نیروگاه اتمی بوشهر",["830","831"]],["بوشهر2","بوشهرگازی",["827"]],["بوشهر2","چغادک",["823","824"]],["چغادک","نیروگاه اتمی بوشهر",["918","919"]],["چغادک","بوشهر2",["823","824"]],["چغادک","دشتستان",["837"]],["چغادک","برازجان",["826","837"]],["چغادک","جائینک",["704"]],["چغادک","رستمی",["704"]],["چغادک","عالی شهر",["702"]],["چغادک","دشتی",["917"]],["دشتی","کنگان",["92","926"]],["کنگان","پتروپالایش",["931","932"]],["کنگان","LNG",["920"]],["نیروگاه عسلویه","پارس",["912","913","901","902"]],["پارس","نیروگاه عسلویه",["912","913","901","902"]],["گازی کنگان","بهارستان",["717","719"]],["بهارستان","گازی کنگان",["717","719"]],["نیروگاه گناوه","گناوه",["825","835"]],["نیروگاه گناوه","دشتستان",["820"]],["نیروگاه گناوه","میاندشت",["820"]],["گناوه","نیروگاه گناوه",["825","835"]],["بینک","گناوه",["836"]],["گناوه","بینک",["836"]],["گناوه","تلمبه خانه",["809"]],["تلمبه خانه","گناوه",["809"]],["تلمبه خانه","دیلم",["807"]],["دیلم","تلمبه خانه",["807"]],["دشتستان","نیروگاه گناوه",["820"]],["دشتستان","میاندشت",["820"]],["میاندشت","دشتستان",["820"]],["میاندشت","نیروگاه گناوه",["820"]]]};
+var FRQV = {};
+function fv(form){ return form === 'frq' ? FRQV : (state.vals[form] || {}); }
 function numOpts(form){
-  var v = state.vals[form] || {}, R = form === 'lmu' ? {a:'D11',p:'G11',l:'I11'} : {a:'E10',p:'G10',l:'I10'};
+  var v = fv(form), R = form === 'lmu' ? {a:'D11',p:'G11',l:'I11'} : {a:'E10',p:'G10',l:'I10'};
   var area = String(v[R.a] || '').trim(), post = String(v[R.p] || '').replace(/\s+/g,' ').trim(), line = String(v[R.l] || '').replace(/\s+/g,' ').trim();
   if (!line) return [];
   var rows = (NUMS[area] || []).filter(function(r){ return r[1] === line; }), byPost = rows.filter(function(r){ return r[0] === post; });
@@ -1110,10 +1112,10 @@ function numOpts(form){
 }
 function numCombo(form){
   return {strict:false, opts: function(){ return numOpts(form); },
-          emptyMsg: function(){ var v = state.vals[form] || {}; return String(v[form === 'lmu' ? 'I11' : 'I10'] || '').trim() ? 'برای این خط شماره‌ای ثبت نشده است (شماره را تایپ کنید)' : 'ابتدا نام خط را انتخاب کنید'; }};
+          emptyMsg: function(){ var v = fv(form); return String(v[form === 'lmu' ? 'I11' : 'I10'] || '').trim() ? 'برای این خط شماره‌ای ثبت نشده است (شماره را تایپ کنید)' : 'ابتدا نام خط را انتخاب کنید'; }};
 }
 function refreshNum(form){   // after a line / post is picked, the line number from the Excel list is filled in (the user can still change it)
-  var v = state.vals[form], ref = form === 'lmu' ? 'K11' : 'K10', cur = String(v[ref] || '').trim(), opts = numOpts(form);
+  var v = fv(form), ref = form === 'lmu' ? 'K11' : 'K10', cur = String(v[ref] || '').trim(), opts = numOpts(form);
   var known = false;   // is the current number one of the listed numbers (in any area)?
   Object.keys(NUMS).forEach(function(k){ NUMS[k].forEach(function(r){ if (r[2].indexOf(cur) >= 0) known = true; }); });
   var want = null;
@@ -1122,10 +1124,10 @@ function refreshNum(form){   // after a line / post is picked, the line number f
   if (want === null) return;
   v[ref] = want; var fld = document.querySelector('#stage [data-ref="'+ref+'"]'); if (fld) fld.value = want;
   if (form === 'plc'){ syncLmu('K10', want); syncDevice(); }
-  saveSoon(); markTab();
+  if (form !== 'frq'){ saveSoon(); markTab(); }
 }
 function postCombo(form, areaRef){
-  function area(){ return String((state.vals[form] || {})[areaRef] || '').trim(); }
+  function area(){ return String(fv(form)[areaRef] || '').trim(); }
   return {strict:true, opts: function(){ return POSTS[area()] || []; },
           emptyMsg: function(){ return area() ? (POSTS[area()] && POSTS[area()].length ? '' : 'برای این ناحیه موردی ثبت نشده است') : 'ابتدا ناحیه را انتخاب کنید (یا نام پست را تایپ کنید)'; }};
 }
@@ -1143,8 +1145,8 @@ function applyAreaSup(form, area){
   saveSoon();
 }
 function onAreaChange(form, areaRef, postRef){
-  applyAreaSup(form, (state.vals[form] || {})[areaRef]);   // a post / line that belongs to another area is cleared when the area changes
-  var v = state.vals[form], a = String(v[areaRef] || '').trim();
+  if (form !== 'frq') applyAreaSup(form, fv(form)[areaRef]);   // a post / line that belongs to another area is cleared when the area changes
+  var v = fv(form), a = String(v[areaRef] || '').trim();
   (Array.isArray(postRef) ? postRef : [postRef]).forEach(function(ref){
     var p = String(v[ref] || '').trim();
     if (!p || (POSTS[a] || []).indexOf(p) >= 0) return;
@@ -1233,7 +1235,7 @@ function fontCss(c){
   return 'font-family:'+fontStack(c.font)+';font-size:'+px(c.sz).toFixed(2)+'px;'+(c.b?'font-weight:700;':'')+(c.i?'font-style:italic;':'')+(c.color?'color:'+c.color+';':'');
 }
 
-function render(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view'))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
+function render(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view')) || ((state.pg === 'freq' || state.pg === 'frqadd') && !(session && session.admin))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'frqadd' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
 function renderClassic(o){
   o = o || {};
   var sh = o.sh || SHEETS[state.active], vals = o.vals || state.vals[sh.key], rtl = !!sh.rtl;
@@ -2244,8 +2246,11 @@ function buildDrawer(nav){
   if (fm.plc || fm.lmu){ sec('فرم‌های چک لیست'); frow('plc'); frow('lmu'); }
   if (fm.selta || fm.abb || fm.dimat){ sec('فرم‌های تست شیت'); frow('selta'); frow('abb'); frow('dimat'); }
   var hasStn = can('stn_view');
-  if (info.length || hasStn){
+  if (info.length || hasStn || adm){
     sec('اطلاعات');
+    if (adm) group('frq', '📡', 'Station Frequency Bank', [
+      {ic:'📻', txt:'فرکانس ایستگاه ها', on: state.pg === 'freq', fn: askFreq},
+      {ic:'➕', txt:'ثبت فرکانس ایستگاه', on: state.pg === 'frqadd', fn: function(){ goPg('frqadd'); }}]);
     if (hasStn){
       group('stn', '📍', 'Station Location', [
         {ic:'🗺️', txt:'لوکیشن ایستگاه ها', on: state.pg === 'stn', fn: function(){ goStn('stn'); }},
@@ -2260,7 +2265,6 @@ function buildDrawer(nav){
   var subsR = [];
   if (rep) subsR.push({ic:'📑', txt:'گزارش سرویس ها و پشتیبانی', on: repOn, fn: function(){ rep.click(); }});
   if (can('daq_view')) subsR.push({ic:'📥', txt:'گزارش برداشت اطلاعات', on: state.pg === 'daq', fn: askDaq});
-  if (adm) subsR.push({ic:'📡', txt:'بانک فرکانس ها', on: state.pg === 'freq', fn: askFreq});
   if (can('daily_view')) subsR.push({ic:'📋', txt:'تست شیت روزانه', on: !!state.daily && !state.report, fn: dailyStart});
   if (rep || subsR.length) group('rep', '📊', 'Report', subsR);
   if (can('mam_view')) group('mam', '🧳', 'مأموریت ها', [
@@ -2664,7 +2668,7 @@ function htmlToJpg(wrap, w, h, host){
   });
 }
 function makeFreqImage(fr, titles){   // the same table as the Excel file (Freq_Report): same columns, order, widths, header colour and borders
-  var fw = [6,18,16,9,10,8,8], heads = ['ردیف','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX'];
+  var fw = [6,12,18,16,9,10,8,8], heads = ['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX'];
   var px = fw.map(function(c){ return Math.round(c * 7 + 5); }), w = px.reduce(function(a,b){ return a + b; }, 0);
   function esc2(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var bd = 'border:1px solid #999;', cell = 'box-sizing:border-box;padding:2px 4px;text-align:center;vertical-align:middle;white-space:pre-wrap;word-break:break-word;font:14.67px/20px Calibri,Carlito,Arial,sans-serif;' + bd;
@@ -2673,8 +2677,8 @@ function makeFreqImage(fr, titles){   // the same table as the Excel file (Freq_
   h += '<div style="height:20px"></div><table dir="rtl" style="border-collapse:collapse;table-layout:fixed;width:' + w + 'px"><colgroup>' + px.map(function(p){ return '<col style="width:' + p + 'px">'; }).join('') + '</colgroup><thead><tr>' +
     heads.map(function(t){ return '<th style="' + cell + 'background:#D9E8F5;font-weight:bold;height:20px">' + esc2(t) + '</th>'; }).join('') + '</tr></thead><tbody>';
   fr.forEach(function(o,i){
-    var vs = [String(i+1), o.post, o.line, o.num, o.dev, o.tx, o.rx];
-    h += '<tr>' + vs.map(function(v, ci){ return '<td style="' + cell + (ci >= 5 ? 'direction:ltr;unicode-bidi:plaintext;' : '') + '">' + esc2(v) + '</td>'; }).join('') + '</tr>';
+    var vs = [String(i+1), o.area, o.post, o.line, o.num, o.dev, o.tx, o.rx];
+    h += '<tr>' + vs.map(function(v, ci){ return '<td style="' + cell + (ci >= 6 ? 'direction:ltr;unicode-bidi:plaintext;' : '') + '">' + esc2(v) + '</td>'; }).join('') + '</tr>';
   });
   h += '</tbody></table><div style="height:12px"></div></div>';
   var host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-30000px;top:0;visibility:hidden;pointer-events:none'; host.innerHTML = h; document.body.appendChild(host);
@@ -2684,7 +2688,7 @@ function makeFreqImage(fr, titles){   // the same table as the Excel file (Freq_
   return htmlToJpg(wrap, w, hh).then(function(r){ try { document.body.removeChild(host); } catch(e){} return r; }, function(e){ try { document.body.removeChild(host); } catch(x){} throw e; });
 }
 function showFreqImage(){
-  var list = filtered(), fr = freqRows(list); if (!fr.length){ toast('رکوردی با فرکانس TX/RX برای نمایش وجود ندارد'); return; }
+  var fr = freqView(); if (!fr.length){ toast('رکوردی با فرکانس TX/RX برای نمایش وجود ندارد'); return; }
   toast('در حال ساخت تصویر ...');
   makeFreqImage(fr, ['شرکت تعمیرات نیروی برق فارس', 'بانک فرکانس TX/RX ایستگاه‌ها']).then(function(res){
     showImageViewer(res, 'تصویر بانک فرکانس‌ها', 'Freq_Bank_' + dayStamp());
@@ -3545,6 +3549,21 @@ function secVals(form, v, part){   // values typed in the Transmitter / Receiver
   });
   return out.length > 1 ? out[0] + '\n' + out.slice(1).join('   ') : (out[0] || '');
 }
+function frNorm(t){ return faDigits(String(t == null ? '' : t)).replace(/\s+/g, ' ').trim().toLowerCase(); }
+function frNum(t){ return frNorm(t).replace(/\(.*?\)/g, '').replace(/\s/g, ''); }   // 123.4 (+4) -> 123.4
+function frSame(a, b){   // the same frequency of the same station: post, line, device, TX and RX equal (line number may be empty in one of them)
+  if (frNorm(a.post) !== frNorm(b.post) || frNorm(a.line) !== frNorm(b.line) || frNorm(a.dev) !== frNorm(b.dev)) return false;
+  if (frNum(a.tx) !== frNum(b.tx) || frNum(a.rx) !== frNum(b.rx)) return false;
+  var x = frNorm(a.num), y = frNorm(b.num); return !x || !y || x === y;
+}
+function frPut(res, o, tie){   // a repeated frequency is listed once (the newer one is kept); a different frequency of the same station is a separate row
+  for (var i = 0; i < res.length; i++) if (frSame(res[i], o)){
+    var a = String(o.date || ''), b = String(res[i].date || ''), keep = (a > b || (tie && a === b)) ? o : res[i], other = keep === o ? res[i] : o;
+    if (!keep.num && other.num) keep.num = other.num; if (!keep.area && other.area) keep.area = other.area;
+    res[i] = keep; return;
+  }
+  res.push(o);
+}
 function freqRows(list){
   var out = [];
   list.forEach(function(r){
@@ -3557,43 +3576,113 @@ function freqRows(list){
   });
   var devKeys = {}; out.forEach(function(o){ if (o.isDev) devKeys[o.key] = 1; });
   out = out.filter(function(o){ return o.isDev || !devKeys[o.key]; });
-  var seen = {}, res = [];   // the frequencies of a station are listed only once: a repeated record (same post, line, number, device, TX and RX) replaces the earlier one only when it is newer
-  out.forEach(function(o){ var k = [o.post, o.line, o.num, o.dev, o.tx, o.rx].join('|'), i = seen[k]; if (i == null){ seen[k] = res.length; res.push(o); } else if (String(o.date || '') > String(res[i].date || '')) res[i] = o; });
+  var res = [];   // the frequencies of a station are listed only once: a repeated record (same post, line, number, device, TX and RX) replaces the earlier one only when it is newer
+  out.forEach(function(o){ frPut(res, o, false); });
+  frqLoad().slice().sort(function(a,b){ return String(a.date || '') < String(b.date || '') ? -1 : 1; }).forEach(function(e){   // frequencies registered by hand
+    var o = {key: '', isDev: false, form: 'ثبت دستی', area: e.area, post: e.post, line: e.line, num: e.num, dev: e.dev, tx: fq({'O10:ch': e.ch, 'O10:tx': e.tx}, 'O10:tx'), rx: fq({'O10:ch': e.ch, 'O10:rx': e.rx}, 'O10:rx'), ch: e.ch === 's' ? 'Single' : e.ch === 'd' ? 'Double' : '', date: e.date, user: e.user, txv: '', rxv: '', reg: e.id};
+    frPut(res, o, true);
+  });
   return res;   // the SELTA / ABB / Dimat form of the same station and date has priority; PLC frequencies are used only when no device form was completed
 }
 function askFreq(){ goPg('freq'); }
+var FRQ_KEY = 'plc_frqbank_v1', FRQ_Q = '';
+function frqLoad(){ try { var a = JSON.parse(localStorage.getItem(FRQ_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function frqSave(a){ try { localStorage.setItem(FRQ_KEY, JSON.stringify(a)); } catch(e){} }
+function freqView(){   // every station frequency (from the saved forms + the registered ones), narrowed by the search box
+  var all = RECS.slice().sort(function(a,b){ return (b.dk - a.dk) || (b.ts - a.ts); }), fr = freqRows(all), q = faDigits(FRQ_Q).trim().toLowerCase();
+  if (!q) return fr;
+  return fr.filter(function(o){ return faDigits([o.area, o.post, o.line, o.num, o.dev, o.form, o.tx, o.rx, o.ch, o.date].join(' ')).toLowerCase().indexOf(q) >= 0; });
+}
 function renderFreqPg(page, hd){
-  hd.textContent = 'بانک فرکانس TX / RX ایستگاه‌ها'; var card = el('div','mcard'); page.appendChild(card);
-  var fr = freqRows(filtered());
+  hd.textContent = 'Station Frequency Bank'; hd.setAttribute('dir','ltr'); var card = el('div','mcard'); page.appendChild(card);
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  var h = '<div style="font-size:15px;color:#6b7a8c">بر اساس فیلترهای صفحه ی Report (تاریخ، ثبت‌کننده، نوع فرم، نام پست). تعداد: ' + fr.length + ' ردیف</div>';
-  if (!fr.length) h += '<div class="msg" style="display:block">رکوردی که فرکانس TX یا RX داشته باشد پیدا نشد.</div>';
-  else {
-    h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt"><thead><tr><th>#</th><th>نام پست</th><th>خط</th><th>شماره خط</th><th>TX</th><th>RX</th><th>کانال</th><th>نام دستگاه</th><th>تاریخ</th></tr></thead><tbody>';
-    fr.forEach(function(o,i){ h += '<tr><td>' + (i+1) + '</td><td>' + esc(o.post || '—') + '</td><td>' + esc(o.line || '—') + '</td><td>' + esc(o.num || '—') + '</td><td dir="ltr">' + esc(o.tx || '—') + '</td><td dir="ltr">' + esc(o.rx || '—') + '</td><td>' + esc(o.ch || '—') + '</td><td>' + esc(o.dev || o.form) + '</td><td>' + esc(o.date) + '</td></tr>'; });
-    h += '</tbody></table></div>';
+  var sub = el('div','mamsub'); sub.textContent = 'فرکانس ایستگاه ها'; card.appendChild(sub);
+  var sb = el('input','mi'); sb.placeholder = 'جستجو: ناحیه، نام پست، خط، شماره خط، دستگاه، TX یا RX'; sb.setAttribute('autocomplete','off'); sb.spellcheck = false; sb.value = FRQ_Q; sb.style.cssText = 'max-width:460px;margin:0 auto;display:block'; card.appendChild(sb);
+  var body = el('div'); card.appendChild(body);
+  function draw(){
+    var fr = freqView(), h = '<div style="font-size:15px;color:#6b7a8c;text-align:center;margin:8px 0">تعداد: ' + fr.length + ' ردیف</div>';
+    if (!fr.length) h += '<div class="msg" style="display:block">' + (FRQ_Q.trim() ? 'موردی با این جستجو پیدا نشد.' : 'هنوز فرکانسی ثبت نشده است.') + '</div>';
+    else {
+      h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt"><thead><tr><th>#</th><th>ناحیه</th><th>نام پست</th><th>خط</th><th>شماره خط</th><th>TX</th><th>RX</th><th>کانال</th><th>نام دستگاه</th><th>تاریخ</th><th></th></tr></thead><tbody>';
+      fr.forEach(function(o,i){ h += '<tr><td>' + (i+1) + '</td><td>' + esc(o.area || '—') + '</td><td>' + esc(o.post || '—') + '</td><td>' + esc(o.line || '—') + '</td><td>' + esc(o.num || '—') + '</td><td dir="ltr">' + esc(o.tx || '—') + '</td><td dir="ltr">' + esc(o.rx || '—') + '</td><td>' + esc(o.ch || '—') + '</td><td>' + esc(o.dev || o.form) + '</td><td>' + esc(o.date) + '</td><td>' + (o.reg ? '<button class="btn sec frdel" data-id="' + esc(o.reg) + '" title="حذف فرکانس ثبت شده">🗑</button>' : '') + '</td></tr>'; });
+      h += '</tbody></table></div>';
+    }
+    h += '<div class="row2">' + (fr.length ? '<button class="btn sec" id="frImg">🖼 نمایش خروجی تصویر</button><button class="btn pri" id="frXls">⬇ خروجی اکسل</button>' : '') + '</div>';
+    body.innerHTML = h;
+    if (fr.length){ $('frXls').onclick = function(){ exportFreqXlsx(); }; $('frImg').onclick = function(){ showFreqImage(); }; }
+    [].forEach.call(body.querySelectorAll('.frdel'), function(b){ b.onclick = function(){ if (!window.confirm('این فرکانس ثبت شده حذف شود؟')) return; frqSave(frqLoad().filter(function(x){ return x.id !== b.dataset.id; })); toast('حذف شد'); draw(); }; });
   }
-  h += '<div class="row2">' + (fr.length ? '<button class="btn sec" id="frImg">🖼 نمایش خروجی تصویر</button><button class="btn pri" id="frXls">⬇ خروجی اکسل</button>' : '') + '<button class="btn sec" id="frClose">‹ بازگشت به Report</button></div>';
-  card.innerHTML = h;
-  $('frClose').onclick = pgBack;
-  if (fr.length){ $('frXls').onclick = function(){ exportFreqXlsx(); }; $('frImg').onclick = function(){ showFreqImage(); }; }
+  sb.addEventListener('input', function(){ FRQ_Q = sb.value; draw(); });
+  draw();
+}
+function renderFrqAdd(page, hd){
+  hd.textContent = 'ثبت فرکانس ایستگاه'; var card = el('div','mcard'); page.appendChild(card);
+  if (!(session && session.admin)){ var na = el('div','mhint'); na.textContent = 'ثبت فرکانس فقط برای ادمین امکان پذیر است.'; card.appendChild(na); return; }
+  FRQV = {};
+  var sub = el('div','mamsub'); sub.textContent = 'ثبت فرکانس ایستگاه'; card.appendChild(sub);
+  var form = el('div','mamform'); card.appendChild(form);
+  var bar = el('div','mambar two'); card.appendChild(bar);
+  var okB = el('button','btn pri'), clB = el('button','btn sec'); okB.type = clB.type = 'button'; okB.textContent = '✅ ثبت فرکانس'; clB.textContent = 'پاک کردن فرم'; bar.appendChild(okB); bar.appendChild(clB);
+  var nt = el('div','mhint'); nt.style.cssText = 'text-align:center;font-weight:800;font-size:16px;margin-top:12px'; card.appendChild(nt);
+  var CF = {E10:{opts:AREAS, strict:true}, G10:postCombo('frq','E10'), I10:postCombo('frq','E10'), K10:numCombo('frq'), M10:{opts:DEVICES, strict:true}};
+  function mkFreqBox(){
+    var w = el('div','mfreq'), sufs = [];
+    function refreshSuf(){ var sf = chSuf(FRQV); sufs.forEach(function(o){ o.sp.textContent = (sf && o.ff.value.trim()) ? sf : ''; }); }
+    [['tx','SingleCH','s'],['rx','DoubleCH','d']].forEach(function(q){
+      var key = 'O10:' + q[0], row = el('div','mfrow'), ffw = el('div','mffw'), ff = el('input','mi'), sp = el('span','mfsuf');
+      ff.type = 'text'; ff.setAttribute('inputmode','decimal'); ff.setAttribute('autocomplete','off'); ff.spellcheck = false; ff.placeholder = q[0].toUpperCase(); ff.value = FRQV[key] || '';
+      ff.addEventListener('input', function(){ var n = faDigits(ff.value).replace(/[^0-9.+\-]/g,''); if (n !== ff.value) ff.value = n; FRQV[key] = ff.value; nt.textContent = ''; refreshSuf(); });
+      ff.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); ff.blur(); } });
+      ff.setAttribute('dir','ltr'); ff.style.textAlign = 'center'; ffw.appendChild(ff); ffw.appendChild(sp); sufs.push({ff:ff, sp:sp}); row.appendChild(ffw);
+      var lab = el('label','mfch'), box = el('div','mcb' + (FRQV['O10:ch'] === q[2] ? ' on' : '')), tx = el('span'); tx.textContent = q[1];
+      box.tabIndex = 0; box.setAttribute('role','checkbox'); box.dataset.ch = q[2];
+      function toggle(ev){ if (ev) ev.preventDefault(); var on = FRQV['O10:ch'] !== q[2]; if (on) FRQV['O10:ch'] = q[2]; else delete FRQV['O10:ch'];
+        w.querySelectorAll('.mcb').forEach(function(b){ var a = FRQV['O10:ch'] === b.dataset.ch; b.classList.toggle('on', a); b.setAttribute('aria-checked', a ? 'true' : 'false'); }); refreshSuf(); }
+      lab.addEventListener('click', toggle); box.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') toggle(e); });
+      lab.appendChild(box); lab.appendChild(tx); row.appendChild(lab); w.appendChild(row);
+    });
+    refreshSuf(); return w;
+  }
+  function draw(){
+    form.innerHTML = '';
+    [['E10','ناحیه'],['G10','نام پست'],['I10','نام خط'],['K10','شماره خط'],['M10','نام دستگاه']].forEach(function(q){
+      var ref = q[0], w = el('div','mlf' + (ref === 'M10' ? ' w2' : '')), s = el('span'), f = el('input','mi'); s.textContent = q[1];
+      f.type = 'text'; f.setAttribute('autocomplete','off'); f.spellcheck = false; f.setAttribute('dir','auto'); f.dataset.ref = ref; f.value = FRQV[ref] || '';
+      if (ref === 'K10'){ f.setAttribute('dir','ltr'); f.style.textAlign = 'center'; }
+      if (ref === 'M10'){ f.style.cssText = 'max-width:260px;margin:0 auto;display:block'; }
+      makeCombo(f, CF[ref], function(v){ FRQV[ref] = v; nt.textContent = ''; if (ref === 'E10') onAreaChange('frq','E10',['G10','I10']); if (/^(E10|G10|I10)$/.test(ref)) refreshNum('frq'); });
+      f.addEventListener('input', function(){ FRQV[ref] = f.value; nt.textContent = ''; });
+      w.appendChild(s); w.appendChild(f); form.appendChild(w);
+    });
+    var fw = el('div','mlf w2'), fs = el('span'); fs.textContent = 'فرکانس TX-RX (khz)'; fw.appendChild(fs); fw.appendChild(mkFreqBox()); form.appendChild(fw);
+  }
+  draw();
+  clB.addEventListener('click', function(){ FRQV = {}; nt.textContent = ''; draw(); });
+  okB.addEventListener('click', function(){
+    var e = {area: String(FRQV.E10 || '').trim(), post: String(FRQV.G10 || '').trim(), line: String(FRQV.I10 || '').trim(), num: String(FRQV.K10 || '').trim(), dev: String(FRQV.M10 || '').trim(), tx: String(FRQV['O10:tx'] || '').trim(), rx: String(FRQV['O10:rx'] || '').trim(), ch: FRQV['O10:ch'] || ''};
+    if (!e.post){ nt.style.color = '#b3261e'; nt.textContent = 'نام پست را انتخاب کنید'; return; }
+    if (!e.tx && !e.rx){ nt.style.color = '#b3261e'; nt.textContent = 'فرکانس TX یا RX را وارد کنید'; return; }
+    e.id = 'f' + Date.now() + Math.floor(Math.random() * 1000); e.date = jalaliToday(); e.user = (session && (session.name || session.u)) || '';
+    var arr = frqLoad(); if (!arr.some(function(x){ return frSame({post:x.post,line:x.line,num:x.num,dev:x.dev,tx:x.tx,rx:x.rx}, e); })){ arr.push(e); frqSave(arr); }   // the same frequency is not stored twice
+    FRQV = {}; draw(); nt.style.color = '#1b7a3d'; nt.textContent = 'فرکانس TX و RX ایستگاه ' + e.post + ' ثبت شد.'; toast('ثبت شد');
+  });
 }
 function exportFreqXlsx(){
   if (!window.JSZip){ toast('کتابخانه ی ساخت فایل بارگذاری نشده است'); return; }
-  var list = filtered(), fr = freqRows(list); if (!fr.length){ toast('رکوردی با فرکانس TX/RX برای خروجی وجود ندارد'); return; }
+  var list = [], fr = freqView(); if (!fr.length){ toast('رکوردی با فرکانس TX/RX برای خروجی وجود ندارد'); return; }
   var ds = list.map(function(r){ return r.dk; }).filter(Boolean), mn = ds.length ? Math.min.apply(null, ds) : 0, mx = ds.length ? Math.max.apply(null, ds) : 0;
   function dstr(k){ var s = String(k); return s.length === 8 ? s.slice(0,4)+'/'+s.slice(4,6)+'/'+s.slice(6) : '—'; }
   var dFrom = FILT.from.trim() ? faDigits(FILT.from.trim()) : dstr(mn), dTo = FILT.to.trim() ? faDigits(FILT.to.trim()) : dstr(mx);
   var titles = ['شرکت تعمیرات نیروی برق فارس', 'بانک فرکانس TX/RX ایستگاه‌ها'];
-  var r1 = [['ردیف','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX']].concat(fr.map(function(o,i){ return [String(i+1), o.post, o.line, o.num, o.dev, o.tx, o.rx]; }));
+  var r1 = [['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام دستگاه','TX','RX']].concat(fr.map(function(o,i){ return [String(i+1), o.area, o.post, o.line, o.num, o.dev, o.tx, o.rx]; }));
   var z = new JSZip();
   z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
   z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
   z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="فرکانس TX-RX" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'فرکانس TX-RX\'!$4:$4</definedName></definedNames></workbook>');
   z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
   z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9E8F5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF999999"/></left><right style="thin"><color rgb="FF999999"/></right><top style="thin"><color rgb="FF999999"/></top><bottom style="thin"><color rgb="FF999999"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs></styleSheet>');
-  var fw = [6,18,16,9,10,8,8], fx = sheetXml(r1, fw, titles), hr0 = titles.length + 2;
-  r1.forEach(function(r, ri){ if (ri === 0) return; var ln = 1; [4].forEach(function(ci){ var c = 0; String(r[ci] || '').split('\n').forEach(function(t){ c += Math.max(1, Math.ceil(t.length / (fw[ci] * 0.95))); }); ln = Math.max(ln, c); });
+  var fw = [6,12,18,16,9,10,8,8], fx = sheetXml(r1, fw, titles), hr0 = titles.length + 2;
+  r1.forEach(function(r, ri){ if (ri === 0) return; var ln = 1; [5].forEach(function(ci){ var c = 0; String(r[ci] || '').split('\n').forEach(function(t){ c += Math.max(1, Math.ceil(t.length / (fw[ci] * 0.95))); }); ln = Math.max(ln, c); });
     if (ln > 1) fx = fx.replace('<row r="' + (hr0 + ri) + '">', '<row r="' + (hr0 + ri) + '" ht="' + (15 * ln + 3) + '" customHeight="1">'); });
   z.file('xl/worksheets/sheet1.xml', fx);
   var nm = 'Freq_Bank_' + dayStamp() + '.xlsx';
@@ -4466,6 +4555,7 @@ function renderPg(){
   if (state.pg === 'stn'){ renderStn(page, h, 'list'); return; }
   if (state.pg === 'stnadd'){ renderStn(page, h, 'add'); return; }
   if (state.pg === 'freq'){ renderFreqPg(page, h); return; }
+  if (state.pg === 'frqadd'){ renderFrqAdd(page, h); return; }
   if (state.pg === 'daq'){ renderDaqPg(page, h); return; }
   if (state.pg === 'map'){ h.textContent = 'PLC Map'; zoomPage(page, PG_IMG.map, 'PLC Map'); return; }
   if (state.tps === 'selta' || state.tps === 'abb'){
@@ -4530,6 +4620,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.58', d:'1.2.143', items:[{adm:'بانک فرکانس: اگر فرکانس یک ایستگاه هم در فرم چک لیست PLC (یا فرم دستگاه) و هم در «ثبت فرکانس ایستگاه» ثبت شود، فقط یک ردیف نمایش داده می شود (شماره خط خالی هم مانع تشخیص تکراری نیست). اگر یک ایستگاه فرکانس های متفاوت داشته باشد، همه ثبت و نمایش داده می شوند.', usr:''}]},
+    {v:'1.9.57', d:'1.2.142', items:[{adm:'بانک فرکانس ها از Report به بخش اطلاعات (قبل از Station Location) منتقل و به Station Frequency Bank تغییر نام یافت. این بخش دو قسمت دارد: «فرکانس ایستگاه ها» (جدول با ستون ناحیه و قابلیت جستجو، در نمایش، Excel و تصویر) و «ثبت فرکانس ایستگاه» (ناحیه، نام پست، نام خط، شماره خط، نام دستگاه، TX و RX با Single/Double Channel؛ پس از ثبت، پیام ثبت فرکانس ایستگاه انتخاب شده نمایش داده می شود).', usr:''}]},
     {v:'1.9.56', d:'1.2.141', items:[{adm:'اندروید: همه ی منوهای کشویی (حتی منوهای ساده ی جستجو و فیلتر) به صورت لیست کوچک و انیمیشنی باز می شوند.', usr:'منوهای کشویی در اندروید کوچک و روان باز می شوند.'}]},
     {v:'1.9.55', d:'1.2.140', items:[{adm:'اندروید: منوهای کشویی فیلدها دوباره به صورت لیست کوچک و انیمیشنی باز می شوند (نه صفحه ی تمام صفحه)؛ آیفون و ویندوز بدون تغییر.', usr:'منوهای کشویی فیلدها در اندروید کوچک و روان باز می شوند.'}]},
     {v:'1.9.54', d:'1.2.139', items:[{adm:'بدون تغییر در موبایل (تصویرها در پوشه ی img کنار برنامه).', usr:''}]},
