@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.61">
-<meta name="app-display-version" content="1.2.146">
+<meta name="app-version" content="1.9.65">
+<meta name="app-display-version" content="1.2.150">
 <style>html,body{background:#dbe8f7}body{margin:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -740,6 +740,8 @@ body[data-theme="dark"] .mhint{color:#8fb6e4}
 body[data-theme="emerald"] .mrt th{background:#eaf6f0;color:#0f4c45}
 body[data-theme="emerald"] .mrt td{border-color:#eee6d3}
 select.mi{appearance:auto}
+select,select option,.nsel,.nsel option,.stnpop,.stnpi{font-family:"FaNazanin",Tahoma,"Segoe UI","Vazirmatn",sans-serif}
+select option,.nsel option{font-size:17px}
 @media (max-width:640px){.savewrap .btn{width:100%}}
 .modal .fl{color:#1d3e78 !important}
 .card .pw .in{padding-left:48px !important;padding-right:12px !important}
@@ -1025,7 +1027,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.146</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.150</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1053,7 +1055,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.146</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.150</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2257,7 +2259,7 @@ function buildDrawer(nav){
     sec('اطلاعات');
     if (adm) group('frq', '📡', 'Station Frequency Bank', [
       {ic:'📻', txt:'فرکانس ایستگاه ها', on: state.pg === 'freq', fn: askFreq},
-      {ic:'➕', txt:'ثبت فرکانس ایستگاه', on: state.pg === 'frqadd', fn: function(){ goPg('frqadd'); }}]);
+      {ic:'➕', txt:'ثبت فرکانس ایستگاه', on: state.pg === 'frqadd', fn: function(){ FRQ_EDIT = null; goPg('frqadd'); }}]);
     if (hasStn){
       group('stn', '📍', 'Station Location', [
         {ic:'🗺️', txt:'لوکیشن ایستگاه ها', on: state.pg === 'stn', fn: function(){ goStn('stn'); }},
@@ -2996,12 +2998,28 @@ function nowTime(){ var d = new Date(), p = function(n){ return (n<10?'0':'')+n;
 function freezeDates(sh, vals, date){ // keep the date shown in a form fixed in the saved record (otherwise an old record would show today's date later)
   (sh.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim()) && (vals[c.ref] === undefined || String(vals[c.ref]).trim() === '') && date) vals[c.ref] = date; });
 }
-function recVals(r){ var v = JSON.parse(JSON.stringify(r.vals || {})), sh = shByKey(r.form); if (sh) freezeDates(sh, v, r.date); return v; }
+function freezeNames(sh, vals, name){   // the registrar's name printed under the form belongs to whoever filled it, not to whoever opens it later
+  if (!name) return;
+  (sh.cells || []).forEach(function(c){ var t = String(c.text || '').toLowerCase(); if (c.labelInput && (/inspector/.test(t) || /مسئول گروه|نماینده ی تعمیرات/.test(t)) && vals[c.ref] === undefined) vals[c.ref] = name; });
+}
+function recVals(r){ var v = JSON.parse(JSON.stringify(r.vals || {})), sh = shByKey(r.form); if (sh){ freezeDates(sh, v, r.date); freezeNames(sh, v, r.user); } return v; }
 var LREG = {};   // last archived record per form: if only the date is corrected afterwards, that record is replaced instead of adding a new one
-function sameNoDate(sh, a, b){
-  var refs = []; (sh.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim())) refs.push(c.ref); });
+function sameNoDate(sh, a, b, extra){
+  var refs = (extra || []).slice(); (sh.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim())) refs.push(c.ref); });
   function norm(v){ var o = {}; Object.keys(v || {}).sort().forEach(function(k){ if (refs.indexOf(k) < 0) o[k] = v[k]; }); return JSON.stringify(o); }
   return norm(a) === norm(b);
+}
+function moveDates(base, od, nd){   // the date of a form was corrected: the other forms of the same station and line number (PLC, LMU, SELTA, ABB, Dimat) filled on the old date follow it
+  var n = 0, post = frNorm(rv(base, 'post')), num = frNorm(rv(base, 'num')); if (!od || !nd || od === nd || !post || !num) return 0;
+  RECS.forEach(function(x){
+    if (x === base || x.id === base.id || x.date !== od) return;
+    if (!(session && session.admin) && x.uid !== base.uid) return;
+    if (frNorm(rv(x, 'post')) !== post || frNorm(rv(x, 'num')) !== num) return;
+    var sh2 = shByKey(x.form); if (!x.vals) x.vals = {};
+    if (sh2) (sh2.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim())){ var v = String(x.vals[c.ref] == null ? '' : x.vals[c.ref]).trim(); if (!v || faDigits(v) === faDigits(od)) x.vals[c.ref] = nd; } });
+    x.date = nd; x.dk = dkey(nd); n++;
+  });
+  return n;
 }
 function addRecord(sh){
   var vals = state.vals[sh.key];
@@ -3013,11 +3031,13 @@ function addRecord(sh){
   var rec = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), ts: Date.now(), date: date, dk: dkey(date), time: nowTime(),
     user: session ? session.name : '', uid: session ? session.u : '', form: sh.key, post: post, sup: supFor(vals[REFS[sh.key] && REFS[sh.key].area]) || (info && info.sup) || '', vals: snap};
   var eid = state.edit && state.edit[sh.key], er = null; if (eid) RECS.forEach(function(x){ if (x.id === eid) er = x; });
-  addRecord.upd = false;
-  if (er && (er.uid === rec.uid || (session && session.admin))){ er.vals = snap; er.post = post; er.date = date; er.dk = rec.dk; er.ts = rec.ts; er.time = rec.time; er.sup = rec.sup; addRecord.upd = true; LREG[sh.key] = er.id; return saveRecs(); }   // an opened record is replaced, never duplicated (an admin may correct anybody's record; it keeps its original owner)
+  addRecord.upd = false; addRecord.moved = 0;
+  if (er && (er.uid === rec.uid || (session && session.admin))){ var od = er.date; er.vals = snap; er.post = post; er.date = date; er.dk = rec.dk; er.ts = rec.ts; er.time = rec.time; er.sup = rec.sup; addRecord.upd = true; LREG[sh.key] = er.id; addRecord.moved = moveDates(er, od, date); return saveRecs(); }   // an opened record is replaced, never duplicated (an admin may correct anybody's record; it keeps its original owner)
   var lid = LREG[sh.key], lr = null; if (lid) RECS.forEach(function(x){ if (x.id === lid) lr = x; });
-  if (lr && lr.uid === rec.uid && lr.date !== date && sameNoDate(sh, lr.vals, snap)){ lr.vals = snap; lr.post = post; lr.date = date; lr.dk = rec.dk; lr.ts = rec.ts; lr.time = rec.time; lr.sup = rec.sup; addRecord.upd = true; return saveRecs(); }   // only the date was corrected: replace the record just archived
+  if (lr && lr.uid === rec.uid && lr.date !== date && sameNoDate(sh, lr.vals, snap)){ var od2 = lr.date; lr.vals = snap; lr.post = post; lr.date = date; lr.dk = rec.dk; lr.ts = rec.ts; lr.time = rec.time; lr.sup = rec.sup; addRecord.upd = true; addRecord.moved = moveDates(lr, od2, date); return saveRecs(); }   // only the date was corrected: replace the record just archived
   if (last && JSON.stringify(last.vals) === snapStr && last.date === date && last.uid === rec.uid){ last.ts = rec.ts; last.time = rec.time; LREG[sh.key] = last.id; return saveRecs(); }
+  var pr = lr || last;   // only the frequency (TX / RX / channel) was corrected in a form archived before: the old record is replaced by the new one
+  if (pr && pr.uid === rec.uid && hasData(sh.key) && sameNoDate(sh, pr.vals, snap, ['O10:tx','O10:rx','O10:ch'])){ pr.vals = snap; pr.post = post; pr.date = date; pr.dk = rec.dk; pr.ts = rec.ts; pr.time = rec.time; pr.sup = rec.sup; addRecord.upd = true; LREG[sh.key] = pr.id; return saveRecs(); }
   RECS.push(rec); LREG[sh.key] = rec.id; return saveRecs();
 }
 function shByKey(k){ for (var i=0;i<SHEETS.length;i++) if (SHEETS[i].key === k) return SHEETS[i]; return null; }
@@ -3585,8 +3605,11 @@ function freqRows(list){
   });
   var devKeys = {}; out.forEach(function(o){ if (o.isDev) devKeys[o.key] = 1; });
   out = out.filter(function(o){ return o.isDev || !devKeys[o.key]; });
-  var lastOf = {};   // a corrected form replaces the older frequency of the same station, line, number and device (only the newest form of each kind is listed)
-  out = out.filter(function(o){ var g = [o.form, frNorm(o.post), frNorm(o.line), frNorm(o.num), frNorm(o.dev)].join('|'); if (lastOf[g]) return false; lastOf[g] = 1; return true; });
+  var kept = [];   // a corrected form replaces the older frequency of the same station and line (only the newest form of each kind is listed); an empty line number or device name in one of them does not make it a different line
+  out = out.filter(function(o){
+    for (var i = 0; i < kept.length; i++){ var k = kept[i];
+      if (k.form === o.form && frNorm(k.post) === frNorm(o.post) && frNorm(k.line) === frNorm(o.line) && (!frNorm(k.num) || !frNorm(o.num) || frNorm(k.num) === frNorm(o.num)) && (!frNorm(k.dev) || !frNorm(o.dev) || frNorm(k.dev) === frNorm(o.dev))){ if (!k.num && o.num) k.num = o.num; if (!k.area && o.area) k.area = o.area; return false; } }
+    kept.push(o); return true; });
   var res = [];   // the frequencies of a station are listed only once: a repeated record (same post, line, number, device, TX and RX) replaces the earlier one only when it is newer
   out.forEach(function(o){ frPut(res, o, false); });
   frqLoad().slice().sort(function(a,b){ return String(a.date || '') < String(b.date || '') ? -1 : 1; }).forEach(function(e){   // frequencies registered by hand
@@ -3596,7 +3619,7 @@ function freqRows(list){
   return res;   // the SELTA / ABB / Dimat form of the same station and date has priority; PLC frequencies are used only when no device form was completed
 }
 function askFreq(){ goPg('freq'); }
-var FRQ_KEY = 'plc_frqbank_v1', FRQ_Q = '';
+var FRQ_KEY = 'plc_frqbank_v1', FRQ_Q = '', FRQ_EDIT = null;
 function frqLoad(){ try { var a = JSON.parse(localStorage.getItem(FRQ_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
 function frqSave(a){ try { localStorage.setItem(FRQ_KEY, JSON.stringify(a)); } catch(e){} }
 function freqView(){   // every station frequency (from the saved forms + the registered ones), narrowed by the search box
@@ -3615,12 +3638,13 @@ function renderFreqPg(page, hd){
     if (!fr.length) h += '<div class="msg" style="display:block">' + (FRQ_Q.trim() ? 'موردی با این جستجو پیدا نشد.' : 'هنوز فرکانسی ثبت نشده است.') + '</div>';
     else {
       h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt"><thead><tr><th>#</th><th>ناحیه</th><th>نام پست</th><th>خط</th><th>شماره خط</th><th>TX</th><th>RX</th><th>کانال</th><th>نام دستگاه</th><th>تاریخ</th><th></th></tr></thead><tbody>';
-      fr.forEach(function(o,i){ h += '<tr><td>' + (i+1) + '</td><td>' + esc(o.area || '—') + '</td><td>' + esc(o.post || '—') + '</td><td>' + esc(o.line || '—') + '</td><td>' + esc(o.num || '—') + '</td><td dir="ltr">' + esc(o.tx || '—') + '</td><td dir="ltr">' + esc(o.rx || '—') + '</td><td>' + esc(o.ch || '—') + '</td><td>' + esc(o.dev || o.form) + '</td><td>' + esc(o.date) + '</td><td>' + (o.reg ? '<button class="btn sec frdel" data-id="' + esc(o.reg) + '" title="حذف فرکانس ثبت شده">🗑</button>' : '') + '</td></tr>'; });
+      fr.forEach(function(o,i){ h += '<tr><td>' + (i+1) + '</td><td>' + esc(o.area || '—') + '</td><td>' + esc(o.post || '—') + '</td><td>' + esc(o.line || '—') + '</td><td>' + esc(o.num || '—') + '</td><td dir="ltr">' + esc(o.tx || '—') + '</td><td dir="ltr">' + esc(o.rx || '—') + '</td><td>' + esc(o.ch || '—') + '</td><td>' + esc(o.dev || o.form) + '</td><td>' + esc(o.date) + '</td><td>' + (o.reg ? '<button class="btn sec fredit" data-id="' + esc(o.reg) + '" title="ویرایش فرکانس ثبت شده">✏️</button> <button class="btn sec frdel" data-id="' + esc(o.reg) + '" title="حذف فرکانس ثبت شده">🗑</button>' : '') + '</td></tr>'; });
       h += '</tbody></table></div>';
     }
     h += '<div class="row2">' + (fr.length ? '<button class="btn sec" id="frImg">🖼 نمایش خروجی تصویر</button><button class="btn pri" id="frXls">⬇ خروجی اکسل</button>' : '') + '</div>';
     body.innerHTML = h;
     if (fr.length){ $('frXls').onclick = function(){ exportFreqXlsx(); }; $('frImg').onclick = function(){ showFreqImage(); }; }
+    [].forEach.call(body.querySelectorAll('.fredit'), function(b){ b.onclick = function(){ var e = frqLoad().filter(function(x){ return x.id === b.dataset.id; })[0]; if (!e) return; FRQ_EDIT = e.id; FRQV = {E10: e.area || '', G10: e.post || '', I10: e.line || '', K10: e.num || '', M10: e.dev || '', 'O10:tx': e.tx || '', 'O10:rx': e.rx || ''}; if (e.ch) FRQV['O10:ch'] = e.ch; goPg('frqadd'); }; });
     [].forEach.call(body.querySelectorAll('.frdel'), function(b){ b.onclick = function(){ if (!window.confirm('این فرکانس ثبت شده حذف شود؟')) return; frqSave(frqLoad().filter(function(x){ return x.id !== b.dataset.id; })); toast('حذف شد'); draw(); }; });
   }
   sb.addEventListener('input', function(){ FRQ_Q = sb.value; draw(); });
@@ -3629,11 +3653,11 @@ function renderFreqPg(page, hd){
 function renderFrqAdd(page, hd){
   hd.textContent = 'ثبت فرکانس ایستگاه'; var card = el('div','mcard'); page.appendChild(card);
   if (!(session && session.admin)){ var na = el('div','mhint'); na.textContent = 'ثبت فرکانس فقط برای ادمین امکان پذیر است.'; card.appendChild(na); return; }
-  FRQV = {};
-  var sub = el('div','mamsub'); sub.textContent = 'ثبت فرکانس ایستگاه'; card.appendChild(sub);
+  if (!FRQ_EDIT) FRQV = {};
+  var sub = el('div','mamsub'); sub.textContent = FRQ_EDIT ? 'ویرایش فرکانس ایستگاه' : 'ثبت فرکانس ایستگاه'; card.appendChild(sub);
   var form = el('div','mamform'); card.appendChild(form);
   var bar = el('div','mambar two'); card.appendChild(bar);
-  var okB = el('button','btn pri'), clB = el('button','btn sec'); okB.type = clB.type = 'button'; okB.textContent = '✅ ثبت فرکانس'; clB.textContent = 'پاک کردن فرم'; bar.appendChild(okB); bar.appendChild(clB);
+  var okB = el('button','btn pri'), clB = el('button','btn sec'); okB.type = clB.type = 'button'; okB.textContent = FRQ_EDIT ? '💾 ذخیره ویرایش' : '✅ ثبت فرکانس'; clB.textContent = FRQ_EDIT ? 'انصراف' : 'پاک کردن فرم'; bar.appendChild(okB); bar.appendChild(clB);
   var nt = el('div','mhint'); nt.style.cssText = 'text-align:center;font-weight:800;font-size:16px;margin-top:12px'; card.appendChild(nt);
   var CF = {E10:{opts:AREAS, strict:true}, G10:postCombo('frq','E10'), I10:postCombo('frq','E10'), K10:numCombo('frq'), M10:{opts:DEVICES, strict:true}};
   function mkFreqBox(){
@@ -3668,12 +3692,13 @@ function renderFrqAdd(page, hd){
     var fw = el('div','mlf w2'), fs = el('span'); fs.textContent = 'فرکانس TX-RX (khz)'; fw.appendChild(fs); fw.appendChild(mkFreqBox()); form.appendChild(fw);
   }
   draw();
-  clB.addEventListener('click', function(){ FRQV = {}; nt.textContent = ''; draw(); });
+  clB.addEventListener('click', function(){ if (FRQ_EDIT){ FRQ_EDIT = null; FRQV = {}; goPg('freq'); return; } FRQV = {}; nt.textContent = ''; draw(); });
   okB.addEventListener('click', function(){
     var e = {area: String(FRQV.E10 || '').trim(), post: String(FRQV.G10 || '').trim(), line: String(FRQV.I10 || '').trim(), num: String(FRQV.K10 || '').trim(), dev: String(FRQV.M10 || '').trim(), tx: String(FRQV['O10:tx'] || '').trim(), rx: String(FRQV['O10:rx'] || '').trim(), ch: FRQV['O10:ch'] || ''};
     if (!e.post){ nt.style.color = '#b3261e'; nt.textContent = 'نام پست را انتخاب کنید'; return; }
     if (!e.tx && !e.rx){ nt.style.color = '#b3261e'; nt.textContent = 'فرکانس TX یا RX را وارد کنید'; return; }
     e.id = 'f' + Date.now() + Math.floor(Math.random() * 1000); e.date = jalaliToday(); e.user = (session && (session.name || session.u)) || '';
+    if (FRQ_EDIT){ var all = frqLoad(), ix = -1; all.forEach(function(x, i){ if (x.id === FRQ_EDIT) ix = i; }); e.id = FRQ_EDIT; if (ix >= 0){ e.user = all[ix].user || e.user; all[ix] = e; } else all.push(e); frqSave(all); FRQ_EDIT = null; FRQV = {}; toast('فرکانس ایستگاه ' + e.post + ' ویرایش شد'); goPg('freq'); return; }
     var arr = frqLoad(); if (!arr.some(function(x){ return frSame({post:x.post,line:x.line,num:x.num,dev:x.dev,tx:x.tx,rx:x.rx}, e); })){ arr.push(e); frqSave(arr); }   // the same frequency is not stored twice
     FRQV = {}; draw(); nt.style.color = '#1b7a3d'; nt.textContent = 'فرکانس TX و RX ایستگاه ' + e.post + ' ثبت شد.'; toast('ثبت شد');
   });
@@ -3792,7 +3817,7 @@ function restoreRecs(){
   f.click();
 }
 $('btnBackup').addEventListener('click', askBackup);
-$('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.active]; if (!hasUserData(sh.key)){ toast('خطا: هیچ اطلاعاتی به‌صورت دستی وارد نشده است؛ رکورد ثبت نشد'); return; } if (sh.key === 'plc') phSync(state.vals.plc && state.vals.plc.E10, state.vals.plc && state.vals.plc.G10, state.vals.plc && state.vals.plc.R27); if (addRecord(sh)) toast(addRecord.upd ? 'رکورد قبلی اصلاح و جایگزین شد' : 'در بایگانی ثبت شد'); });
+$('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.active]; if (!hasUserData(sh.key)){ toast('خطا: هیچ اطلاعاتی به‌صورت دستی وارد نشده است؛ رکورد ثبت نشد'); return; } if (sh.key === 'plc') phSync(state.vals.plc && state.vals.plc.E10, state.vals.plc && state.vals.plc.G10, state.vals.plc && state.vals.plc.R27); if (addRecord(sh)) toast(addRecord.upd ? 'رکورد قبلی اصلاح و جایگزین شد' + (addRecord.moved ? ' - تاریخ ' + addRecord.moved + ' فرم دیگر همین خط هم تغییر کرد' : '') : 'در بایگانی ثبت شد'); });
 
 function clearForm(sh){   // removes only what was typed / picked by hand; defaults (names, date, supervisor, fixed values) stay
   var key = sh.key, old = state.vals[key] || {}, base = state.base[key];
@@ -4631,6 +4656,10 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.65', d:'1.2.150', items:[{adm:'فونت لیست های کشویی دوباره B Nazanin شد؛ پس از بازیابی فایل پشتیبان یک کاربر توسط ادمین، نام ثبت کننده ی هر فرم (پایین فرم و خروجی Excel) نام همان کاربری است که فرم را ثبت کرده، نه نام ادمین.', usr:'فونت لیست های کشویی اصلاح شد.'}]},
+    {v:'1.9.64', d:'1.2.149', items:[{adm:'اگر فقط فرکانس (TX / RX / کانال) یک فرم PLC که قبلا در بایگانی ثبت شده اصلاح و دوباره ثبت شود، رکورد قبلی حذف و رکورد جدید جایگزین آن می شود؛ فرکانس های ثبت شده در بانک فرکانس (ثبت فرکانس ایستگاه) قابلیت ویرایش (✏️) و حذف (🗑) دارند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.63', d:'1.2.148', items:[{adm:'اگر تاریخ یک فرم ثبت شده (PLC، LMU، SELTA، ABB یا Dimat) از طریق فهرست فرم های ثبت شده اصلاح شود، تاریخ سایر فرم های همان پست و شماره خط که در تاریخ قبلی ثبت شده بودند نیز به تاریخ جدید تغییر می کند.', usr:'اصلاح تاریخ یک فرم، تاریخ فرم های هم خط آن را هم اصلاح می کند.'}]},
+    {v:'1.9.62', d:'1.2.147', items:[{adm:'بانک فرکانس: اگر فرکانس ثبت شده در فرم PLC تغییر کند و دوباره ثبت شود، فرکانس جدید جایگزین فرکانس قبلی همان ایستگاه و خط می شود (حتی اگر شماره خط یا نام دستگاه در یکی از دو ثبت خالی بوده باشد).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.61', d:'1.2.146', items:[{adm:'خط 627 بین پست نفت امید و پست گناوه (ناحیه ی بوشهر) اضافه شد.', usr:'خط جدید به ناحیه ی بوشهر اضافه شد.'}]},
     {v:'1.9.60', d:'1.2.145', items:[{adm:'اصلاح فرکانس در فرم ها (PLC و فرم دستگاه ها) در بانک فرکانس هم اعمال می شود و رکورد قبلی نمایش داده نمی شود؛ هر صفحه از بالای صفحه نمایش داده می شود؛ فهرست فرم های ثبت شده در هر روز به ترتیب شماره خط مرتب می شود.', usr:'هر صفحه از بالای صفحه نمایش داده می شود. برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.59', d:'1.2.144', items:[{adm:'منوی متحرک پایین فقط بعد از ورود کامل به سامانه (پس از انتخاب ناحیه و تاریخ و زدن ورود) نمایش داده می شود و در صفحه ی ورود و انتخاب ناحیه/تاریخ و بعد از خروج دیده نمی شود.', usr:'منوی پایین فقط داخل سامانه نمایش داده می شود.'}]},
