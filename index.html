@@ -2,9 +2,14 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.65">
-<meta name="app-display-version" content="1.2.150">
-<style>html,body{background:#dbe8f7}body{margin:0}</style>
+<meta name="app-version" content="1.9.67">
+<meta name="app-display-version" content="1.2.152">
+<style>html,body{background:#dbe8f7}body{margin:0}
+/* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
+body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
+body .toast.show{opacity:1 !important;transform:translate(-50%, -50%) !important}
+body .toast.bad{background:#c62828 !important;box-shadow:0 12px 34px rgba(190,30,30,.55) !important}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="application-name" content="PLC Service"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PLC Service"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>سامانه دیجیتال سرویس‌های PLC</title><link rel="manifest" href="manifest.webmanifest">
@@ -1027,7 +1032,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.150</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.152</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1047,7 +1052,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
       <div class="umenu srbox"><button id="srBtn" title="Search" aria-label="Search" style="display:none">🔍</button></div>
       <button class="btn ghost" id="btnBackup" style="display:none">🗄 پشتیبان‌گیری</button><button class="btn ghost" id="btnSaveAll">💾 ذخیره فرم‌های تکمیل‌شده</button><button class="btn ghost" id="btnMenu" aria-label="منو" title="منو">☰ منو</button><button class="btn ghost" id="btnClear">سرویس جدید</button>
       <div class="umenu"><button id="umBtn">👤 <span id="umName"></span> ▾</button>
-        <div class="drop" id="umDrop"><button id="miPw">تغییر رمز عبور من</button><button id="miSup">تغییر نام مهندس ناظر</button><button id="miPerms" style="display:none">مدیریت دسترسی‌ها</button><button id="miAdmin" style="display:none">مدیریت کاربران</button><button id="miLog" style="display:none">ثبت ورود و خروج کاربران</button><button id="miHist">سابقه ی بروزرسانی ها</button><hr><button id="miOut">خروج از حساب</button></div></div>
+        <div class="drop" id="umDrop"><button id="miPw">تغییر رمز عبور من</button><button id="miSup">تغییر نام مهندس ناظر</button><button id="miPerms" style="display:none">مدیریت دسترسی‌ها</button><button id="miAdmin" style="display:none">مدیریت کاربران</button><button id="miLog" style="display:none">ثبت ورود و خروج کاربران</button><button id="miRecs" style="display:none">رکوردهای ثبت شده توسط کاربران</button><button id="miHist">سابقه ی بروزرسانی ها</button><hr><button id="miOut">خروج از حساب</button></div></div>
     </div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -1055,7 +1060,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.150</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.152</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1213,7 +1218,8 @@ SHEETS.forEach(function(s){ state.vals[s.key] = STORE[s.key] || {}; });
 var $ = function(id){ return document.getElementById(id); };
 function saveStore(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state.vals)); } catch(e){} }
 var tmr; function saveSoon(){ clearTimeout(tmr); tmr = setTimeout(saveStore, 250); }
-function toast(msg, one){ var t=$('toast'); t.classList.toggle('one', !!one); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');}, 2800); }
+var TOAST_BAD = /^خطا|معتبر نیست|نامعتبر|نیست|نشد|نشده|لغو|لطفا|ابتدا|خالی|وجود ندارد|پر است|اجازه|ممکن|هشدار|اشتباه/;
+function toast(msg, one){ var t=$('toast'); t.classList.toggle('one', !!one); t.classList.toggle('bad', TOAST_BAD.test(String(msg || ''))); t.textContent=msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');}, 3000); }
 
 function fontStack(n){
   n = n || 'Calibri';
@@ -1244,7 +1250,7 @@ function render(){
   render0();
   if (chg){ var up = function(){ try { window.scrollTo({top: 0, left: 0, behavior: 'instant'}); } catch(e){ window.scrollTo(0, 0); } if (document.scrollingElement) document.scrollingElement.scrollTop = 0; }; up(); requestAnimationFrame(up); setTimeout(up, 120); }   // every page opens from its top
 }
-function render0(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view')) || ((state.pg === 'freq' || state.pg === 'frqadd') && !(session && session.admin))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'frqadd' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
+function render0(){ if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view')) || ((state.pg === 'freq' || state.pg === 'frqadd' || state.pg === 'urec') && !(session && session.admin))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'frqadd' || state.pg === 'urec' || state.pg === 'daq'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !can('phone_view')) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
 function renderClassic(o){
   o = o || {};
   var sh = o.sh || SHEETS[state.active], vals = o.vals || state.vals[sh.key], rtl = !!sh.rtl;
@@ -3798,8 +3804,9 @@ function restoreRecs(){
   f.onchange = function(){ var file = f.files && f.files[0]; if (!file) return; var fr = new FileReader();
     fr.onload = function(){ try {
       var o = JSON.parse(fr.result), arr = o && o.recs; if (!Array.isArray(arr)) throw 0;
-      var have = {}; RECS.forEach(function(r){ have[r.id] = 1; }); var add = 0;
-      arr.forEach(function(r){ if (r && r.id && r.form && r.vals && !have[r.id]){ r.dk = dkey(r.date); RECS.push(r); have[r.id] = 1; add++; } });
+      var have = {}; RECS.forEach(function(r){ have[r.id] = 1; }); var add = 0, rts = Date.now(), byU = {};
+      arr.forEach(function(r){ if (r && r.id && r.form && r.vals && !have[r.id]){ r.dk = dkey(r.date); r.rts = rts; RECS.push(r); have[r.id] = 1; add++; var un = String(r.user || r.uid || '—'); byU[un] = (byU[un] || 0) + 1; } });
+      if (add) rlogAdd({ts: rts, file: file.name, n: add, u: byU});
       var haveL = {}, addL = 0; LOGS.forEach(function(l){ haveL[l.id] = 1; });
       (Array.isArray(o.logins) ? o.logins : []).forEach(function(l){ if (l && l.id && l.uid && l.tin && !haveL[l.id]){ LOGS.push({id:l.id, uid:l.uid, name:l.name || l.uid, tin:+l.tin, tout:+l.tout || 0, seen:+l.seen || +l.tin}); haveL[l.id] = 1; addL++; } });
       if (addL){ LOGS.sort(function(a,b){ return a.tin - b.tin; }); saveLogs(); }
@@ -3956,7 +3963,7 @@ function showWelcome(name){
 }
 function refreshHeader(){
   $('umName').textContent = session ? (session.admin ? session.name : (function(n){ var w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w.slice(1).join(' ') : w[0]; })(session.name)) : '';
-  $('miAdmin').style.display = (session && session.admin) ? 'block' : 'none'; $('miLog').style.display = (session && session.admin) ? 'block' : 'none';
+  $('miAdmin').style.display = (session && session.admin) ? 'block' : 'none'; $('miLog').style.display = (session && session.admin) ? 'block' : 'none'; $('miRecs').style.display = (session && session.admin) ? 'block' : 'none';
   $('miPerms').style.display = (session && session.admin) ? 'block' : 'none';
   $('hdrMeta').textContent = '\u200F - تاریخ: ' + (info.date || '—');
 }
@@ -4053,6 +4060,45 @@ function showLogins(selUser){
   h += '<div class="row2"><button class="btn sec" id="lgClose">بستن</button></div>';
   openModal(h); $('lgClose').onclick = closeModal; $('lgFilt').onchange = function(){ showLogins(this.value); };
 }
+var RLOG_KEY = 'plc_restlog_v1';
+function rlogLoad(){ try { var a = JSON.parse(localStorage.getItem(RLOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function rlogAdd(e){ var a = rlogLoad(); a.push(e); if (a.length > 200) a = a.slice(-200); try { localStorage.setItem(RLOG_KEY, JSON.stringify(a)); } catch(e2){} }
+function recsHtml(selUser){   // admin: which records were entered by which user (also those restored from a user's backup file)
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var U = {}, keys = [];
+  RECS.forEach(function(r){ var k = String(r.uid || r.user || '—'); if (!U[k]){ U[k] = {name: r.user || r.uid || '—', n: 0, f: {}, rest: 0, last: ''}; keys.push(k); } var u = U[k]; u.n++; var t = tabName(r.form); u.f[t] = (u.f[t] || 0) + 1; if (r.rts) u.rest++; if (String(r.date || '') > u.last) u.last = String(r.date || ''); });
+  keys.sort(function(a, b){ return U[b].n - U[a].n; });
+  var forms = SHEETS.map(function(s){ return s.tab; });
+  var h = '<div style="font-size:15px;color:#6b7a8c">همه ی رکوردهای موجود در برنامه (از جمله رکوردهایی که از فایل پشتیبان کاربران بازیابی شده است) به تفکیک کاربر و تاریخ. تعداد کل: ' + RECS.length + '</div>';
+  if (!RECS.length) h += '<div class="msg" style="display:block">هنوز رکوردی ثبت یا بازیابی نشده است.</div>';
+  else {
+    h += '<div class="mlf" style="max-width:420px;margin:0 auto"><span>کاربر</span><select class="mi" id="rcFilt"><option value="">همه ی کاربران</option>' + keys.map(function(k){ return '<option value="' + esc(k) + '"' + (k === selUser ? ' selected' : '') + '>' + esc(U[k].name) + '</option>'; }).join('') + '</select></div>';
+    h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt" style="min-width:640px"><thead><tr><th>#</th><th>کاربر</th><th>تعداد رکورد</th>' + forms.map(function(t){ return '<th>' + esc(t) + '</th>'; }).join('') + '<th>بازیابی شده</th><th>آخرین تاریخ</th></tr></thead><tbody>';
+    keys.forEach(function(k, i){ var u = U[k]; h += '<tr><td>' + (i + 1) + '</td><td>' + esc(u.name) + '</td><td><b>' + u.n + '</b></td>' + forms.map(function(t){ return '<td>' + (u.f[t] || '—') + '</td>'; }).join('') + '<td>' + (u.rest || '—') + '</td><td dir="ltr">' + esc(u.last || '—') + '</td></tr>'; });
+    h += '</tbody></table></div>';
+    var list = RECS.filter(function(r){ return !selUser || String(r.uid || r.user || '—') === selUser; }), G = {}, gk = [];
+    list.forEach(function(r){ var k = String(r.uid || r.user || '—') + '|' + String(r.date || ''); if (!G[k]){ G[k] = {u: U[String(r.uid || r.user || '—')].name, d: String(r.date || '—'), dk: r.dk || 0, recs: []}; gk.push(k); } G[k].recs.push(r); });
+    gk.sort(function(a, b){ return G[a].u === G[b].u ? (G[b].dk - G[a].dk) : String(G[a].u).localeCompare(String(G[b].u), 'fa'); });
+    h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt" style="min-width:700px"><thead><tr><th>کاربر</th><th>تاریخ</th><th>تعداد</th><th>رکوردها (فرم - پست - شماره خط)</th><th>بازیابی</th></tr></thead><tbody>';
+    gk.forEach(function(k){ var g = G[k], rs = {}; g.recs.forEach(function(r){ if (r.rts) rs[logFmt(r.rts)[0]] = 1; });
+      h += '<tr><td>' + esc(g.u) + '</td><td dir="ltr">' + esc(g.d) + '</td><td>' + g.recs.length + '</td><td style="text-align:right;font-size:13px">' + g.recs.map(function(r){ return esc(tabName(r.form) + ' - ' + (r.post || rv(r, 'post') || '—') + ' - ' + (rv(r, 'num') || '—')); }).join('<br>') + '</td><td dir="ltr" style="font-size:12px">' + (Object.keys(rs).join('<br>') || '—') + '</td></tr>'; });
+    h += '</tbody></table></div>';
+  }
+  var lg = rlogLoad().slice().reverse();
+  h += '<div style="font-weight:800;margin-top:6px">سابقه ی بازیابی فایل های پشتیبان</div>';
+  if (!lg.length) h += '<div class="msg" style="display:block">هنوز فایل پشتیبانی بازیابی نشده است.</div>';
+  else { h += '<div style="overflow:auto;margin:8px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt" style="min-width:560px"><thead><tr><th>تاریخ</th><th>ساعت</th><th>نام فایل</th><th>رکورد جدید</th><th>به تفکیک کاربر</th></tr></thead><tbody>';
+    lg.forEach(function(l){ var a = logFmt(l.ts); h += '<tr><td dir="ltr">' + a[0] + '</td><td dir="ltr">' + a[1] + '</td><td dir="ltr" style="font-size:12px">' + esc(l.file || '—') + '</td><td>' + l.n + '</td><td style="text-align:right;font-size:13px">' + Object.keys(l.u || {}).map(function(n){ return esc(n) + ': ' + l.u[n]; }).join('<br>') + '</td></tr>'; });
+    h += '</tbody></table></div>'; }
+  return h;
+}
+var UREC_SEL = '';
+function renderUrec(page, hd){
+  hd.textContent = 'رکوردهای ثبت شده توسط کاربران'; var card = el('div','mcard'); page.appendChild(card);
+  function draw(){ card.innerHTML = recsHtml(UREC_SEL); var f = $('rcFilt'); if (f) f.onchange = function(){ UREC_SEL = this.value; draw(); }; }
+  draw();
+}
+$('miRecs').addEventListener('click', function(){ UREC_SEL = ''; goPg('urec'); });
 $('miLog').addEventListener('click', function(){ showLogins(''); });
 $('miHist').addEventListener('click', function(){ if (window.__showHistory) window.__showHistory(); });
 $('miOut').addEventListener('click', function(){
@@ -4592,6 +4638,7 @@ function renderPg(){
   if (state.pg === 'stnadd'){ renderStn(page, h, 'add'); return; }
   if (state.pg === 'freq'){ renderFreqPg(page, h); return; }
   if (state.pg === 'frqadd'){ renderFrqAdd(page, h); return; }
+  if (state.pg === 'urec'){ renderUrec(page, h); return; }
   if (state.pg === 'daq'){ renderDaqPg(page, h); return; }
   if (state.pg === 'map'){ h.textContent = 'PLC Map'; zoomPage(page, PG_IMG.map, 'PLC Map'); return; }
   if (state.tps === 'selta' || state.tps === 'abb'){
@@ -4656,6 +4703,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.67', d:'1.2.152', items:[{adm:'صفحه ی «رکوردهای ثبت شده توسط کاربران» (منوی پروفایل ادمین) به جای پنجره، به صورت صفحه ی خود برنامه نمایش داده می شود. نوتیفیکیشن ها از پایین صفحه با انیمیشن تا وسط صفحه می آیند و بعد از ۳ ثانیه حذف می شوند؛ نوتیفیکیشن مثبت سبز و خطا/هشدار قرمز است.', usr:'نوتیفیکیشن ها از پایین به وسط صفحه می آیند و بعد از ۳ ثانیه حذف می شوند؛ پیام های مثبت سبز و خطاها و هشدارها قرمز هستند.'}]},
+    {v:'1.9.66', d:'1.2.151', items:[{adm:'در منوی پروفایل ادمین گزینه ی «رکوردهای ثبت شده توسط کاربران» اضافه شد: جدول تعداد و نوع رکوردها به تفکیک کاربر و تاریخ، و سابقه ی بازیابی فایل های پشتیبان (تاریخ و ساعت بازیابی، نام فایل و تعداد رکورد هر کاربر).', usr:''}]},
     {v:'1.9.65', d:'1.2.150', items:[{adm:'فونت لیست های کشویی دوباره B Nazanin شد؛ پس از بازیابی فایل پشتیبان یک کاربر توسط ادمین، نام ثبت کننده ی هر فرم (پایین فرم و خروجی Excel) نام همان کاربری است که فرم را ثبت کرده، نه نام ادمین.', usr:'فونت لیست های کشویی اصلاح شد.'}]},
     {v:'1.9.64', d:'1.2.149', items:[{adm:'اگر فقط فرکانس (TX / RX / کانال) یک فرم PLC که قبلا در بایگانی ثبت شده اصلاح و دوباره ثبت شود، رکورد قبلی حذف و رکورد جدید جایگزین آن می شود؛ فرکانس های ثبت شده در بانک فرکانس (ثبت فرکانس ایستگاه) قابلیت ویرایش (✏️) و حذف (🗑) دارند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.63', d:'1.2.148', items:[{adm:'اگر تاریخ یک فرم ثبت شده (PLC، LMU، SELTA، ABB یا Dimat) از طریق فهرست فرم های ثبت شده اصلاح شود، تاریخ سایر فرم های همان پست و شماره خط که در تاریخ قبلی ثبت شده بودند نیز به تاریخ جدید تغییر می کند.', usr:'اصلاح تاریخ یک فرم، تاریخ فرم های هم خط آن را هم اصلاح می کند.'}]},
