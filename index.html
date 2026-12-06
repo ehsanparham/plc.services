@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.75">
-<meta name="app-display-version" content="1.2.160">
+<meta name="app-version" content="1.9.82">
+<meta name="app-display-version" content="1.2.167">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -767,13 +767,17 @@ body[data-theme="emerald"] .mrt th,body[data-theme="emerald"] .mrt td{border-col
 .dcfr .dg-n{grid-column:1 / -1;min-height:38px;font-size:15px;display:none}
 .dcfr.shn .dg-n{display:block}
 .dnote{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12.5px;font-weight:700;color:#1d3e78;cursor:pointer;direction:rtl;flex:0 0 auto}
+.dcfr .dlb{display:flex;align-items:center;justify-content:center;gap:10px}
+.dtps{display:inline-flex;align-items:center;cursor:pointer}.dtps input{width:22px;height:22px;margin:0;accent-color:#2f62c9}
+.dcfr.tpsoff>:not(.dlb){display:none}
+.dcfr.k-card .dlb{justify-content:flex-start}
 .dnote input{width:20px;height:20px;margin:0;accent-color:#2f62c9}
 body[data-theme="dark"] .dnote{color:#bfe3ff}
 .dcfl{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .dcfgh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:#1d3e78;font-size:18px;margin-top:8px}
 .dcfrec{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid rgba(18,50,110,.18);border-radius:14px;background:rgba(255,255,255,.35)}
-.dcfinf{display:flex;flex-direction:column;gap:2px;min-width:0}.dcfinf small{opacity:.75}
-.dcfac{display:flex;gap:8px;flex-wrap:wrap}.dcfac .btn,.dcfgh .btn,.dcfbh .btn{padding:7px 12px;font-size:14px;border-radius:12px}
+
+.dcfinf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;flex:1 1 280px;min-width:0}.dcfinf>*+*::before{content:'|';margin:0 10px;color:#9aa8bd;font-weight:400}.dcfinf small{font-size:14px;color:#51637c}.dcfac{display:flex;gap:8px;flex-wrap:wrap}.dcfac .btn,.dcfgh .btn,.dcfbh .btn{padding:7px 12px;font-size:14px;border-radius:12px}
 @media (min-width:900px){.mamform.dcftop{grid-template-columns:1.3fr 1.3fr .8fr 1fr 1fr;max-width:none}.dcftop>.t3,.dcftop>.t2{grid-column:auto}.dcftop .mi{font-size:17px}.dcfr .dsr .mi{font-size:19px}}
 
 body[data-theme="dark"] .mrt th{background:rgba(39,198,255,.15);color:#bfe3ff}
@@ -1070,7 +1074,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.160</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.167</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1098,7 +1102,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.160</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.167</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1145,6 +1149,16 @@ var POSTS = {"داراب":["داراب","رستاق","جنت شهر","نقش ش�
 var NUMS = {"داراب":[["داراب","رستاق",["604","605"]],["داراب","جنت شهر",["611"]],["داراب","نقش شاپور",["602"]],["داراب","دارابگرد",["601","602"]],["داراب","فسارود",["612","613"]],["داراب","فسا",["813","814"]]],"سورمق":[["سورمق","صغاد",["604"]],["سورمق","آباده",["609"]],["سورمق","اقلید",["611"]],["سورمق","ایزدخواست",["823"]],["سورمق","پاسارگاد",["921"]],["سورمق","حسن آباد",["818"]],["سورمق","بیدگل",["818"]],["سورمق","مرودشت",["818"]],["سورمق","دهبید",["607"]],["سورمق","خرمبید",["608"]],["سورمق","علی آباد",["602"]],["علی آباد","آسپاس",["614","634"]],["علی آباد","اقلید",["613"]]],"پاسارگاد":[["پاسارگاد","سورمق",["921"]],["پاسارگاد","فسا",["926"]],["پاسارگاد","سرچهان",["622","623"]],["پاسارگاد","قادرآباد",["625"]],["پاسارگاد","سیدان",["626"]],["پاسارگاد","ارسنجان",["620"]],["پاسارگاد","آباده طشک",["621"]],["پاسارگاد","سعادتشهر",["624","627"]]],"مرودشت":[["مرودشت","سورمق",["818"]],["مرودشت","بیدگل",["818"]],["مرودشت","حسن آباد",["818"]],["مرودشت","نیروگاه فارس",["830"]],["مرودشت","سهل آباد",["603","604"]],["مرودشت","تخت جمشید",["607"]],["مرودشت","صدرا",["809"]],["زرقان","سهل آباد",["603"]],["مهجن آباد","پمپاژ",["615"]],["مجتمع گوشت","درودزن",["632"]],["مجتمع گوشت","پمپاژ",["632"]]],"لار":[["لار","جهرم",["808"]],["لار","نصیرخانی",["808"]],["لار","نیروگاه جهرم",["834"]],["لار","خنج",["603","604"]],["لار","لطیفی",["609","610"]],["لار","ایراهستان",["612","613"]],["لار","کورده",["610"]],["لار","گراش",["605","607"]],["لار","اوز",["606","608"]],["لار","قیصریه",["611"]]],"نی ریز":[["نیریز","فولاد نیریز",["906"]],["نیریز","فسا",["928"]],["نیریز","غدیرگه",["611","612"]],["نیریز","دانشگاه آزاد نیریز",["617","618"]],["نیریز","قطرویه",["616"]],["نیریز","مشکان",["613","614"]]],"فسا":[["فسا","نیروگاه جهرم",["816","817","819","904"]],["فسا","ذوب آهن",["927"]],["فسا","نیروگاه فارس",["832","833"]],["فسا","پاسارگاد",["926"]],["فسا","نیریز",["928"]],["فسا","داراب",["813","814"]],["فسا","ایج",["606"]],["فسا","استهبان",["603","604","605"]],["فسا","کوشک قاضی",["621"]],["فسا","فسا دو",["622"]],["فسا","خرامه",["602"]],["فسا","ششده",["609","610"]],["ششده","زنگنه",["614"]],["کوشک قاضی","زاهدشهر",["627"]]],"کازرون":[["نیروگاه کازرون","چنارشاهیجان",["806","821","822"]],["نیروگاه کازرون","قائمیه",["914"]],["نیروگاه کازرون","ملک مکان",["939"]],["نیروگاه کازرون","برازجان",["804","805"]],["پریشان","بالاده",["635"]],["پریشان","سلمان",["619"]],["پریشان","پردیس",["619"]],["پریشان","کازرون",["609","610"]]],"قائمیه":[["چنارشاهیجان","ملک مکان",["817","819"]],["چنارشاهیجان","نیروگاه کازرون",["821","806","822"]],["چنارشاهیجان","نورآباد",["604"]],["چنارشاهیجان","شولستان",["605","606"]],["چنارشاهیجان","بوشیگان",["603"]],["قائمیه","ملک مکان",["910"]],["قائمیه","چغادک",["911"]],["قائمیه","نیروگاه کازرون",["914"]]],"شیراز":[["ملک مکان","نیروگاه حافظ",["935"]],["ملک مکان","نیروگاه کازرون",["939"]],["ملک مکان","قائمیه",["910"]],["ملک مکان","چنارشاهیجان",["819","817"]],["ملک مکان","صدرا",["829"]],["ملک مکان","نیروگاه فارس",["827","838"]],["ملک مکان","دهنو",["826"]],["ملک مکان","سفیر",["838"]],["شیراز","اکبرآباد",["632"]],["شیراز","برف فروشان",["632"]],["شیراز","خانه زنیان",["607"]],["سعدی","نیروگاه فارس",["801"]],["سعدی","صدرا",["815"]],["سعدی","توربین",["802"]],["سعدی","داریون",["601"]],["سعدی","دیندارلو",["601"]],["سعدی","نصر",["609","610"]],["صدرا","ملک مکان",["829"]],["صدرا","مرودشت",["809"]],["صدرا","دانشگاه",["803"]],["صدرا","سعدی",["815"]],["صدرا","سپیدان",["603"]],["صدرا","دالین",["603"]],["صدرا","بانش",["602"]],["صدرا","سینا",["608"]],["صدرا","تله بیضا",["604","617"]],["صدرا","امام زاده",["604","617"]],["نیروگاه فارس","ملک مکان",["827","838"]],["نیروگاه فارس","فیروزآباد",["835","836"]],["نیروگاه فارس","دهنو",["828"]],["نیروگاه فارس","سفیر",["838"]],["نیروگاه فارس","فسا",["832","833"]],["نیروگاه فارس","مرودشت",["830"]],["نیروگاه فارس","سعدی",["801"]],["نیروگاه فارس","دانشگاه",["839"]],["دهنو","بابا حاجی",["601","602"]],["دهنو","سیمان فیروزآباد",["634"]],["دهنو","کوار",["603"]],["دهنو","شهروزشهر",["610"]],["دهنو","شهرک صنعتی",["605"]],["دهنو","صنعت",["606"]],["دهنو","پایگاه",["609"]],["پایگاه","مدرس",["627","618"]],["دانشگاه","صدرا",["803"]],["دانشگاه","نیروگاه فارس",["839"]],["تله بیضا","صدرا",["617"]],["امام زاده","صدرا",["617"]],["ذوب آهن","فسا",["927"]],["فسا","ذوب آهن",["927"]],["ذوب آهن","نیروگاه حافظ",["933"]],["نیروگاه حافظ","ذوب آهن",["933"]]],"جهرم":[["نیروگاه جهرم","فسا",["904","816","817","819"]],["نیروگاه جهرم","انرژی بر غدیر",["908"]],["نیروگاه جهرم","سیمکان",["820"]],["نیروگاه جهرم","لار",["834"]],["نیروگاه جهرم","جهرم",["821","822"]],["جهرم","سیمکان",["823"]],["جهرم","نیروگاه جهرم",["821","822"]],["جهرم","لار",["808"]],["جهرم","نصیرخانی",["808"]],["جهرم","نارنجستان",["604"]],["جهرم","جهرم یک",["601","603"]],["جهرم","خفر",["602","605"]],["نصیرخانی","جهرم",["808"]],["نصیرخانی","لار",["808"]],["نصیرخانی","بنارویه",["618"]],["نصیرخانی","حاجی آباد",["609","618"]],["جویم","جهرم",["607","608"]],["سیمکان","جهرم",["823"]],["سیمکان","نیروگاه جهرم",["820"]],["سیمکان","دشت دال",["622"]],["سیمکان","امام شهر",["627"]],["سیمکان","قدمگاه",["622"]],["سیمکان","مبارک آباد",["625"]],["سیمکان","قیر",["623","624"]]],"فیروزآباد":[["فیروزآباد","نیروگاه فارس",["835","836"]],["فیروزآباد","میمند",["622"]],["فیروزآباد","شاکری",["602","605"]],["فیروزآباد","فراشبند",["612","613"]],["فیروزآباد","موشگان",["606"]],["موشگان","دهرم",["608"]],["موشگان","کربنات سدیم",["607"]],["ذوب آهن","فسا",["927"]],["فسا","ذوب آهن",["927"]],["ذوب آهن","نیروگاه حافظ",["933"]],["نیروگاه حافظ","ذوب آهن",["933"]]],"لامرد":[["لامرد","انرژی بر غدیر",["924"]],["لامرد","سیمان لامرد",["712","713"]],["لامرد","جهاد",["719"]],["لامرد","قائد",["718"]],["گله دار","دماوند",["937","934"]],["گله دار","نفت",["935"]],["گله دار","پارس",["903"]],["انرژی بر غدیر","لامرد",["924"]],["انرژی بر غدیر","نیروگاه جهرم",["908"]],["انرژی بر غدیر","نیروگاه عسلویه",["915","925"]]],"بوشهر":[["برازجان","نیروگاه گناوه",["810"]],["برازجان","چغادک",["826","837"]],["برازجان","نیروگاه کازرون",["804","805"]],["برازجان","دهقاید",["609"]],["برازجان","فرهنگ",["607"]],["برازجان","برازجان2",["604","611"]],["برازجان","تنگ ارم",["601"]],["برازجان","طبیعت",["601"]],["بوشهرگازی","بوشهر2",["827"]],["بوشهرگازی","نیروگاه اتمی بوشهر",["830","831"]],["بوشهر2","بوشهرگازی",["827"]],["بوشهر2","چغادک",["823","824"]],["چغادک","نیروگاه اتمی بوشهر",["918","919"]],["چغادک","بوشهر2",["823","824"]],["چغادک","دشتستان",["837"]],["چغادک","برازجان",["826","837"]],["چغادک","جائینک",["704"]],["چغادک","رستمی",["704"]],["چغادک","عالی شهر",["702"]],["چغادک","دشتی",["917"]],["دشتی","کنگان",["92","926"]],["کنگان","پتروپالایش",["931","932"]],["کنگان","LNG",["920"]],["نیروگاه عسلویه","پارس",["912","913","901","902"]],["پارس","نیروگاه عسلویه",["912","913","901","902"]],["گازی کنگان","بهارستان",["717","719"]],["بهارستان","گازی کنگان",["717","719"]],["نیروگاه گناوه","گناوه",["825","835"]],["نیروگاه گناوه","دشتستان",["820"]],["نیروگاه گناوه","میاندشت",["820"]],["گناوه","نیروگاه گناوه",["825","835"]],["بینک","گناوه",["836"]],["نفت امید","گناوه",["627"]],["گناوه","نفت امید",["627"]],["گناوه","بینک",["836"]],["گناوه","تلمبه خانه",["809"]],["تلمبه خانه","گناوه",["809"]],["تلمبه خانه","دیلم",["807"]],["دیلم","تلمبه خانه",["807"]],["دشتستان","نیروگاه گناوه",["820"]],["دشتستان","میاندشت",["820"]],["میاندشت","دشتستان",["820"]],["میاندشت","نیروگاه گناوه",["820"]]]};
 var FRQV = {};
 function fv(form){ return form === 'frq' ? FRQV : (state.vals[form] || {}); }
+/* line numbers typed by hand are remembered for their station (PLC form, data-collection form; travel with the backup) */
+var LINEX = (function(){ try { var o = JSON.parse(localStorage.getItem('plc_linex_v1') || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch(e){ return {}; } })();
+function linexSave(){ try { localStorage.setItem('plc_linex_v1', JSON.stringify(LINEX)); } catch(e){} }
+function linexGet(st){ return LINEX[normFa(st)] || []; }
+function linexAdd(st, num){
+  var k = normFa(st), n = faDigits(String(num == null ? '' : num)).trim();
+  if (!k || !/^\d{2,5}$/.test(n)) return false;
+  var a = LINEX[k] || (LINEX[k] = []); if (a.indexOf(n) >= 0) return false;
+  a.push(n); linexSave(); return true;
+}
 function numOpts(form){
   var v = fv(form), R = form === 'lmu' ? {a:'D11',p:'G11',l:'I11'} : {a:'E10',p:'G10',l:'I10'};
   var area = String(v[R.a] || '').trim(), post = String(v[R.p] || '').replace(/\s+/g,' ').trim(), line = String(v[R.l] || '').replace(/\s+/g,' ').trim();
@@ -1155,10 +1169,17 @@ function numOpts(form){
     var pair = []; Object.keys(NUMS).forEach(function(k){ NUMS[k].forEach(function(r){ if ((r[0] === post && r[1] === line) || (r[0] === line && r[1] === post)) pair.push(r); }); });
     if (pair.length) rows = pair;
   }
-  var out = []; rows.forEach(function(r){ r[2].forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); }); }); return out;
+  var out = []; rows.forEach(function(r){ r[2].forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); }); }); linexGet(post).forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); }); return out;
 }
 function numCombo(form){
   return {strict:false, opts: function(){ return numOpts(form); },
+          commit: function(v){
+            var R = form === 'lmu' ? {p:'G11',l:'I11'} : {p:'G10',l:'I10'}, V = fv(form), n = faDigits(String(v || '')).trim();
+            var post = String(V[R.p] || '').replace(/\s+/g,' ').trim(), line = String(V[R.l] || '').replace(/\s+/g,' ').trim();
+            if (!post || !n || numOpts(form).indexOf(n) >= 0) return;
+            var a = linexAdd(post, n); if (line) linexAdd(line, n);
+            if (a) toast('شماره خط ' + n + ' برای ایستگاه ' + post + ' ذخیره شد');
+          },
           emptyMsg: function(){ var v = fv(form); return String(v[form === 'lmu' ? 'I11' : 'I10'] || '').trim() ? 'برای این خط شماره‌ای ثبت نشده است (شماره را تایپ کنید)' : 'ابتدا نام خط را انتخاب کنید'; }};
 }
 function refreshNum(form){   // after a line / post is picked, the line number from the Excel list is filled in (the user can still change it)
@@ -1453,6 +1474,7 @@ function normFa(t){ return String(t||'').replace(/ي/g,'ی').replace(/ك/g,'ک')
 var openCbx = null;
 function closeCbx(){ if (openCbx){ openCbx.box.remove(); openCbx = null; } }
 function makeCombo(f, cfg, onPick){
+  if (cfg.commit) f.addEventListener('change', function(){ cfg.commit(f.value); });
   f.classList.add('combo'); if (cfg.strict){ f.classList.add('strict'); f.readOnly = true; f.setAttribute('inputmode','none'); f.setAttribute('autocomplete','off'); f.style.caretColor = 'transparent'; }
   var idx = -1, typed = false;   // the list is filtered only while the user is typing; opening it shows every option
   function items(){
@@ -3143,6 +3165,7 @@ var JMN = ['فروردین','اردیبهشت','خرداد','تیر','مرداد
 var JCAL = null;
 function closeJcal(){ if (JCAL){ document.removeEventListener('pointerdown', JCAL.out, true); document.removeEventListener('keydown', JCAL.key, true); window.removeEventListener('resize', JCAL.close); if (JCAL.el.parentNode) JCAL.el.parentNode.removeChild(JCAL.el); JCAL = null; } }
 function openJcal(input, onPick){
+  input.dataset.jdate = '1';
   if (JCAL && JCAL.input === input) return; closeJcal();
   var tk = faDigits(jalaliToday() || ''), tm = tk.match(/(\d+)\D+(\d+)\D+(\d+)/), ty = tm ? +tm[1] : 1405, tmn = tm ? +tm[2] : 1, td = tm ? +tm[3] : 1;
   var cur = dkey(input.value), vy = cur ? jdiv(cur, 10000) : ty, vm = cur ? jmod(jdiv(cur, 100), 100) : tmn, vd = cur ? jmod(cur, 100) : 0;
@@ -3850,7 +3873,7 @@ function askBackup(){
   setTimeout(function(){ inp.focus(); inp.select(); }, 60);
 }
 function saveBackupFile(name){
-  var blob = new Blob([JSON.stringify({app:'plc-records',v:1,recs:RECS,logins:LOGS,phonebook:PH_OV,missions:(mamLoad(), MAM.recs),stations:(stnLoad(), STN.recs),freqbank:frqLoad(),freqhide:frqHidden(),dcf:dcfLoad()})], {type:'application/json'});
+  var blob = new Blob([JSON.stringify({app:'plc-records',v:1,recs:RECS,logins:LOGS,phonebook:PH_OV,missions:(mamLoad(), MAM.recs),stations:(stnLoad(), STN.recs),freqbank:frqLoad(),freqhide:frqHidden(),dcf:dcfLoad(),linex:LINEX})], {type:'application/json'});
   function viaDownload(){ downloadBlob(blob, name); toast('فایل پشتیبان ساخته شد: ' + name); }
   if (typeof window.showSaveFilePicker === 'function'){
     var pick; try { pick = window.showSaveFilePicker({suggestedName: name, types: [{description: 'JSON (*.json)', accept: {'application/json': ['.json']}}]}); } catch(e){ viaDownload(); return; }
@@ -3876,7 +3899,8 @@ function restoreRecs(){
         if (pbN) phSave();
       }
       if (Array.isArray(o.stations)){ stnLoad(); var hs = {}; STN.recs.forEach(function(q){ hs[q.id] = 1; }); o.stations.forEach(function(q){ if (q && q.id && q.p && (q.u || q.c) && !hs[q.id]){ STN.recs.push(q); hs[q.id] = 1; } }); stnSave(); }
-      var dcN = 0; if (Array.isArray(o.dcf)){ var dcur = dcfLoad(), dh = {}; dcur.forEach(function(x, i){ dh[x.office + '|' + dcfNk(x.station)] = i; }); o.dcf.forEach(function(q){ if (!q || !q.office || !q.station) return; var kk = q.office + '|' + dcfNk(q.station); q = dcfFix(q); if (dh[kk] === undefined){ dcur.push(q); dh[kk] = dcur.length - 1; dcN++; } else if (dkey(q.date) > dkey(dcur[dh[kk]].date)){ dcur[dh[kk]] = q; dcN++; } }); if (dcN) dcfSave(dcur); }
+      if (o.linex && typeof o.linex === 'object'){ Object.keys(o.linex).forEach(function(k){ (o.linex[k] || []).forEach(function(n){ var a = LINEX[k] || (LINEX[k] = []); if (/^\d{2,5}$/.test(String(n)) && a.indexOf(String(n)) < 0) a.push(String(n)); }); }); linexSave(); }
+      var dcN = 0; if (Array.isArray(o.dcf)){ var dcur = dcfLoad(), dh = {}; dcur.forEach(function(x, i){ dh[x.id] = i; }); o.dcf.forEach(function(q){ if (!q || !q.id || !q.office || !q.station) return; q = dcfFix(q); if (dh[q.id] === undefined){ dcur.push(q); dh[q.id] = dcur.length - 1; dcN++; } else if (dkey(q.date) > dkey(dcur[dh[q.id]].date)){ dcur[dh[q.id]] = q; dcN++; } }); if (dcN) dcfSave(dcur); }
       var fbN = 0; if (Array.isArray(o.freqbank)){ var fcur = frqLoad(), fh = {}; fcur.forEach(function(x){ fh[x.id] = 1; }); o.freqbank.forEach(function(q){ if (q && q.id && q.post && !fh[q.id]){ fcur.push(q); fh[q.id] = 1; fbN++; } }); if (fbN) frqSave(fcur); }
       if (Array.isArray(o.freqhide)) o.freqhide.forEach(function(id){ frqHideAdd(String(id)); });   // frequencies registered by hand in the Frequency Bank travel with the backup
       var mmN = 0; if (Array.isArray(o.missions)){ mamLoad(); var hm = {}; MAM.recs.forEach(function(q){ hm[q.id] = 1; }); o.missions.forEach(function(q){ if (q && q.id && q.p && !hm[q.id]){ MAM.recs.push(q); hm[q.id] = 1; mmN++; } }); if (mmN) mamSave(); }
@@ -4311,7 +4335,7 @@ function renderDaily(){
   var who = el('select','mi'); var names = USERS.map(function(u){ return u.name; }); if (DV.who && names.indexOf(DV.who) < 0) names.unshift(DV.who);
   names.forEach(function(n){ var o = document.createElement('option'); o.value = n; o.textContent = n; who.appendChild(o); }); who.value = DV.who;
   who.addEventListener('change', function(){ DV.who = who.value; }); field('انجام دهنده تست', who);
-  var dt = el('input','mi'); dt.value = DV.date; dt.placeholder = '1405/01/01'; dt.setAttribute('dir','ltr'); dt.setAttribute('inputmode','numeric'); dt.addEventListener('input', function(){ DV.date = faDigits(dt.value); }); field('تاریخ تست', dt);
+  var dt = el('input','mi'); dt.value = DV.date; dt.placeholder = '1405/01/01'; dt.setAttribute('dir','ltr'); dt.setAttribute('inputmode','none'); dt.setAttribute('autocomplete','off'); dt.addEventListener('input', function(){ DV.date = faDigits(dt.value); }); var opd = function(){ openJcal(dt, function(v){ DV.date = faDigits(v); }); }; dt.addEventListener('click', opd); dt.addEventListener('focus', opd); field('تاریخ تست', dt);
   var bar = el('div','mrbar');
   function btn(t, cls, fn){ var b = el('button','btn '+cls); b.textContent = t; b.addEventListener('click', fn); bar.appendChild(b); return b; }
   btn('⬇ ذخیره فایل Excel','pri', askDailyName);
@@ -4715,7 +4739,8 @@ function dcfNums(st){   // line numbers already known from the PLC form lists (N
   var k = normFa(st), out = []; if (!k) return out;
   function scan(ok){ Object.keys(NUMS).forEach(function(a){ NUMS[a].forEach(function(r){ if (ok(normFa(r[0])) || ok(normFa(r[1]))) r[2].forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); }); }); }); }
   scan(function(x){ return x === k; });
-  if (!out.length) scan(function(x){ return x && (x.indexOf(k + ' ') === 0 || k.indexOf(x + ' ') === 0); });   // e.g. «سفیر» ↔ «سفیر 230»
+  if (!out.length) scan(function(x){ return x && (x.indexOf(k + ' ') === 0 || k.indexOf(x + ' ') === 0); });
+  linexGet(st).forEach(function(n){ if (out.indexOf(n) < 0) out.push(n); });   // e.g. «سفیر» ↔ «سفیر 230»
   return out;
 }
 function dcfDev(){ return {dev:'', line:'', cells:{}}; }
@@ -4732,12 +4757,27 @@ function dcfSegs(r){   // [[firstCol, lastCol], ...] of the cells of a row (merg
   return segs;
 }
 function dcfFirstTerm(rows){ for (var i = 0; i < rows.length; i++) if (rows[i].k === 'term') return i; return -1; }
-function dcfCellVal(dv, ri, r, a, firstTerm){   // what is written in a cell: what the user typed, else the template's own text (brand / default model)
+function dcfIsTps(r){ return r.k === 'term' && /^TPS/i.test(String(r.c[0].v || '').trim()); }
+function dcfTpsOn(dv, ri){   // the TPS Terminal table exists only when its check box is ticked (older records: when something was entered)
+  if (dv.tps && dv.tps[ri] !== undefined) return !!dv.tps[ri];
+  var c = dv.cells && dv.cells[ri]; return !!c && Object.keys(c).some(function(a){ return String(c[a] || '').trim() !== ''; });
+}
+function dcfCellVal(dv, ri, r, a, firstTerm){
+  if (a >= 1 && dcfIsTps(r) && !dcfTpsOn(dv, ri)) return '';   // what is written in a cell: what the user typed, else the template's own text (brand / default model)
   if (r.k === 'term' && ri === firstTerm && a === 5) return dv.line || '';
   var o = dv.cells && dv.cells[ri]; if (o && o[a] !== undefined && o[a] !== null) return String(o[a]);
   var v = r.c[a] ? r.c[a].v : ''; return v == null ? '' : String(v);
 }
 
+/* ---- every date box: calendar + the format 1405/09/05 (a hand-typed date in any other form gets a message) ---- */
+function jdateOk(v){ var m = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(v), y, mo, d; if (!m) return false; y = +m[1]; mo = +m[2]; d = +m[3]; return y >= 1300 && y <= 1500 && mo >= 1 && mo <= 12 && d >= 1 && d <= jMonthLen(y, mo); }
+document.addEventListener('change', function(e){
+  var t = e.target; if (!t || !t.dataset || !t.dataset.jdate) return;
+  var v = faDigits(String(t.value || '')).trim(); if (v !== t.value) t.value = v;
+  if (v && !jdateOk(v)){ t.style.outline = '2px solid #d93025'; toast('تاریخ را به صورت صحیح وارد کنید (مثال: 1405/09/05)'); }
+  else t.style.outline = '';
+}, true);
+(function(){ var i = $('inDate'); if (!i) return; i.setAttribute('inputmode','none'); var op = function(){ openJcal(i, function(){}); }; i.addEventListener('click', op); i.addEventListener('focus', op); })();
 function renderDcf(page, h){
   h.textContent = 'فرم برداشت اطلاعات';
   if (!DCF) DCF = dcfBlank();
@@ -4759,7 +4799,7 @@ function renderDcf(page, h){
   }
   function lineField(bi, cls){
     var q = fld('شماره خط', cls), dv = DCF.devs[bi]; q.f.value = dv.line || ''; q.f.setAttribute('dir','ltr'); q.f.style.textAlign = 'center'; q.f.dataset.dcfl = bi;
-    makeCombo(q.f, {strict: false, opts: function(){ return dcfNums(DCF.station); }, emptyMsg: function(){ return DCF.station ? 'برای این ایستگاه شماره ای ثبت نشده است (شماره را تایپ کنید)' : 'ابتدا نام ایستگاه را انتخاب کنید'; }}, function(v){ dv.line = v; syncLine(bi, q.f); say(''); });
+    makeCombo(q.f, {strict: false, opts: function(){ return dcfNums(DCF.station); }, commit: function(v){ var n = faDigits(String(v || '')).trim(); if (DCF.station && n && dcfNums(DCF.station).indexOf(n) < 0 && linexAdd(DCF.station, n)) toast('شماره خط ' + n + ' برای ایستگاه ' + DCF.station + ' ذخیره شد'); }, emptyMsg: function(){ return DCF.station ? 'برای این ایستگاه شماره ای ثبت نشده است (شماره را تایپ کنید)' : 'ابتدا نام ایستگاه را انتخاب کنید'; }}, function(v){ dv.line = v; syncLine(bi, q.f); say(''); });
     q.f.addEventListener('input', function(){ dv.line = q.f.value; syncLine(bi, q.f); say(''); });
     return q;
   }
@@ -4785,18 +4825,14 @@ function renderDcf(page, h){
     o.f.value = DCF.office; s.f.value = DCF.station;
     makeCombo(o.f, {strict: true, opts: function(){ return dcfOffices(); }}, function(v){
       if (v === DCF.office) return; DCF.office = v;
-      if (DCF.station && dcfStations(v).indexOf(DCF.station) < 0){ DCF.station = ''; s.f.value = ''; DCF.id = ''; prevSt = ''; resetLines(); }
+      if (DCF.station && dcfStations(v).indexOf(DCF.station) < 0){ DCF.station = ''; s.f.value = ''; prevSt = ''; resetLines(); }
       say('');
     });
     var prevSt = DCF.station;
     makeCombo(s.f, {strict: true, opts: function(){ return dcfStations(DCF.office); }, emptyMsg: function(){ return DCF.office ? '' : 'ابتدا اداره بهره برداری را انتخاب کنید'; }}, function(v){
       if (v === prevSt) return; say('');
-      var ex = v ? dcfFind(DCF.office, v) : null;
-      if (ex && ex.id !== DCF.id){
-        if (dcfHasData(DCF) && !window.confirm('برای این ایستگاه اطلاعات ثبت شده وجود دارد. جایگزین فرم فعلی شود؟')){ s.f.value = prevSt; return; }
-        DCF = dcfClone(ex); prevSt = v; drawTop(); drawBlocks(); toast('اطلاعات ثبت شده ی این ایستگاه بارگذاری شد'); return;
-      }
-      prevSt = v; DCF.station = v; DCF.id = ''; resetLines();
+      prevSt = v; DCF.station = v; resetLines();   /* an edited record keeps its id → saved over itself */
+      if (v && !DCF.id && dcfRecsOf(DCF.office, v).length) toast('برای این ایستگاه قبلا اطلاعات ثبت شده است؛ فرم جدید برای ثبت دستگاه دیگر باز است');
     });
     form.appendChild(o.w); form.appendChild(s.w);
     var l0 = lineField(0, 't2'), d0f = devField(0, 't2'), dtf = dateField('t2'); form.appendChild(l0.w); form.appendChild(d0f.w); form.appendChild(dtf.w);
@@ -4808,20 +4844,38 @@ function renderDcf(page, h){
       var k = r.k, c = r.c.map(function(x){ return x.v; }), segs = dcfSegs(r);
       if (k === 'gap' || k === 'hdr' || k === 'sub'){ if (k !== 'gap') hv = c; return; }
       if (k === 'title'){ var t = el('div','dcfh'); t.textContent = c[0]; box.appendChild(t); return; }
-      var row = el('div','dcfr k-' + k), serA = k === 'term' ? 3 : 1, items = {}, noteInp = null;
+      var row = el('div','dcfr k-' + k), serA = k === 'term' ? 3 : 1, items = {}, noteInp = null, isTps = dcfIsTps(r);
       function put(v, a){ var o = dv.cells[ri] || (dv.cells[ri] = {}); o[a] = v; say(''); }
       segs.forEach(function(sg){
         var a = sg[0];
-        if (a === 0){ var lb = el('span','dlb'); lb.textContent = c[0]; row.appendChild(lb); return; }
+        if (a === 0){
+          var lb = el('span','dlb'), lt = el('span'); lt.textContent = c[0]; lb.appendChild(lt); row.appendChild(lb);
+          if (isTps){   // the TPS Terminal table opens only with this check box
+            var tl = el('label','dtps'), tc = document.createElement('input'); tc.type = 'checkbox'; tc.checked = dcfTpsOn(dv, ri); tl.appendChild(tc); lb.appendChild(tl);
+            if (!tc.checked) row.classList.add('tpsoff');
+            tc.addEventListener('change', function(){
+              function sync(){ [].forEach.call(row.querySelectorAll('input.mi'), function(x){ x.value = dcfCellVal(dv, ri, r, +x.dataset.a || 0, firstTerm); }); }
+              if (tc.checked){ (dv.tps = dv.tps || {})[ri] = true; sync(); row.classList.remove('tpsoff'); say(''); return; }
+              var cc = dv.cells[ri], has = !!cc && Object.keys(cc).some(function(x){ return String(cc[x] || '').trim() !== ''; });
+              if (has && !window.confirm('اطلاعات TPS Terminal پاک شود؟')){ tc.checked = true; return; }
+              delete dv.cells[ri]; (dv.tps = dv.tps || {})[ri] = false; row.classList.add('tpsoff'); say('');
+              sync();
+            });
+          }
+          return;
+        }
         var isLine = (k === 'term' && ri === firstTerm && a === 5);
         if (isLine) return;   // the line number is entered in the box above the table (it is written into this cell)
         var grp = k === 'term' ? ({1: 'b', 2: 'm', 3: 's', 5: 'n'})[a] : (a === 1 ? 's' : 'n');
-        var f = el('input','mi dg-' + grp); f.type = 'text'; f.dataset.dg = grp; f.setAttribute('autocomplete','off'); f.setAttribute('autocorrect','off'); f.spellcheck = false; f.setAttribute('enterkeyhint','next');
+        var f = el('input','mi dg-' + grp); f.type = 'text'; f.dataset.dg = grp; f.dataset.a = a; f.setAttribute('autocomplete','off'); f.setAttribute('autocorrect','off'); f.spellcheck = false; f.setAttribute('enterkeyhint','next');
         f.placeholder = hv[a] || '';
         if (grp === 's'){ f.setAttribute('dir','ltr'); f.setAttribute('autocapitalize','characters'); } else f.setAttribute('dir','auto');
-        f.value = dcfCellVal(dv, ri, r, a, firstTerm);
+        f.value = dcfCellVal(dv, ri, r, a, firstTerm); if (k === 'term' && a === 3) f.value = f.value.toUpperCase();
         if (r.opts && r.opts[a]){ makeCombo(f, {strict: true, opts: r.opts[a]}, function(v){ put(v, a); }); f.dataset.dg = ''; }
-        else f.addEventListener('input', function(){ put(f.value, a); });
+        else f.addEventListener('input', function(){
+          if (k === 'term' && a === 3){ var u = f.value.toUpperCase(); if (u !== f.value){ var p0 = f.selectionStart; f.value = u; try { f.setSelectionRange(p0, p0); } catch(x){} } }   // PLC / TPS terminal serials: capital letters
+          put(f.value, a);
+        });
         items[a] = f; if (grp === 'n') noteInp = f;
       });
       if (items[1] && k === 'term') row.appendChild(items[1]);
@@ -4865,7 +4919,7 @@ function renderDcf(page, h){
     if (!DCF.station) return 'لطفا نام ایستگاه را انتخاب کنید';
     for (var i = 0; i < DCF.devs.length; i++) if (!DCF.devs[i].dev) return 'لطفا نام دستگاه ' + (DCF.devs.length > 1 ? (i + 1) + ' ' : '') + 'را انتخاب کنید';
     if (!dkey(DCF.date)) return 'لطفا تاریخ را از تقویم انتخاب کنید';
-    return '';
+    return dcfDupCheck(DCF);
   }
   drawTop(); drawBlocks();
   bP.addEventListener('click', function(){
@@ -4884,7 +4938,7 @@ function renderDcf(page, h){
   });
   bX.addEventListener('click', function(){
     var e = check(); if (e){ say(e); toast(e); return; }
-    var rec = dcfCommit(DCF); DCF.id = rec.id;   // what is saved as Excel is first put in the archive (like the other forms)
+    var rec = dcfCommit(DCF); DCF = dcfClone(rec); drawTop(); drawBlocks();   // what is saved as Excel is first put in the archive (like the other forms)
     dcfRangeBox(DCF.date);
   });
   bI.addEventListener('click', function(){
@@ -4939,11 +4993,37 @@ function dcfRangeBox(d0){
     closeModal(); toast('در حال ساخت فایل فشرده ...'); dcfZipRange(r, fs, ts, function(m){ toast(m); }, function(m){ toast(m); });
   };
 }
+function dcfRecsOf(office, st, exId){ return dcfLoad().filter(function(x){ return x.office === office && dcfNk(x.station) === dcfNk(st) && x.id !== exId; }); }
+function dcfSerials(dv){ var out = [], rows = dcfRows(dv); if (!rows) return out; rows.forEach(function(r, ri){ if (r.k !== 'term' && r.k !== 'card') return; var v = dv.cells[ri] && dv.cells[ri][r.k === 'term' ? 3 : 1]; v = String(v == null ? '' : v).trim().toUpperCase(); if (v) out.push(v); }); return out; }
+function dcfDupCheck(rec){   // no duplicate device / serial number: neither inside the form nor against what is already archived for this station
+  var seen = {}, msg = '', i;
+  rec.devs.forEach(function(dv){ dcfSerials(dv).forEach(function(sn){ if (!msg && seen[sn]) msg = 'شماره سریال ' + sn + ' تکراری است (در این فرم دو بار وارد شده است)'; seen[sn] = 1; }); });
+  if (msg) return msg;
+  dcfRecsOf(rec.office, rec.station, rec.id).forEach(function(o){
+    o.devs.forEach(function(od){
+      var os = dcfSerials(od);
+      rec.devs.forEach(function(dv){
+        if (msg) return;
+        if (dv.dev && dv.dev === od.dev && String(dv.line || '').trim() === String(od.line || '').trim()){ msg = 'دستگاه ' + dcfDevName(dv.dev) + (String(dv.line || '').trim() ? ' (خط ' + dv.line + ')' : '') + ' قبلا برای این ایستگاه ثبت شده است (' + (o.date || '') + ')؛ برای تغییر آن از بایگانی ویرایش کنید'; return; }
+        dcfSerials(dv).forEach(function(sn){ if (!msg && os.indexOf(sn) >= 0) msg = 'شماره سریال ' + sn + ' قبلا برای این ایستگاه ثبت شده است (' + (o.date || '') + ')'; });
+      });
+    });
+  });
+  return msg;
+}
+function dcfMergeSt(recs){   // several records of one station (different days) → one sheet: their devices stacked in date order
+  var g = {}, ord = [];
+  recs.slice().sort(function(a, b){ return dkey(a.date) - dkey(b.date); }).forEach(function(r){ var k = r.office + '|' + dcfNk(r.station); if (!g[k]){ g[k] = dcfClone(r); ord.push(k); } else g[k].devs = g[k].devs.concat(dcfClone(r).devs); });
+  return ord.map(function(k){ return g[k]; });
+}
 function dcfCommit(src){
-  var rec = dcfClone(src), all = dcfLoad(), ex = null, ix = -1;
-  all.forEach(function(x, i){ if (x.office === rec.office && dcfNk(x.station) === dcfNk(rec.station)){ ex = x; ix = i; } });
-  rec.id = ex ? ex.id : 'd' + Date.now() + Math.floor(Math.random() * 1000); rec.date = faDigits(src.date || (info && info.date) || jalaliToday() || ''); rec.user = (session && (session.name || session.u)) || '';
+  var rec = dcfClone(src), all = dcfLoad(), ix = -1;
+  if (rec.id) all.forEach(function(x, i){ if (x.id === rec.id) ix = i; });   // an edited record is saved over itself (even if station / line changed)
+  rec.date = faDigits(src.date || (info && info.date) || jalaliToday() || ''); rec.user = (session && (session.name || session.u)) || '';
+  if (ix < 0) all.forEach(function(x, i){ if (ix < 0 && x.office === rec.office && dcfNk(x.station) === dcfNk(rec.station) && dkey(x.date) === dkey(rec.date)){ ix = i; rec.devs = x.devs.concat(rec.devs); rec.id = x.id; } });   // same station, same day → the device is added to that day's record
+  if (!rec.id) rec.id = 'd' + Date.now() + Math.floor(Math.random() * 1000);
   if (ix >= 0) all[ix] = rec; else all.push(rec);
+  all = all.filter(function(x){ return x === rec || x.id !== rec.id; });
   dcfSave(all); return rec;
 }
 function dcfDevSummary(r){ return r.devs.map(function(d){ return dcfDevName(d.dev) + (String(d.line || '').trim() ? ' (خط ' + d.line + ')' : ''); }).join(' ، '); }
@@ -5007,8 +5087,8 @@ function renderDcfl(page, h){
       var gh = el('div','dcfgh'), gt = el('span'); gt.textContent = 'اداره بهره برداری ' + o + ' (' + g.length + ' ایستگاه)'; gh.appendChild(gt);
       var gb = el('button','btn sec'); gb.type = 'button'; gb.textContent = '⬇ Excel کل اداره'; gb.addEventListener('click', function(){ var md = ''; g.forEach(function(r){ if ((r.date || '') > md) md = r.date; }); dcfExport(o, g.map(dcfClone), function(m){ toast(m); }, function(m){ toast(m); }, md); }); gh.appendChild(gb); list.appendChild(gh);
       g.forEach(function(r){
-        n++; var rw = el('div','dcfrec'), inf = el('div','dcfinf'), a = el('b'); a.textContent = n + '. ' + r.station; var b = el('span'); b.textContent = dcfDevSummary(r); var c = el('small'); c.textContent = (r.date || '') + (r.user ? ' — ' + r.user : '');
-        inf.appendChild(a); inf.appendChild(b); inf.appendChild(c); rw.appendChild(inf);
+        n++; var rw = el('div','dcfrec'), inf = el('div','dcfinf'), a = el('b'); a.textContent = n + '. ' + r.station; var b = el('span'); b.textContent = dcfDevSummary(r); var c = el('small'), c2 = el('small'); c.textContent = r.date || ''; c2.textContent = r.user || '';
+        inf.appendChild(a); inf.appendChild(b); inf.appendChild(c); if (r.user) inf.appendChild(c2);   /* one line: station | device (line) | date | registered by */ rw.appendChild(inf);
         var ac = el('div','dcfac');
         function ab(t, fn){ var x = el('button','btn sec'); x.type = 'button'; x.textContent = t; x.addEventListener('click', fn); ac.appendChild(x); }
         ab('✏️ مشاهده / ویرایش', function(){ DCF = dcfClone(r); goPg('dcf'); });
@@ -5110,6 +5190,7 @@ function dcfSheetPath(zip, station){
   });
 }
 function dcfXlsx(office, recs){
+  recs = dcfMergeSt(recs);
   var D = dcfD(), b64 = D.files[office];
   if (!b64) return Promise.reject({msg: 'خطا: فایل اکسل اداره بهره برداری ' + office + ' در برنامه پیدا نشد'});
   return JSZip.loadAsync(b64, {base64: true, createFolders: false}).then(function(zip){
@@ -5209,6 +5290,13 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.82', d:'1.2.167', items:[{adm:'فرم برداشت اطلاعات: جدول TPS Terminal فقط با تیک چک باکس روبروی TPS Terminal باز می شود (در همه ی فرم ها)؛ بدون تیک در فرم، تصویر خروجی و Excel هم نوشته نمی شود.', usr:'جدول TPS Terminal در فرم برداشت اطلاعات با تیک چک باکس باز می شود.'}]},
+    {v:'1.9.81', d:'1.2.166', items:[{adm:'فرم برداشت اطلاعات: با انتخاب ایستگاهی که قبلا ثبت شده، فرم جدید باز می شود (اطلاعات قبلی نمایش داده نمی شود) و هر ثبت با تاریخ خودش در بایگانی می ماند (ثبت دستگاه دیگر در همان روز به همان رکورد اضافه می شود). ثبت دستگاه یا شماره سریال تکراری برای یک ایستگاه (در فرم یا بایگانی) انجام نمی شود. در خروجی Excel یک اداره، رکوردهای چند تاریخ هر ایستگاه در شیت همان ایستگاه زیر هم قرار می گیرند.', usr:'ثبت دستگاه جدید برای ایستگاهی که قبلا ثبت شده در فرم جدید انجام می شود و موارد تکراری ثبت نمی شود.'}]},
+    {v:'1.9.80', d:'1.2.165', items:[{adm:'شماره خطی که کاربر به صورت دستی وارد می کند (فرم PLC / فرم برداشت اطلاعات) برای همان ایستگاه ذخیره می شود و در هر دو بخش در لیست شماره خط ها نمایش داده می شود؛ در پشتیبان گیری هم ذخیره می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.79', d:'1.2.164', items:[{adm:'همه ی باکس های تاریخ (از جمله تاریخ ورود/اطلاعات کاربر و تاریخ تست روزانه) تقویم دارند؛ فرمت تاریخ باید 1405/09/05 باشد و در غیر این صورت پیغام «تاریخ را به صورت صحیح وارد کنید» نمایش داده می شود.', usr:'همه ی باکس های تاریخ تقویم دارند و فرمت تاریخ بررسی می شود.'}]},
+    {v:'1.9.78', d:'1.2.163', items:[{adm:'فرم برداشت اطلاعات: شماره سریال PLC Terminal و TPS Terminal همیشه با حروف بزرگ وارد می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.77', d:'1.2.162', items:[{adm:'بایگانی برداشت اطلاعات: هر مورد در یک سطر نمایش داده می شود (ایستگاه | دستگاه و شماره خط | تاریخ | ثبت کننده).', usr:'نمایش بایگانی برداشت اطلاعات به صورت یک سطری شد.'}]},
+    {v:'1.9.76', d:'1.2.161', items:[{adm:'بایگانی برداشت اطلاعات: رکورد ویرایش شده (حتی با تغییر ایستگاه یا شماره خط) روی همان رکورد قبلی ذخیره می شود و رکورد جدید ساخته نمی شود.', usr:'ویرایش رکوردهای بایگانی برداشت اطلاعات روی همان رکورد ذخیره می شود.'}]},
     {v:'1.9.75', d:'1.2.160', items:[{adm:'ذخیره ی فرم ها بر اساس بازه ی زمانی: نام پوشه ی هر ایستگاه بدون تاریخ و به صورت (ایستگاه_خط)_شماره (مثلا (میاندشت_دشتستان)_820) است؛ تاریخ فقط نام پوشه ی روز است.', usr:'ذخیره ی فرم ها بر اساس تاریخ: نام پوشه ی ایستگاه ها ساده شد.'}]},
     {v:'1.9.74', d:'1.2.159', items:[{adm:'ذخیره ی فرم های تکمیل شده بر اساس بازه ی زمانی: برای هر روز یک پوشه با نام تاریخ (مثلا 14050927) و داخل آن پوشه ی جداگانه ی هر ایستگاه با فایل های Excel آن.', usr:'ذخیره ی فرم ها بر اساس تاریخ: برای هر روز یک پوشه ساخته می شود.'}]},
     {v:'1.9.73', d:'1.2.158', items:[{adm:'فرم برداشت اطلاعات: ظاهر ویندوز مانند بقیه ی اپلیکیشن (نه شبیه Excel)، تاریخ با تقویم کنار نام دستگاه (موبایل: شماره خط - نام دستگاه - تاریخ در یک سطر)، توضیحات با چک باکس کنار شماره سریال، پاک شدن فرم بعد از ثبت در بایگانی، شماره خط هر ایستگاه با تغییر ایستگاه، منوی برند/مدل TPS Terminal در SELTA و DIMAT، ذخیره ی Excel با بازه ی زمانی و فایل فشرده (پوشه ی تاریخ)، نام فایل = نام فایل اصلی اداره، پشتیبان گیری/بازیابی بر اساس جدیدترین ثبت. منوی پایین موبایل با اسکرول کوچک و بزرگ می شود.', usr:'فرم برداشت اطلاعات بهبود یافت و منوی پایین صفحه ی موبایل با اسکرول کوچک و بزرگ می شود.'}]},
