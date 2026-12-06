@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.73">
-<meta name="app-display-version" content="1.2.158">
+<meta name="app-version" content="1.9.75">
+<meta name="app-display-version" content="1.2.160">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1070,7 +1070,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.158</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.160</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1098,7 +1098,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.158</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.160</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2911,11 +2911,11 @@ function saveRangeZip(f, t, fs, ts){
   if (!order.length) return 0;
   var zname = 'PLC Services(' + fs + ')_(' + ts + ').zip', zip = new JSZip(), used = {}, chain = Promise.resolve();
   order.forEach(function(gk){
-    var g = groups[gk], fn = [g.post, g.line].filter(Boolean).join('_'); fn = [g.d ? '(' + g.d + ')' : '', fn ? '(' + fn + ')' : '', g.num].filter(Boolean).join('_') || 'Station';
-    var base = fn, c = 2; while (used[fn.toLowerCase()]) fn = base + '_' + (c++); used[fn.toLowerCase()] = 1;
+    var g = groups[gk], fn = [g.post, g.line].filter(Boolean).join('_'); fn = [fn ? '(' + fn + ')' : '', g.num].filter(Boolean).join('_') || 'Station';   /* the day is the parent folder: no date in the station folder name */
+    var base = fn, c = 2, dk0 = g.d + '/'; while (used[dk0 + fn.toLowerCase()]) fn = base + '_' + (c++); used[dk0 + fn.toLowerCase()] = 1;
     ['plc','lmu','selta','abb','dimat'].forEach(function(k){
       var r = g.f[k]; if (!r) return; var sh = shByKey(k);
-      chain = chain.then(function(){ return buildBlob(sh, recVals(r)).then(function(b){ zip.file(fn + '/' + nameAll(sh, r.vals, r.date) + '.xlsx', b); }); });
+      chain = chain.then(function(){ return buildBlob(sh, recVals(r)).then(function(b){ zip.file((g.d ? g.d.replace(/\D/g, '') + '/' : '') + fn + '/' + nameAll(sh, r.vals, r.date) + '.xlsx', b);  /* one folder per day (14050927), then one folder per station */ }); });
     });
   });
   function fail(e){ console.error(e); toast('خطا در ساخت فایل فشرده: ' + (e && e.message || e)); }
@@ -5209,6 +5209,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.75', d:'1.2.160', items:[{adm:'ذخیره ی فرم ها بر اساس بازه ی زمانی: نام پوشه ی هر ایستگاه بدون تاریخ و به صورت (ایستگاه_خط)_شماره (مثلا (میاندشت_دشتستان)_820) است؛ تاریخ فقط نام پوشه ی روز است.', usr:'ذخیره ی فرم ها بر اساس تاریخ: نام پوشه ی ایستگاه ها ساده شد.'}]},
+    {v:'1.9.74', d:'1.2.159', items:[{adm:'ذخیره ی فرم های تکمیل شده بر اساس بازه ی زمانی: برای هر روز یک پوشه با نام تاریخ (مثلا 14050927) و داخل آن پوشه ی جداگانه ی هر ایستگاه با فایل های Excel آن.', usr:'ذخیره ی فرم ها بر اساس تاریخ: برای هر روز یک پوشه ساخته می شود.'}]},
     {v:'1.9.73', d:'1.2.158', items:[{adm:'فرم برداشت اطلاعات: ظاهر ویندوز مانند بقیه ی اپلیکیشن (نه شبیه Excel)، تاریخ با تقویم کنار نام دستگاه (موبایل: شماره خط - نام دستگاه - تاریخ در یک سطر)، توضیحات با چک باکس کنار شماره سریال، پاک شدن فرم بعد از ثبت در بایگانی، شماره خط هر ایستگاه با تغییر ایستگاه، منوی برند/مدل TPS Terminal در SELTA و DIMAT، ذخیره ی Excel با بازه ی زمانی و فایل فشرده (پوشه ی تاریخ)، نام فایل = نام فایل اصلی اداره، پشتیبان گیری/بازیابی بر اساس جدیدترین ثبت. منوی پایین موبایل با اسکرول کوچک و بزرگ می شود.', usr:'فرم برداشت اطلاعات بهبود یافت و منوی پایین صفحه ی موبایل با اسکرول کوچک و بزرگ می شود.'}]},
     {v:'1.9.72', d:'1.2.157', items:[{adm:'فرم برداشت اطلاعات: الگوهای جدید ABB / DIMAT / SELTA (ستون های برند، مدل، شماره سریال، شماره خط/توضیحات)، نمایش جدول با فونت و قالب الگو، چهار باکس بالا در یک سطر (ویندوز)، حذف نوشته ی برند کنار لوگو، منوی کشویی مدل SELTA (STE-N / STE-N2 و TPS-N / TPS-NU / TPS-HU)، رفتن با ENTER به خانه ی پایین، چیدمان ساده تر موبایل برای ورود شماره سریال، دکمه ی نمایش تصویر خروجی جدول و نام فایل Excel همراه با تاریخ.', usr:'فرم برداشت اطلاعات بهبود یافت: جدول جدید، رفتن با ENTER به خانه ی بعد و نمایش تصویر خروجی.'}]},
     {v:'1.9.71', d:'1.2.156', items:[{adm:'بخش جدید «فرم برداشت اطلاعات» (بعد از فرم های تست شیت): انتخاب اداره بهره برداری، ایستگاه، شماره خط و نام دستگاه (SELTA / DIMAT / ABB)، تکمیل جدول «مشخصات تجهیزات PLC» همان دستگاه، امکان ثبت چند دستگاه برای یک ایستگاه، بایگانی (مشاهده، ویرایش، حذف) و خروجی Excel در فایل اداره بهره برداری و شیت همان ایستگاه. اطلاعات برداشت شده در فایل پشتیبان هم ذخیره و بازیابی می شود.', usr:'بخش جدید «فرم برداشت اطلاعات» برای ثبت جدول مشخصات تجهیزات PLC ایستگاه ها و خروجی Excel اداره بهره برداری اضافه شد.'}]},
