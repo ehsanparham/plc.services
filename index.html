@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.82">
-<meta name="app-display-version" content="1.2.167">
+<meta name="app-version" content="1.9.83">
+<meta name="app-display-version" content="1.2.168">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -769,7 +769,7 @@ body[data-theme="emerald"] .mrt th,body[data-theme="emerald"] .mrt td{border-col
 .dnote{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12.5px;font-weight:700;color:#1d3e78;cursor:pointer;direction:rtl;flex:0 0 auto}
 .dcfr .dlb{display:flex;align-items:center;justify-content:center;gap:10px}
 .dtps{display:inline-flex;align-items:center;cursor:pointer}.dtps input{width:22px;height:22px;margin:0;accent-color:#2f62c9}
-.dcfr.tpsoff>:not(.dlb){display:none}
+.dcfr.tpsoff>:not(.dlb),.dcfr.tpsoff2{display:none}
 .dcfr.k-card .dlb{justify-content:flex-start}
 .dnote input{width:20px;height:20px;margin:0;accent-color:#2f62c9}
 body[data-theme="dark"] .dnote{color:#bfe3ff}
@@ -1074,7 +1074,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.167</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.168</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1102,7 +1102,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.167</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.168</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4758,12 +4758,20 @@ function dcfSegs(r){   // [[firstCol, lastCol], ...] of the cells of a row (merg
 }
 function dcfFirstTerm(rows){ for (var i = 0; i < rows.length; i++) if (rows[i].k === 'term') return i; return -1; }
 function dcfIsTps(r){ return r.k === 'term' && /^TPS/i.test(String(r.c[0].v || '').trim()); }
-function dcfTpsOn(dv, ri){   // the TPS Terminal table exists only when its check box is ticked (older records: when something was entered)
-  if (dv.tps && dv.tps[ri] !== undefined) return !!dv.tps[ri];
-  var c = dv.cells && dv.cells[ri]; return !!c && Object.keys(c).some(function(a){ return String(c[a] || '').trim() !== ''; });
+function dcfTpsRows(dv, g){   // the TPS Terminal row and everything under it (PowerSupply, UB, UBF, US, E1, UE cards)
+  var rows = dcfRows(dv) || [], out = [g], j;
+  for (j = g + 1; j < rows.length; j++){ if (rows[j].k === 'term' || rows[j].k === 'gap' || rows[j].k === 'title') break; out.push(j); }
+  return out;
+}
+function dcfTpsOf(dv, ri){   // index of the TPS Terminal row that governs row ri, else -1
+  var rows = dcfRows(dv) || [], j; for (j = ri; j >= 0; j--){ var k = rows[j].k; if (k === 'term') return dcfIsTps(rows[j]) ? j : -1; if (k === 'gap' || k === 'title') return -1; } return -1;
+}
+function dcfTpsOn(dv, g){   // the TPS Terminal part exists only when its check box is ticked (older records: when something was entered there)
+  if (dv.tps && dv.tps[g] !== undefined) return !!dv.tps[g];
+  return dcfTpsRows(dv, g).some(function(ri){ var c = dv.cells && dv.cells[ri]; return !!c && Object.keys(c).some(function(a){ return String(c[a] || '').trim() !== ''; }); });
 }
 function dcfCellVal(dv, ri, r, a, firstTerm){
-  if (a >= 1 && dcfIsTps(r) && !dcfTpsOn(dv, ri)) return '';   // what is written in a cell: what the user typed, else the template's own text (brand / default model)
+  if (a >= 1){ var g = dcfTpsOf(dv, ri); if (g >= 0 && !dcfTpsOn(dv, g)) return ''; }   // what is written in a cell: what the user typed, else the template's own text (brand / default model)
   if (r.k === 'term' && ri === firstTerm && a === 5) return dv.line || '';
   var o = dv.cells && dv.cells[ri]; if (o && o[a] !== undefined && o[a] !== null) return String(o[a]);
   var v = r.c[a] ? r.c[a].v : ''; return v == null ? '' : String(v);
@@ -4839,12 +4847,13 @@ function renderDcf(page, h){
   }
   function mkTable(dv, bi){
     var rows = dcfRows(dv), box = el('div','dcft'); if (!rows) return null;
-    var hv = [], firstTerm = dcfFirstTerm(rows);
+    var hv = [], firstTerm = dcfFirstTerm(rows), tpsG = null;
     rows.forEach(function(r, ri){
       var k = r.k, c = r.c.map(function(x){ return x.v; }), segs = dcfSegs(r);
       if (k === 'gap' || k === 'hdr' || k === 'sub'){ if (k !== 'gap') hv = c; return; }
       if (k === 'title'){ var t = el('div','dcfh'); t.textContent = c[0]; box.appendChild(t); return; }
       var row = el('div','dcfr k-' + k), serA = k === 'term' ? 3 : 1, items = {}, noteInp = null, isTps = dcfIsTps(r);
+      if (k === 'card' && tpsG){ tpsG.items.push({row: row, ri: ri, r: r}); if (!tpsG.on) row.classList.add('tpsoff2'); } else if (k === 'term' && !isTps) tpsG = null;
       function put(v, a){ var o = dv.cells[ri] || (dv.cells[ri] = {}); o[a] = v; say(''); }
       segs.forEach(function(sg){
         var a = sg[0];
@@ -4852,14 +4861,18 @@ function renderDcf(page, h){
           var lb = el('span','dlb'), lt = el('span'); lt.textContent = c[0]; lb.appendChild(lt); row.appendChild(lb);
           if (isTps){   // the TPS Terminal table opens only with this check box
             var tl = el('label','dtps'), tc = document.createElement('input'); tc.type = 'checkbox'; tc.checked = dcfTpsOn(dv, ri); tl.appendChild(tc); lb.appendChild(tl);
-            if (!tc.checked) row.classList.add('tpsoff');
+            var G = tpsG = {ri: ri, on: tc.checked, items: []}; if (!tc.checked) row.classList.add('tpsoff');
+            function syncRow(x){ [].forEach.call(x.row.querySelectorAll('input.mi'), function(i){ i.value = dcfCellVal(dv, x.ri, x.r, +i.dataset.a || 0, firstTerm); }); }
             tc.addEventListener('change', function(){
-              function sync(){ [].forEach.call(row.querySelectorAll('input.mi'), function(x){ x.value = dcfCellVal(dv, ri, r, +x.dataset.a || 0, firstTerm); }); }
-              if (tc.checked){ (dv.tps = dv.tps || {})[ri] = true; sync(); row.classList.remove('tpsoff'); say(''); return; }
-              var cc = dv.cells[ri], has = !!cc && Object.keys(cc).some(function(x){ return String(cc[x] || '').trim() !== ''; });
-              if (has && !window.confirm('اطلاعات TPS Terminal پاک شود؟')){ tc.checked = true; return; }
-              delete dv.cells[ri]; (dv.tps = dv.tps || {})[ri] = false; row.classList.add('tpsoff'); say('');
-              sync();
+              var all = [{row: row, ri: ri, r: r}].concat(G.items);
+              if (tc.checked){
+                (dv.tps = dv.tps || {})[ri] = true; G.on = true; all.forEach(syncRow); row.classList.remove('tpsoff'); G.items.forEach(function(x){ x.row.classList.remove('tpsoff2'); }); say(''); return;
+              }
+              var has = all.some(function(x){ var cc = dv.cells[x.ri]; return !!cc && Object.keys(cc).some(function(q){ return String(cc[q] || '').trim() !== ''; }); });
+              if (has && !window.confirm('اطلاعات TPS Terminal و کارت های زیر آن پاک شود؟')){ tc.checked = true; return; }
+              all.forEach(function(x){ delete dv.cells[x.ri]; }); (dv.tps = dv.tps || {})[ri] = false; G.on = false;
+              all.forEach(syncRow); [].forEach.call(row.querySelectorAll('.dcfr.shn'), function(){}); G.items.forEach(function(x){ x.row.classList.add('tpsoff2'); x.row.classList.remove('shn'); var cb = x.row.querySelector('.dnote input'); if (cb) cb.checked = false; });
+              row.classList.add('tpsoff'); row.classList.remove('shn'); say('');
             });
           }
           return;
@@ -5290,6 +5303,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.83', d:'1.2.168', items:[{adm:'فرم برداشت اطلاعات: کارت های زیر TPS Terminal (PowerSupply، UB، UBF، US، E1 (G703)، UE) هم فقط با تیک چک باکس TPS Terminal نمایش داده می شوند و بدون تیک در تصویر خروجی و Excel هم نوشته نمی شوند.', usr:'کارت های زیر TPS Terminal هم با تیک چک باکس آن نمایش داده می شوند.'}]},
     {v:'1.9.82', d:'1.2.167', items:[{adm:'فرم برداشت اطلاعات: جدول TPS Terminal فقط با تیک چک باکس روبروی TPS Terminal باز می شود (در همه ی فرم ها)؛ بدون تیک در فرم، تصویر خروجی و Excel هم نوشته نمی شود.', usr:'جدول TPS Terminal در فرم برداشت اطلاعات با تیک چک باکس باز می شود.'}]},
     {v:'1.9.81', d:'1.2.166', items:[{adm:'فرم برداشت اطلاعات: با انتخاب ایستگاهی که قبلا ثبت شده، فرم جدید باز می شود (اطلاعات قبلی نمایش داده نمی شود) و هر ثبت با تاریخ خودش در بایگانی می ماند (ثبت دستگاه دیگر در همان روز به همان رکورد اضافه می شود). ثبت دستگاه یا شماره سریال تکراری برای یک ایستگاه (در فرم یا بایگانی) انجام نمی شود. در خروجی Excel یک اداره، رکوردهای چند تاریخ هر ایستگاه در شیت همان ایستگاه زیر هم قرار می گیرند.', usr:'ثبت دستگاه جدید برای ایستگاهی که قبلا ثبت شده در فرم جدید انجام می شود و موارد تکراری ثبت نمی شود.'}]},
     {v:'1.9.80', d:'1.2.165', items:[{adm:'شماره خطی که کاربر به صورت دستی وارد می کند (فرم PLC / فرم برداشت اطلاعات) برای همان ایستگاه ذخیره می شود و در هر دو بخش در لیست شماره خط ها نمایش داده می شود؛ در پشتیبان گیری هم ذخیره می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
