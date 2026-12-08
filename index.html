@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.88">
-<meta name="app-display-version" content="1.2.173">
+<meta name="app-version" content="1.9.90">
+<meta name="app-display-version" content="1.2.175">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.173</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.175</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.173</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.175</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -3548,11 +3548,32 @@ function exportRecordXlsx(r){
   var d = faDigits(r.date || '').replace(/[^0-9\/\-]/g,'').replace(/\//g,'-');
   askFileName(sh, recVals(r), nameAll(sh, r.vals, r.date));
 }
+function relatedRecs(r){   // the registered forms that belong together: same date and post (preferably the same line and device) as the opened record
+  var out = {}; out[r.form] = r;
+  var post = rv(r,'post'), line = rv(r,'line'); if (!post) return out;
+  function mineOk(p){ return !session || session.admin || p.uid === session.u; }
+  function pick(key, accept){ var best = null, bs = 0; (RECS || []).forEach(function(p){
+    if (p.form !== key || !mineOk(p) || !(p.date === r.date || (p.dk && p.dk === r.dk)) || rv(p,'post') !== post) return;
+    var s = 1; if (line && rv(p,'line') === line) s += 2; if (accept){ var a = accept(p); if (a < 0) return; s += a; }
+    if (s > bs){ bs = s; best = p; } }); return best; }
+  var plc = r.form === 'plc' ? r : pick('plc', DEVNAME[r.form] ? function(p){ var d = rv(p,'device').toLowerCase(); return d && d.indexOf(DEVNAME[r.form].toLowerCase()) >= 0 ? 2 : 0; } : null);
+  if (plc) out.plc = plc;
+  if (r.form !== 'lmu'){ var lm = pick('lmu'); if (lm) out.lmu = lm; }
+  var dv = plc ? rv(plc,'device').toLowerCase() : '';
+  Object.keys(DEVNAME).forEach(function(k){
+    if (k === r.form || DEVNAME[r.form]) return;   // a device form opened by itself keeps only its own PLC / LMU
+    if (!plc || dv.indexOf('optical') >= 0 || dv.indexOf(DEVNAME[k].toLowerCase()) < 0) return;
+    var d = pick(k); if (d) out[k] = d; });
+  return out;
+}
 function openRecord(r){
   var sh = shByKey(r.form); if (!sh) return;
-  if (hasData(sh.key) && !confirm('اطلاعات فعلی فرم ' + sh.tab + ' با این رکورد جایگزین شود؟')) return;
-  state.vals[sh.key] = recVals(r); (state.edit = state.edit || {})[sh.key] = r.id; saveStore();
-  state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = SHEETS.indexOf(sh); render(); $('desk').scrollTop = 0; toast('رکورد در فرم باز شد');
+  var rel = relatedRecs(r);
+  if (SHEETS.some(function(s){ return hasData(s.key); }) && !confirm('اطلاعات فعلی فرم ها با این رکورد و فرم های مرتبط با آن جایگزین شود؟')) return;
+  SHEETS.forEach(function(s){ clearForm(s); }); lvLast = {};
+  Object.keys(rel).forEach(function(k){ state.vals[k] = recVals(rel[k]); (state.edit = state.edit || {})[k] = rel[k].id; });
+  saveStore();
+  state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = SHEETS.indexOf(sh); render(); $('desk').scrollTop = 0; toast(Object.keys(rel).length > 1 ? 'رکورد و فرم های مرتبط با آن در فرم ها باز شد' : 'رکورد در فرم باز شد');
 }
 // ---- export report as .xlsx (built from scratch)
 function xesc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''); }
@@ -4820,10 +4841,36 @@ var DCF_EAN = (function(){
     if (half === 6){ var f = PAR.indexOf(par); if (f < 0) return ''; ds.unshift(f); }
     if (!checkOk(ds)) return ''; return ds.join('');
   }
+  /* ---- Code 128 (A/B/C) ---- */
+  var C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232'.split(' ').map(function(x){ return x.split('').map(Number); }), C128STOP = [2,3,3,1,1,1,2];
+  function c128sym(r, i){
+    var s = 0, j; for (j = 0; j < 6; j++) s += r[i+j]; if (s <= 0) return null; var best = -1, be = 9;
+    for (var k = 0; k < 106; k++){ var p = C128[k], e = 0; for (j = 0; j < 6; j++){ var x = r[i+j] * 11 / s - p[j]; e += x * x; } if (e < be){ be = e; best = k; } }
+    return be < 0.9 ? best : -1;
+  }
+  function c128at(r, st){
+    var k0 = c128sym(r, st); if (k0 < 103) return '';
+    var vals = [k0], pos = st + 6, set = k0 === 103 ? 'A' : k0 === 104 ? 'B' : 'C', out = '', sum = k0, n = 0;
+    while (pos + 7 <= r.length && n < 80){
+      var t = 0, e = 0, j; for (j = 0; j < 7; j++) t += r[pos+j];
+      for (j = 0; j < 7; j++){ var x = r[pos+j] * 13 / t - C128STOP[j]; e += x * x; }
+      if (e < 0.9 && vals.length >= 3){
+        var chk = vals.pop(); var sm = vals[0]; for (var q = 1; q < vals.length; q++) sm += q * vals[q];
+        if (sm % 103 !== chk) return '';
+        for (q = 1; q < vals.length; q++){ var v = vals[q];
+          if (v >= 103) return ''; if (v === 99){ set = 'C'; continue; } if (v === 100){ set = 'B'; continue; } if (v === 101){ set = 'A'; continue; }
+          if (set === 'C'){ out += (v < 10 ? '0' : '') + v; } else if (v >= 96){ continue; } else out += String.fromCharCode(set === 'A' ? (v < 64 ? v + 32 : v - 64) : v + 32);
+        }
+        return out.length >= 4 ? out : '';
+      }
+      var sy = c128sym(r, pos); if (sy < 0) return ''; vals.push(sy); pos += 6; n++;
+    }
+    return '';
+  }
   function decodeRuns(r, firstBlack){
-    for (var i = firstBlack ? 0 : 1; i + 42 < r.length; i += 2){
+    for (var i = firstBlack ? 0 : 1; i + 20 < r.length; i += 2){
       if (i < 1) continue; var g = (r[i] + r[i+1] + r[i+2]) / 3; if (r[i-1] < g * 3) continue;
-      var v = decodeAt(r, i, 6) || decodeAt(r, i, 4); if (v) return v;
+      var v = decodeAt(r, i, 6) || decodeAt(r, i, 4) || c128at(r, i); if (v) return v;
     }
     return '';
   }
@@ -4843,7 +4890,7 @@ var DCF_EAN = (function(){
   var cv = null, cx = null;
   function scan(src){
     var W = src.videoWidth || src.naturalWidth || src.width, H = src.videoHeight || src.naturalHeight || src.height; if (!W || !H) return '';
-    var sc = Math.min(1, 1280 / Math.max(W, H)); W = Math.round(W * sc); H = Math.round(H * sc);
+    var sc = Math.min(1, 1920 / Math.max(W, H)); W = Math.round(W * sc); H = Math.round(H * sc);
     if (!cv){ cv = document.createElement('canvas'); } cv.width = W; cv.height = H; cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(src, 0, 0, W, H);
     var px = cx.getImageData(0, 0, W, H).data, gray = new Uint8Array(W * H);
     for (var i = 0, j = 0; i < px.length; i += 4, j++) gray[j] = (px[i] * 77 + px[i+1] * 150 + px[i+2] * 29) >> 8;
@@ -4868,15 +4915,24 @@ function dcfScan(done){
   var hint = document.createElement('div'); hint.textContent = 'بارکد را داخل کادر قرار دهید'; hint.style.cssText = 'position:absolute;left:0;right:0;top:24%;text-align:center;color:#fff;font:700 17px Tahoma,Arial,sans-serif;text-shadow:0 1px 4px #000';
   var cl = document.createElement('button'); cl.type = 'button'; cl.textContent = '✕ بستن'; cl.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:7%;padding:13px 34px;border:0;border-radius:26px;background:#fff;color:#12326e;font:800 17px Tahoma,Arial,sans-serif';
   ov.appendChild(v); ov.appendChild(fr); ov.appendChild(hint); ov.appendChild(cl); document.body.appendChild(ov);
+  if (!window.BarcodeDetector){  /* photo mode: the phone's own camera app focuses better, the photo is then read in full resolution */
+    var ph = document.createElement('label'); ph.textContent = '📸 گرفتن عکس از بارکد'; ph.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:17%;padding:12px 26px;border-radius:26px;background:#4dff88;color:#0b2a14;font:800 16px Tahoma,Arial,sans-serif';
+    var fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.setAttribute('capture', 'environment'); fi.style.display = 'none'; ph.appendChild(fi); ov.appendChild(ph);
+    fi.addEventListener('change', function(){
+      var fl = fi.files && fi.files[0]; if (!fl) return; var u = URL.createObjectURL(fl), im = new Image();
+      im.onload = function(){ var val = ''; try { val = DCF_EAN.scan(im); } catch(e){} URL.revokeObjectURL(u); if (val){ stop(); done(val); } else toast('بارکد در عکس خوانده نشد؛ نزدیک تر و واضح تر عکس بگیرید'); };
+      im.onerror = function(){ URL.revokeObjectURL(u); toast('عکس باز نشد'); }; im.src = u;
+    });
+  }
   function stop(){ alive = false; try { if (stream) stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} if (ov.parentNode) ov.parentNode.removeChild(ov); }
   cl.addEventListener('click', stop);
   var want = ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar','qr_code','data_matrix'];
   Promise.resolve(window.BarcodeDetector && window.BarcodeDetector.getSupportedFormats ? window.BarcodeDetector.getSupportedFormats() : []).then(function(fm){
     if (window.BarcodeDetector){ var f2 = want.filter(function(x){ return !fm.length || fm.indexOf(x) >= 0; }); det = new window.BarcodeDetector(f2.length ? {formats: f2} : undefined); } else det = dcfJsDet();
-    return navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false});
+    return navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false});
   }).then(function(st){
     if (!alive){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
-    stream = st; v.srcObject = st; return v.play();
+    stream = st; v.srcObject = st; try { var tk = st.getVideoTracks()[0]; if (tk && tk.applyConstraints) tk.applyConstraints({advanced: [{focusMode: 'continuous'}]}).catch(function(){}); } catch(e){} return v.play();
   }).then(function(){
     (function loop(){
       if (!alive) return;
@@ -5409,6 +5465,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.90', d:'1.2.175', items:[{adm:'Report: با «مشاهده و اصلاح» (و «باز کردن» در جستجو) هر فرم ثبت شده (PLC، LMU، SELTA، ABB، Dimat)، صفحه ی همان فرم نمایش داده می شود و فرم های مرتبط با آن (همان ایستگاه، تاریخ، خط و دستگاه) هم در برنامه باز می شوند؛ فرم های بی ارتباط پاک می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.89', d:'1.2.174', items:[{adm:'اسکن بارکد شماره سریال روی آیفون بهبود یافت: خواندن بارکد Code 128 (علاوه بر EAN/UPC)، کیفیت تصویر دوربین بالاتر و فوکوس پیوسته، و دکمه ی «گرفتن عکس از بارکد» برای خواندن بارکد از عکس.', usr:'اسکن بارکد شماره سریال روی آیفون بهتر شد.'}]},
     {v:'1.9.88', d:'1.2.173', items:[{adm:'اسکن بارکد شماره سریال (دکمه ی 📷) روی آیفون و هر مرورگری که BarcodeDetector ندارد هم کار می کند (خواندن بارکد EAN-13، EAN-8 و UPC-A با خود برنامه، فقط عددی).', usr:'اسکن بارکد شماره سریال با دوربین روی آیفون هم فعال شد.'}]},
     {v:'1.9.87', d:'1.2.172', items:[{adm:'در بایگانی برداشت اطلاعات نام دستگاه (SELTA، DIMAT، ABB) در ردیف رکوردها نوشته نمی شود و فقط شماره ی خط نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.86', d:'1.2.171', items:[{adm:'دکمه ی «سرویس جدید»: همه ی فرم ها (PLC، LMU، SELTA، ABB، Dimat) پاک می شود و صفحه ی فرم PLC نمایش داده می شود، حتی اگر کاربر روی صفحه ی دیگری باشد.', usr:'دکمه ی «سرویس جدید» همه ی فرم ها را پاک می کند و فرم PLC را نمایش می دهد.'}]},
