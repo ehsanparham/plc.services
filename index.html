@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.87">
-<meta name="app-display-version" content="1.2.172">
+<meta name="app-version" content="1.9.88">
+<meta name="app-display-version" content="1.2.173">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.172</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.173</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.172</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.173</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4790,7 +4790,75 @@ document.addEventListener('change', function(e){
 }, true);
 (function(){ var i = $('inDate'); if (!i) return; i.setAttribute('inputmode','none'); var op = function(){ openJcal(i, function(){}); }; i.addEventListener('click', op); i.addEventListener('focus', op); })();
 /* ---- barcode scan with the phone camera (Chrome / Android BarcodeDetector): the number goes into the serial box ---- */
-function dcfCanScan(){ return !!(window.BarcodeDetector && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+/* ---- JS fallback barcode reader (EAN-13 / EAN-8 / UPC-A, digits only) for browsers without BarcodeDetector (iPhone Safari) ---- */
+var DCF_EAN = (function(){
+  var LB = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+  var PAR = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+  function runsOf(b){ var r = [], c = b.charAt(0), n = 0; for (var i = 0; i < b.length; i++){ if (b.charAt(i) === c) n++; else { r.push(n); c = b.charAt(i); n = 1; } } r.push(n); return r; }
+  function inv(b){ return b.replace(/[01]/g, function(x){ return x === '0' ? '1' : '0'; }); }
+  var P = {L: [], G: [], R: []};
+  for (var d = 0; d < 10; d++){ var rb = inv(LB[d]); P.L[d] = runsOf(LB[d]); P.R[d] = runsOf(rb); P.G[d] = runsOf(rb.split('').reverse().join('')); }
+  function match(r, i, kinds){
+    var s = r[i] + r[i+1] + r[i+2] + r[i+3]; if (s <= 0) return null; var best = null;
+    for (var k = 0; k < kinds.length; k++) for (var dg = 0; dg < 10; dg++){
+      var p = P[kinds.charAt(k)][dg], e = 0; for (var j = 0; j < 4; j++){ var x = r[i+j] * 7 / s - p[j]; e += x * x; }
+      if (!best || e < best.e) best = {d: dg, t: kinds.charAt(k), e: e};
+    }
+    return best && best.e < 1.0 ? best : null;
+  }
+  function okGuard(r, i, m){ for (var j = 0; j < 3; j++){ var x = r[i+j] / m; if (x < 0.45 || x > 1.9) return false; } return true; }
+  function checkOk(ds){ var n = ds.length, s = 0, w = 3; for (var i = n - 2; i >= 0; i--){ s += ds[i] * w; w = 4 - w; } return ((10 - s % 10) % 10) === ds[n-1]; }
+  function decodeAt(r, st, half){
+    var total = 3 + half * 4 + 5 + half * 4 + 3, mods = 3 + half * 7 + 5 + half * 7 + 3; if (st + total > r.length) return '';
+    var sum = 0; for (var i = 0; i < total; i++) sum += r[st+i]; var m = sum / mods;
+    if (!okGuard(r, st, m) || !okGuard(r, st + 3 + half * 4, m) && false) return '';
+    if (!okGuard(r, st + total - 3, m)) return '';
+    var mid = st + 3 + half * 4; for (var q = 0; q < 5; q++){ var xq = r[mid+q] / m; if (xq < 0.45 || xq > 1.9) return ''; }
+    var ds = [], par = '';
+    for (var k = 0; k < half; k++){ var a = match(r, st + 3 + k * 4, half === 6 ? 'LG' : 'L'); if (!a) return ''; ds.push(a.d); par += a.t; }
+    for (k = 0; k < half; k++){ var b = match(r, mid + 5 + k * 4, 'R'); if (!b) return ''; ds.push(b.d); }
+    if (half === 6){ var f = PAR.indexOf(par); if (f < 0) return ''; ds.unshift(f); }
+    if (!checkOk(ds)) return ''; return ds.join('');
+  }
+  function decodeRuns(r, firstBlack){
+    for (var i = firstBlack ? 0 : 1; i + 42 < r.length; i += 2){
+      if (i < 1) continue; var g = (r[i] + r[i+1] + r[i+2]) / 3; if (r[i-1] < g * 3) continue;
+      var v = decodeAt(r, i, 6) || decodeAt(r, i, 4); if (v) return v;
+    }
+    return '';
+  }
+  function decodeLine(g){
+    var n = g.length, i, pre = new Float32Array(n + 1), s, bits = new Uint8Array(n), w = Math.max(24, (n / 6) | 0);
+    for (var pass = 0; pass < 4; pass++){
+      var sm = pass < 2 ? 1 : 0, off = pass % 2 ? 12 : 3; s = new Float32Array(n);
+      for (i = 0; i < n; i++) s[i] = sm ? ((g[i-1] === undefined ? g[i] : g[i-1]) + 2 * g[i] + (g[i+1] === undefined ? g[i] : g[i+1])) / 4 : g[i];
+      for (i = 0; i < n; i++) pre[i+1] = pre[i] + s[i];
+      for (i = 0; i < n; i++){ var a = Math.max(0, i - w), b = Math.min(n, i + w); bits[i] = s[i] < (pre[b] - pre[a]) / (b - a) - off ? 1 : 0; }
+      var r = [], c = bits[0], cnt = 0; for (i = 0; i < n; i++){ if (bits[i] === c) cnt++; else { r.push(cnt); c = bits[i]; cnt = 1; } } r.push(cnt);
+      var v = decodeRuns(r, bits[0] === 1); if (v) return v;
+      v = decodeRuns(r.slice().reverse(), c === 1); if (v) return v;
+    }
+    return '';
+  }
+  var cv = null, cx = null;
+  function scan(src){
+    var W = src.videoWidth || src.naturalWidth || src.width, H = src.videoHeight || src.naturalHeight || src.height; if (!W || !H) return '';
+    var sc = Math.min(1, 1280 / Math.max(W, H)); W = Math.round(W * sc); H = Math.round(H * sc);
+    if (!cv){ cv = document.createElement('canvas'); } cv.width = W; cv.height = H; cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(src, 0, 0, W, H);
+    var px = cx.getImageData(0, 0, W, H).data, gray = new Uint8Array(W * H);
+    for (var i = 0, j = 0; i < px.length; i += 4, j++) gray[j] = (px[i] * 77 + px[i+1] * 150 + px[i+2] * 29) >> 8;
+    var line, v, y, x, k, N = 28, cnt = {}, best = '', bc = 0;
+    function add(v){ if (!v) return; cnt[v] = (cnt[v] || 0) + 1; if (cnt[v] > bc){ bc = cnt[v]; best = v; } }
+    for (k = 0; k < N; k++){ y = Math.round(H * (0.05 + 0.9 * (k + 0.5) / N)); line = new Uint8Array(W); for (x = 0; x < W; x++){ line[x] = (gray[(y-1)*W+x] + gray[y*W+x] + gray[(y+1)*W+x]) / 3; } add(decodeLine(line)); }
+    if (bc < 2){ for (k = 0; k < N; k++){ x = Math.round(W * (0.05 + 0.9 * (k + 0.5) / N)); line = new Uint8Array(H); for (y = 0; y < H; y++){ line[y] = (gray[y*W+x-1] + gray[y*W+x] + gray[y*W+x+1]) / 3; } add(decodeLine(line)); } }
+    /* a number is accepted only when at least two different scan lines read exactly the same digits (guards against a wrong read) */
+    if (bc >= 2) return best;
+    return '';
+  }
+  return {scan: scan, decodeLine: decodeLine};
+})();
+function dcfJsDet(){ return {detect: function(v){ return new Promise(function(res){ var t = ''; try { t = DCF_EAN.scan(v); } catch(e){} res(t ? [{rawValue: t}] : []); }); }}; }
+function dcfCanScan(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
 function dcfScan(done){
   if (!dcfCanScan()){ toast('این مرورگر اسکن بارکد را پشتیبانی نمی کند'); return; }
   var ov = document.createElement('div'), v = document.createElement('video'), stream = null, alive = true, det = null;
@@ -4803,8 +4871,8 @@ function dcfScan(done){
   function stop(){ alive = false; try { if (stream) stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} if (ov.parentNode) ov.parentNode.removeChild(ov); }
   cl.addEventListener('click', stop);
   var want = ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar','qr_code','data_matrix'];
-  Promise.resolve(window.BarcodeDetector.getSupportedFormats ? window.BarcodeDetector.getSupportedFormats() : []).then(function(fm){
-    var f2 = want.filter(function(x){ return !fm.length || fm.indexOf(x) >= 0; }); det = new window.BarcodeDetector(f2.length ? {formats: f2} : undefined);
+  Promise.resolve(window.BarcodeDetector && window.BarcodeDetector.getSupportedFormats ? window.BarcodeDetector.getSupportedFormats() : []).then(function(fm){
+    if (window.BarcodeDetector){ var f2 = want.filter(function(x){ return !fm.length || fm.indexOf(x) >= 0; }); det = new window.BarcodeDetector(f2.length ? {formats: f2} : undefined); } else det = dcfJsDet();
     return navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false});
   }).then(function(st){
     if (!alive){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
@@ -5341,6 +5409,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.88', d:'1.2.173', items:[{adm:'اسکن بارکد شماره سریال (دکمه ی 📷) روی آیفون و هر مرورگری که BarcodeDetector ندارد هم کار می کند (خواندن بارکد EAN-13، EAN-8 و UPC-A با خود برنامه، فقط عددی).', usr:'اسکن بارکد شماره سریال با دوربین روی آیفون هم فعال شد.'}]},
     {v:'1.9.87', d:'1.2.172', items:[{adm:'در بایگانی برداشت اطلاعات نام دستگاه (SELTA، DIMAT، ABB) در ردیف رکوردها نوشته نمی شود و فقط شماره ی خط نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.86', d:'1.2.171', items:[{adm:'دکمه ی «سرویس جدید»: همه ی فرم ها (PLC، LMU، SELTA، ABB، Dimat) پاک می شود و صفحه ی فرم PLC نمایش داده می شود، حتی اگر کاربر روی صفحه ی دیگری باشد.', usr:'دکمه ی «سرویس جدید» همه ی فرم ها را پاک می کند و فرم PLC را نمایش می دهد.'}]},
     {v:'1.9.85', d:'1.2.170', items:[{adm:'فرم برداشت اطلاعات: کنار هر باکس شماره سریال دکمه ی 📷 برای اسکن بارکد با دوربین گوشی (مرورگرهایی که BarcodeDetector دارند مثل کروم اندروید) اضافه شد؛ عدد بارکد داخل همان باکس نوشته می شود.', usr:'اسکن بارکد شماره سریال با دوربین گوشی به فرم برداشت اطلاعات اضافه شد.'}]},
