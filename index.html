@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.90">
-<meta name="app-display-version" content="1.2.175">
+<meta name="app-version" content="1.9.91">
+<meta name="app-display-version" content="1.2.176">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.175</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.176</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.175</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.176</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4844,24 +4844,25 @@ var DCF_EAN = (function(){
   /* ---- Code 128 (A/B/C) ---- */
   var C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232'.split(' ').map(function(x){ return x.split('').map(Number); }), C128STOP = [2,3,3,1,1,1,2];
   function c128sym(r, i){
-    var s = 0, j; for (j = 0; j < 6; j++) s += r[i+j]; if (s <= 0) return null; var best = -1, be = 9;
-    for (var k = 0; k < 106; k++){ var p = C128[k], e = 0; for (j = 0; j < 6; j++){ var x = r[i+j] * 11 / s - p[j]; e += x * x; } if (e < be){ be = e; best = k; } }
-    return be < 0.9 ? best : -1;
+    var s = 0, j; for (j = 0; j < 6; j++) s += r[i+j]; if (s <= 0) return -1; var best = -1, be = 9, q = [];
+    for (j = 0; j < 5; j++) q[j] = (r[i+j] + r[i+j+1]) * 11 / s;
+    for (var k = 0; k < 106; k++){ var p = C128[k], e = 0; for (j = 0; j < 5; j++){ var x = q[j] - (p[j] + p[j+1]); e += x * x; } if (e < be){ be = e; best = k; } }
+    return be < 0.5 ? best : -1;
   }
   function c128at(r, st){
     var k0 = c128sym(r, st); if (k0 < 103) return '';
     var vals = [k0], pos = st + 6, set = k0 === 103 ? 'A' : k0 === 104 ? 'B' : 'C', out = '', sum = k0, n = 0;
     while (pos + 7 <= r.length && n < 80){
-      var t = 0, e = 0, j; for (j = 0; j < 7; j++) t += r[pos+j];
-      for (j = 0; j < 7; j++){ var x = r[pos+j] * 13 / t - C128STOP[j]; e += x * x; }
-      if (e < 0.9 && vals.length >= 3){
+      var t = 0, e = 0, j; for (j = 0; j < 6; j++) t += r[pos+j];
+      for (j = 0; j < 5; j++){ var x = (r[pos+j] + r[pos+j+1]) * 11 / t - (C128STOP[j] + C128STOP[j+1]); e += x * x; }
+      if (e < 0.5 && vals.length >= 3){
         var chk = vals.pop(); var sm = vals[0]; for (var q = 1; q < vals.length; q++) sm += q * vals[q];
         if (sm % 103 !== chk) return '';
         for (q = 1; q < vals.length; q++){ var v = vals[q];
           if (v >= 103) return ''; if (v === 99){ set = 'C'; continue; } if (v === 100){ set = 'B'; continue; } if (v === 101){ set = 'A'; continue; }
           if (set === 'C'){ out += (v < 10 ? '0' : '') + v; } else if (v >= 96){ continue; } else out += String.fromCharCode(set === 'A' ? (v < 64 ? v + 32 : v - 64) : v + 32);
         }
-        return out.length >= 4 ? out : '';
+        return /^[0-9]{6,}$/.test(out) ? out : '';
       }
       var sy = c128sym(r, pos); if (sy < 0) return ''; vals.push(sy); pos += 6; n++;
     }
@@ -4874,10 +4875,75 @@ var DCF_EAN = (function(){
     }
     return '';
   }
+  function edgesOf(g, k, tf){
+    var n = g.length, i, s = new Float32Array(n), pre = new Float32Array(n + 1);
+    for (i = 0; i < n; i++) pre[i+1] = pre[i] + g[i];
+    for (i = 0; i < n; i++){ var a = Math.max(0, i - k), b = Math.min(n, i + k + 1); s[i] = (pre[b] - pre[a]) / (b - a); }
+    var d = new Float32Array(n), mx = 0; for (i = 1; i < n - 1; i++){ d[i] = s[i+1] - s[i-1]; if (Math.abs(d[i]) > mx) mx = Math.abs(d[i]); }
+    if (mx < 20) return null; var T = mx * (tf || 0.18), ed = [], sg = 0, bi = -1, bv = 0;
+    function flush(){ if (bi < 0) return; var l = d[bi-1], m = d[bi], r2 = d[bi+1], den = l - 2 * m + r2, off = den ? 0.5 * (l - r2) / den : 0; ed.push({p: bi + Math.max(-1, Math.min(1, off)), s: sg}); bi = -1; bv = 0; }
+    for (i = 1; i < n - 1; i++){
+      var v = d[i], sn = v > T ? 1 : v < -T ? -1 : 0;
+      if (sn === 0){ flush(); sg = 0; continue; }
+      if (sn !== sg){ flush(); sg = sn; }
+      if (Math.abs(v) > bv){ bv = Math.abs(v); bi = i; }
+    }
+    flush();
+    var out = [], last = null;
+    for (i = 0; i < ed.length; i++){ if (last && last.s === ed[i].s){ if (Math.abs(d[Math.round(ed[i].p)]) > Math.abs(d[Math.round(last.p)])){ out[out.length-1] = ed[i]; last = ed[i]; } continue; } out.push(ed[i]); last = ed[i]; }
+    if (out.length < 12) return null;
+    while (out.length && out[0].s > 0) out.shift(); while (out.length && out[out.length-1].s < 0) out.pop(); if (out.length < 12) return null;
+    return out;
+  }
+  function edgeRuns(g, k, tf){ var out = edgesOf(g, k, tf); if (!out) return null; var r = [1000]; for (var i = 0; i + 1 < out.length; i++) r.push(out[i+1].p - out[i].p); r.push(1000); return r; }
+
+  /* ---- Code 128 by fitting the real signal to every symbol pattern (works on blurred / low contrast labels) ---- */
+  function c128text(vals){
+    var set = vals[0] === 103 ? 'A' : vals[0] === 104 ? 'B' : 'C', out = '';
+    for (var q = 1; q < vals.length; q++){ var v = vals[q];
+      if (v >= 103) return ''; if (v === 99){ set = 'C'; continue; } if (v === 100){ set = 'B'; continue; } if (v === 101){ set = 'A'; continue; }
+      if (set === 'C') out += (v < 10 ? '0' : '') + v; else if (v >= 96) continue; else out += String.fromCharCode(set === 'A' ? (v < 64 ? v + 32 : v - 64) : v + 32);
+    }
+    return /^[0-9]{6,}$/.test(out) ? out : '';   /* serial numbers are digits only: anything else is a wrong read */
+  }
+  function bitsOfW(w){ var b = [], c = 1; for (var i = 0; i < w.length; i++){ for (var j = 0; j < w[i]; j++) b.push(c); c ^= 1; } return b; }
+  var C128B = C128.map(bitsOfW), STOPB = bitsOfW(C128STOP), TPL = {};
+  function tpl(a){
+    if (TPL[a]) return TPL[a];
+    function bl(b){ var o = []; for (var j = 0; j < b.length; j++){ var l = j > 0 ? b[j-1] : b[j], r = j < b.length - 1 ? b[j+1] : b[j]; o.push((1 - 2 * a) * b[j] + a * (l + r)); } return o; }
+    return TPL[a] = {c: C128B.map(bl), st: bl(STOPB)};
+  }
+  function fitErr(d, o, t){ var e = 0; for (var j = 0; j < t.length; j++){ var x = d[o+j] - t[j]; e += x * x; } return e / t.length; }
+  function c128fit(g){
+    var ed = edgesOf(g, 2, 0.12); if (!ed || ed.length < 20) return '';
+    var gaps = [], i; for (i = 1; i < ed.length; i++) gaps.push(ed[i].p - ed[i-1].p);
+    var sg = gaps.slice().sort(function(a, b){ return a - b; }), thr = sg[sg.length >> 1] * 6 + 4, bs = 0, bl = 0, st = 0;
+    for (i = 0; i <= gaps.length; i++){ if (i === gaps.length || gaps[i] > thr){ if (i - st + 1 > bl){ bl = i - st + 1; bs = st; } st = i + 1; } }
+    if (bl < 20) return ''; var a0 = bs, a1 = bs + bl - 1; while (a0 < a1 && ed[a0].s > 0) a0++; while (a1 > a0 && ed[a1].s < 0) a1--;
+    var L = ed[a0].p, R = ed[a1].p, W = R - L; if (W < 60) return '';
+    var lo = 255, hi = 0, hist = new Uint16Array(256), cnt = 0; for (i = Math.max(0, Math.floor(L)); i <= Math.min(g.length - 1, Math.ceil(R)); i++){ hist[g[i] | 0]++; cnt++; }
+    var acc = 0; for (i = 0; i < 256; i++){ acc += hist[i]; if (acc >= cnt * 0.08){ lo = i; break; } } acc = 0; for (i = 255; i >= 0; i--){ acc += hist[i]; if (acc >= cnt * 0.08){ hi = i; break; } }
+    if (hi - lo < 25) return '';
+    function at(x){ var i0 = Math.floor(x); if (i0 < 0) return g[0]; if (i0 >= g.length - 1) return g[g.length-1]; var f = x - i0; return g[i0] * (1 - f) + g[i0+1] * f; }
+    for (var k = 4; k <= 30; k++){
+      var M = 11 * k + 13, m = W / M; if (m < 1.3) break;
+      var d = new Float32Array(M); for (var t = 0; t < M; t++){ var x0 = L + (t + 0.25) * m, x1 = L + (t + 0.75) * m, mv = (at(x0) + at((x0 + x1) / 2) + at(x1)) / 3; d[t] = Math.max(0, Math.min(1, (hi - mv) / (hi - lo))); }
+      for (var ai = 0; ai < 3; ai++){
+        var T = tpl([0, 0.14, 0.28][ai]), vals = [], tot = 0, ok = true, q, c;
+        if (fitErr(d, 11 * k, T.st) > 0.1) continue;
+        var b0 = -1, e0 = 9; for (c = 103; c < 106; c++){ var e = fitErr(d, 0, T.c[c]); if (e < e0){ e0 = e; b0 = c; } } if (e0 > 0.1) continue; vals.push(b0); tot = e0;
+        for (q = 1; q < k && ok; q++){ var bb = -1, be = 9; for (c = 0; c < 106; c++){ var e2 = fitErr(d, 11 * q, T.c[c]); if (e2 < be){ be = e2; bb = c; } } if (be > 0.12) ok = false; else { vals.push(bb); tot += be; } }
+        if (!ok) continue;
+        var sm = vals[0]; for (q = 1; q < k - 1; q++) sm += q * vals[q]; if (sm % 103 !== vals[k-1]) continue;
+        vals.pop(); var tx = c128text(vals); if (tx) return tx;
+      }
+    }
+    return '';
+  }
   function decodeLine(g){
     var n = g.length, i, pre = new Float32Array(n + 1), s, bits = new Uint8Array(n), w = Math.max(24, (n / 6) | 0);
-    for (var pass = 0; pass < 4; pass++){
-      var sm = pass < 2 ? 1 : 0, off = pass % 2 ? 12 : 3; s = new Float32Array(n);
+    for (var pass = 0; pass < 3; pass++){
+      var sm = pass < 2 ? 1 : 0, off = pass === 1 ? 12 : 3; s = new Float32Array(n);
       for (i = 0; i < n; i++) s[i] = sm ? ((g[i-1] === undefined ? g[i] : g[i-1]) + 2 * g[i] + (g[i+1] === undefined ? g[i] : g[i+1])) / 4 : g[i];
       for (i = 0; i < n; i++) pre[i+1] = pre[i] + s[i];
       for (i = 0; i < n; i++){ var a = Math.max(0, i - w), b = Math.min(n, i + w); bits[i] = s[i] < (pre[b] - pre[a]) / (b - a) - off ? 1 : 0; }
@@ -4885,24 +4951,27 @@ var DCF_EAN = (function(){
       var v = decodeRuns(r, bits[0] === 1); if (v) return v;
       v = decodeRuns(r.slice().reverse(), c === 1); if (v) return v;
     }
+    for (var kk = 1; kk <= 2; kk += 1){ var er = edgeRuns(g, kk); if (!er) continue; var v2 = decodeRuns(er, false); if (v2) return v2; v2 = decodeRuns(er.slice().reverse(), false); if (v2) return v2; }
+    var v3 = c128fit(g); if (v3) return v3;
     return '';
   }
-  var cv = null, cx = null;
+  var cv = null, cx = null, votes = {}, frameNo = 0;
+  function reset(){ votes = {}; frameNo = 0; }
   function scan(src){
     var W = src.videoWidth || src.naturalWidth || src.width, H = src.videoHeight || src.naturalHeight || src.height; if (!W || !H) return '';
-    var sc = Math.min(1, 1920 / Math.max(W, H)); W = Math.round(W * sc); H = Math.round(H * sc);
-    if (!cv){ cv = document.createElement('canvas'); } cv.width = W; cv.height = H; cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(src, 0, 0, W, H);
-    var px = cx.getImageData(0, 0, W, H).data, gray = new Uint8Array(W * H);
-    for (var i = 0, j = 0; i < px.length; i += 4, j++) gray[j] = (px[i] * 77 + px[i+1] * 150 + px[i+2] * 29) >> 8;
-    var line, v, y, x, k, N = 28, cnt = {}, best = '', bc = 0;
-    function add(v){ if (!v) return; cnt[v] = (cnt[v] || 0) + 1; if (cnt[v] > bc){ bc = cnt[v]; best = v; } }
-    for (k = 0; k < N; k++){ y = Math.round(H * (0.05 + 0.9 * (k + 0.5) / N)); line = new Uint8Array(W); for (x = 0; x < W; x++){ line[x] = (gray[(y-1)*W+x] + gray[y*W+x] + gray[(y+1)*W+x]) / 3; } add(decodeLine(line)); }
-    if (bc < 2){ for (k = 0; k < N; k++){ x = Math.round(W * (0.05 + 0.9 * (k + 0.5) / N)); line = new Uint8Array(H); for (y = 0; y < H; y++){ line[y] = (gray[y*W+x-1] + gray[y*W+x] + gray[y*W+x+1]) / 3; } add(decodeLine(line)); } }
-    /* a number is accepted only when at least two different scan lines read exactly the same digits (guards against a wrong read) */
-    if (bc >= 2) return best;
+    var sc = Math.min(1, 1600 / Math.max(W, H)); W = Math.round(W * sc); H = Math.round(H * sc);
+    if (!cv){ cv = document.createElement('canvas'); cx = null; } if (cv.width !== W || cv.height !== H || !cx){ cv.width = W; cv.height = H; cx = cv.getContext('2d', {willReadFrequently: true}); }
+    cx.drawImage(src, 0, 0, W, H);
+    var px = cx.getImageData(0, 0, W, H).data, x, y, k, line, v;
+    function gy(i){ return (px[i*4] * 77 + px[i*4+1] * 150 + px[i*4+2] * 29) >> 8; }
+    frameNo++; if (frameNo % 14 === 0) votes = {};
+    var ph = (frameNo * 0.382) % 1, NR = 8, NC = 5;   /* every frame looks at other lines, so a few frames cover the whole picture */
+    function take(val){ if (!val) return ''; votes[val] = (votes[val] || 0) + 1; return votes[val] >= 2 ? val : ''; }
+    for (k = 0; k < NR; k++){ y = Math.round(H * (0.08 + 0.84 * (k + ph) / NR)); line = new Uint8Array(W); for (x = 0; x < W; x++) line[x] = (gy((y-1)*W+x) + gy(y*W+x) + gy((y+1)*W+x)) / 3; v = take(decodeLine(line)); if (v) return v; }
+    for (k = 0; k < NC; k++){ x = Math.round(W * (0.08 + 0.84 * (k + ph) / NC)); line = new Uint8Array(H); for (y = 0; y < H; y++) line[y] = (gy(y*W+x-1) + gy(y*W+x) + gy(y*W+x+1)) / 3; v = take(decodeLine(line)); if (v) return v; }
     return '';
   }
-  return {scan: scan, decodeLine: decodeLine};
+  return {scan: scan, decodeLine: decodeLine, edgeRuns: edgeRuns, reset: reset};
 })();
 function dcfJsDet(){ return {detect: function(v){ return new Promise(function(res){ var t = ''; try { t = DCF_EAN.scan(v); } catch(e){} res(t ? [{rawValue: t}] : []); }); }}; }
 function dcfCanScan(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
@@ -4912,23 +4981,14 @@ function dcfScan(done){
   ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:#000;display:flex;align-items:center;justify-content:center';
   v.setAttribute('playsinline', ''); v.muted = true; v.autoplay = true; v.style.cssText = 'width:100%;height:100%;object-fit:cover';
   var fr = document.createElement('div'); fr.style.cssText = 'position:absolute;left:8%;right:8%;top:36%;height:22%;border:3px solid #4dff88;border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35);pointer-events:none';
-  var hint = document.createElement('div'); hint.textContent = 'بارکد را داخل کادر قرار دهید'; hint.style.cssText = 'position:absolute;left:0;right:0;top:24%;text-align:center;color:#fff;font:700 17px Tahoma,Arial,sans-serif;text-shadow:0 1px 4px #000';
+  var hint = document.createElement('div'); hint.textContent = 'بارکد را نزدیک کنید تا کادر را پر کند؛ خودکار خوانده می شود'; hint.style.cssText = 'position:absolute;left:0;right:0;top:24%;text-align:center;color:#fff;font:700 17px Tahoma,Arial,sans-serif;text-shadow:0 1px 4px #000';
   var cl = document.createElement('button'); cl.type = 'button'; cl.textContent = '✕ بستن'; cl.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:7%;padding:13px 34px;border:0;border-radius:26px;background:#fff;color:#12326e;font:800 17px Tahoma,Arial,sans-serif';
   ov.appendChild(v); ov.appendChild(fr); ov.appendChild(hint); ov.appendChild(cl); document.body.appendChild(ov);
-  if (!window.BarcodeDetector){  /* photo mode: the phone's own camera app focuses better, the photo is then read in full resolution */
-    var ph = document.createElement('label'); ph.textContent = '📸 گرفتن عکس از بارکد'; ph.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:17%;padding:12px 26px;border-radius:26px;background:#4dff88;color:#0b2a14;font:800 16px Tahoma,Arial,sans-serif';
-    var fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.setAttribute('capture', 'environment'); fi.style.display = 'none'; ph.appendChild(fi); ov.appendChild(ph);
-    fi.addEventListener('change', function(){
-      var fl = fi.files && fi.files[0]; if (!fl) return; var u = URL.createObjectURL(fl), im = new Image();
-      im.onload = function(){ var val = ''; try { val = DCF_EAN.scan(im); } catch(e){} URL.revokeObjectURL(u); if (val){ stop(); done(val); } else toast('بارکد در عکس خوانده نشد؛ نزدیک تر و واضح تر عکس بگیرید'); };
-      im.onerror = function(){ URL.revokeObjectURL(u); toast('عکس باز نشد'); }; im.src = u;
-    });
-  }
   function stop(){ alive = false; try { if (stream) stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} if (ov.parentNode) ov.parentNode.removeChild(ov); }
   cl.addEventListener('click', stop);
   var want = ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar','qr_code','data_matrix'];
   Promise.resolve(window.BarcodeDetector && window.BarcodeDetector.getSupportedFormats ? window.BarcodeDetector.getSupportedFormats() : []).then(function(fm){
-    if (window.BarcodeDetector){ var f2 = want.filter(function(x){ return !fm.length || fm.indexOf(x) >= 0; }); det = new window.BarcodeDetector(f2.length ? {formats: f2} : undefined); } else det = dcfJsDet();
+    if (window.BarcodeDetector){ var f2 = want.filter(function(x){ return !fm.length || fm.indexOf(x) >= 0; }); det = new window.BarcodeDetector(f2.length ? {formats: f2} : undefined); } else { det = dcfJsDet(); try { DCF_EAN.reset(); } catch(e){} }
     return navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1080}}, audio: false});
   }).then(function(st){
     if (!alive){ st.getTracks().forEach(function(t){ t.stop(); }); return; }
@@ -4939,7 +4999,7 @@ function dcfScan(done){
       det.detect(v).then(function(r){
         if (!alive) return;
         var val = r && r.length && r[0].rawValue ? String(r[0].rawValue).trim() : '';
-        if (val){ stop(); try { if (navigator.vibrate) navigator.vibrate(60); } catch(e){} done(val); } else setTimeout(loop, 150);
+        if (val){ stop(); try { if (navigator.vibrate) navigator.vibrate(60); } catch(e){} done(val); } else setTimeout(loop, 20);
       }).catch(function(){ setTimeout(loop, 300); });
     })();
   }).catch(function(e){ stop(); toast('دوربین باز نشد: ' + (e && e.name === 'NotAllowedError' ? 'اجازه ی دسترسی به دوربین داده نشد' : ((e && e.message) || ''))); });
@@ -5465,6 +5525,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.91', d:'1.2.176', items:[{adm:'اسکن بارکد شماره سریال سریع تر و خودکار شد (بدون نیاز به دکمه ی عکس): خواندن بارکد Code 128 تار و کم کنتراست، بدون نیاز به اینترنت؛ دکمه ی «گرفتن عکس از بارکد» برداشته شد.', usr:'اسکن بارکد شماره سریال سریع تر و خودکار شد.'}]},
     {v:'1.9.90', d:'1.2.175', items:[{adm:'Report: با «مشاهده و اصلاح» (و «باز کردن» در جستجو) هر فرم ثبت شده (PLC، LMU، SELTA، ABB، Dimat)، صفحه ی همان فرم نمایش داده می شود و فرم های مرتبط با آن (همان ایستگاه، تاریخ، خط و دستگاه) هم در برنامه باز می شوند؛ فرم های بی ارتباط پاک می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.89', d:'1.2.174', items:[{adm:'اسکن بارکد شماره سریال روی آیفون بهبود یافت: خواندن بارکد Code 128 (علاوه بر EAN/UPC)، کیفیت تصویر دوربین بالاتر و فوکوس پیوسته، و دکمه ی «گرفتن عکس از بارکد» برای خواندن بارکد از عکس.', usr:'اسکن بارکد شماره سریال روی آیفون بهتر شد.'}]},
     {v:'1.9.88', d:'1.2.173', items:[{adm:'اسکن بارکد شماره سریال (دکمه ی 📷) روی آیفون و هر مرورگری که BarcodeDetector ندارد هم کار می کند (خواندن بارکد EAN-13، EAN-8 و UPC-A با خود برنامه، فقط عددی).', usr:'اسکن بارکد شماره سریال با دوربین روی آیفون هم فعال شد.'}]},
