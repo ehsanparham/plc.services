@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.92">
-<meta name="app-display-version" content="1.2.177">
+<meta name="app-version" content="1.9.95">
+<meta name="app-display-version" content="1.2.180">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.177</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.180</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.177</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.180</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -3058,7 +3058,7 @@ function seedSamples(u){
   saveRecs();
 }
 try { RECS = JSON.parse(localStorage.getItem(REC_KEY) || '[]') || []; } catch(e){ RECS = []; }
-function saveRecs(){ try { localStorage.setItem(REC_KEY, JSON.stringify(RECS)); return true; } catch(e){ toast('حافظه مرورگر پر است؛ از بخش گزارش پشتیبان‌گیری کنید'); return false; } }
+function saveRecs(){ try { GCACHE = null;  localStorage.setItem(REC_KEY, JSON.stringify(RECS)); return true; } catch(e){ toast('حافظه مرورگر پر است؛ از بخش گزارش پشتیبان‌گیری کنید'); return false; } }
 function dkey(s){ // "1405/08/02" -> 14050802 ; 0 when invalid
   var m = String(faDigits(String(s||''))).match(/(\d{3,4})\D+(\d{1,2})\D+(\d{1,2})/); if (!m) return 0;
   return (+m[1])*10000 + (+m[2])*100 + (+m[3]);
@@ -3072,6 +3072,10 @@ function freezeNames(sh, vals, name){   // the registrar's name printed under th
   (sh.cells || []).forEach(function(c){ var t = String(c.text || '').toLowerCase(); if (c.labelInput && (/inspector/.test(t) || /مسئول گروه|نماینده ی تعمیرات/.test(t)) && vals[c.ref] === undefined) vals[c.ref] = name; });
 }
 function recVals(r){ var v = JSON.parse(JSON.stringify(r.vals || {})), sh = shByKey(r.form); if (sh){ freezeDates(sh, v, r.date); freezeNames(sh, v, r.user); } return v; }
+var SID_KEY = 'plc_sid_v1', SID = ''; try { SID = localStorage.getItem(SID_KEY) || ''; } catch(e){}
+function newSid(){ return 'S' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function setSid(v){ SID = v || ''; try { localStorage.setItem(SID_KEY, SID); } catch(e){} }
+function curSid(){ if (!SID) setSid(newSid()); return SID; }   /* every form archived during one service (between two «سرویس جدید») carries this id: PLC, LMU, SELTA / ABB / Dimat of the same station are linked exactly */
 var LREG = {};   // last archived record per form: if only the date is corrected afterwards, that record is replaced instead of adding a new one
 function sameNoDate(sh, a, b, extra){
   var refs = (extra || []).slice(); (sh.cells || []).forEach(function(c){ if (c.labelInput && /^(date|تاریخ)/i.test(String(c.text || '').trim())) refs.push(c.ref); });
@@ -3094,19 +3098,19 @@ function addRecord(sh){
   var vals = state.vals[sh.key];
   if (!hasData(sh.key)) return false;
   var snap = JSON.parse(JSON.stringify(vals)), snapStr = JSON.stringify(snap);
-  var date = effDate(sh, vals); freezeDates(sh, snap, date); snapStr = JSON.stringify(snap);
+  var sidv = curSid(), date = effDate(sh, vals); freezeDates(sh, snap, date); snapStr = JSON.stringify(snap);
   var post = String(vals[sh.nameRef] || '').trim();
   var last = null; for (var i = RECS.length - 1; i >= 0; i--){ if (RECS[i].form === sh.key){ last = RECS[i]; break; } }
   var rec = {id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), ts: Date.now(), date: date, dk: dkey(date), time: nowTime(),
-    user: session ? session.name : '', uid: session ? session.u : '', form: sh.key, post: post, sup: supFor(vals[REFS[sh.key] && REFS[sh.key].area]) || (info && info.sup) || '', vals: snap};
+    user: session ? session.name : '', uid: session ? session.u : '', form: sh.key, sid: sidv, post: post, sup: supFor(vals[REFS[sh.key] && REFS[sh.key].area]) || (info && info.sup) || '', vals: snap};
   var eid = state.edit && state.edit[sh.key], er = null; if (eid) RECS.forEach(function(x){ if (x.id === eid) er = x; });
   addRecord.upd = false; addRecord.moved = 0;
-  if (er && (er.uid === rec.uid || (session && session.admin))){ var od = er.date; er.vals = snap; er.post = post; er.date = date; er.dk = rec.dk; er.ts = rec.ts; er.time = rec.time; er.sup = rec.sup; addRecord.upd = true; LREG[sh.key] = er.id; addRecord.moved = moveDates(er, od, date); return saveRecs(); }   // an opened record is replaced, never duplicated (an admin may correct anybody's record; it keeps its original owner)
+  if (er && (er.uid === rec.uid || (session && session.admin))){ var od = er.date; er.vals = snap; er.post = post; er.date = date; er.dk = rec.dk; er.ts = rec.ts; er.time = rec.time; er.sup = rec.sup; er.sid = sidv; addRecord.upd = true; LREG[sh.key] = er.id; addRecord.moved = moveDates(er, od, date); return saveRecs(); }   // an opened record is replaced, never duplicated (an admin may correct anybody's record; it keeps its original owner)
   var lid = LREG[sh.key], lr = null; if (lid) RECS.forEach(function(x){ if (x.id === lid) lr = x; });
-  if (lr && lr.uid === rec.uid && lr.date !== date && sameNoDate(sh, lr.vals, snap)){ var od2 = lr.date; lr.vals = snap; lr.post = post; lr.date = date; lr.dk = rec.dk; lr.ts = rec.ts; lr.time = rec.time; lr.sup = rec.sup; addRecord.upd = true; addRecord.moved = moveDates(lr, od2, date); return saveRecs(); }   // only the date was corrected: replace the record just archived
-  if (last && JSON.stringify(last.vals) === snapStr && last.date === date && last.uid === rec.uid){ last.ts = rec.ts; last.time = rec.time; LREG[sh.key] = last.id; return saveRecs(); }
+  if (lr && lr.uid === rec.uid && lr.date !== date && sameNoDate(sh, lr.vals, snap)){ var od2 = lr.date; lr.vals = snap; lr.post = post; lr.date = date; lr.dk = rec.dk; lr.ts = rec.ts; lr.time = rec.time; lr.sup = rec.sup; lr.sid = sidv; addRecord.upd = true; addRecord.moved = moveDates(lr, od2, date); return saveRecs(); }   // only the date was corrected: replace the record just archived
+  if (last && JSON.stringify(last.vals) === snapStr && last.date === date && last.uid === rec.uid){ last.ts = rec.ts; last.time = rec.time; last.sid = sidv; LREG[sh.key] = last.id; return saveRecs(); }
   var pr = lr || last;   // only the frequency (TX / RX / channel) was corrected in a form archived before: the old record is replaced by the new one
-  if (pr && pr.uid === rec.uid && hasData(sh.key) && sameNoDate(sh, pr.vals, snap, ['O10:tx','O10:rx','O10:ch'])){ pr.vals = snap; pr.post = post; pr.date = date; pr.dk = rec.dk; pr.ts = rec.ts; pr.time = rec.time; pr.sup = rec.sup; addRecord.upd = true; LREG[sh.key] = pr.id; return saveRecs(); }
+  if (pr && pr.uid === rec.uid && hasData(sh.key) && sameNoDate(sh, pr.vals, snap, ['O10:tx','O10:rx','O10:ch'])){ pr.vals = snap; pr.post = post; pr.date = date; pr.dk = rec.dk; pr.ts = rec.ts; pr.time = rec.time; pr.sup = rec.sup; pr.sid = sidv; addRecord.upd = true; LREG[sh.key] = pr.id; return saveRecs(); }
   RECS.push(rec); LREG[sh.key] = rec.id; return saveRecs();
 }
 function shByKey(k){ for (var i=0;i<SHEETS.length;i++) if (SHEETS[i].key === k) return SHEETS[i]; return null; }
@@ -3508,17 +3512,17 @@ function renderReport(){
   function refresh(){
     var list = filtered();
     listBox.innerHTML = '';
-    var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; listBox.appendChild(t2);
+    var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; listBox.appendChild(t2); if (linkGroups().k){ var lg = el('div','mhint'); lg.textContent = 'شماره خط های هم رنگ، فرم های مرتبط با هم هستند (یک ایستگاه، خط، دستگاه و فرکانس).'; listBox.appendChild(lg); }
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = '—'; listBox.appendChild(e1); return; }
     function mkTable(list){ return table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
       var mine = session && (session.admin || r.uid === session.u);
       if (mine){ var b0 = el('button','btn sec'); b0.textContent = 'Excel'; b0.style.marginInlineEnd = '6px'; b0.addEventListener('click', function(){ exportRecordXlsx(r); }); td.appendChild(b0); }
       if (mine && can('rep_open')){ var b1 = el('button','btn sec'); b1.textContent = 'مشاهده و اصلاح'; b1.addEventListener('click', function(){ openRecord(r); }); td.appendChild(b1); }
       if (mine && can('rep_delete')){ var b2 = el('button','btn sec'); b2.textContent = 'حذف'; b2.style.marginInlineStart = '6px'; b2.addEventListener('click', function(){ if (confirm('این رکورد حذف شود؟')){ RECS = RECS.filter(function(x){ return x.id !== r.id; }); saveRecs(); refresh(); } }); td.appendChild(b2); }
-    }); }
+    }, groupColor); }
     var gk = [], gm = {}; list.forEach(function(r){ var k = r.dk || r.date || ''; if (!gm[k]){ gm[k] = []; gk.push(k); } gm[k].push(r); });
     function lnum(r){ var m = String(faDigits(rv(r,'num') || '')).match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : 1e9; }
-    gk.forEach(function(k){ var g = gm[k].slice().sort(function(a,b){ return (lnum(a) - lnum(b)) || String(rv(a,'post') || '').localeCompare(String(rv(b,'post') || ''), 'fa') || (b.ts - a.ts); }), h3 = el('div','mgday'); h3.textContent = 'فرم‌های ' + dayLabel(g[0].date || k); listBox.appendChild(h3); listBox.appendChild(mkTable(g)); });
+    gk.forEach(function(k){ var g = gm[k].slice().sort(function(a,b){ var ha = groupHead(a), hb = groupHead(b), fo = {plc:0, lmu:1, selta:2, abb:3, dimat:4}; return (lnum(ha) - lnum(hb)) || String(rv(ha,'post') || '').localeCompare(String(rv(hb,'post') || ''), 'fa') || String(ha.id).localeCompare(String(hb.id)) || ((fo[a.form] || 0) - (fo[b.form] || 0)) || (b.ts - a.ts); }), h3 = el('div','mgday'); h3.textContent = 'فرم‌های ' + dayLabel(g[0].date || k); listBox.appendChild(h3); listBox.appendChild(mkTable(g)); });
   }
   function j2g(jy, jm, jd){
     jy -= 979; jm -= 1; jd -= 1; var jdn = 365 * jy + Math.floor(jy / 33) * 8 + Math.floor((jy % 33 + 3) / 4);
@@ -3533,11 +3537,11 @@ function renderReport(){
     var g = j2g(+p[0], +p[1], +p[2]), wd = new Date(Date.UTC(g[0], g[1] - 1, g[2])).getUTCDay();
     return ['یکشنبه','دوشنبه','سه شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'][wd] + ' ' + String(d);
   }
-  function table(cols, rows, act){
+  function table(cols, rows, act, colorFn){
     var wrap = el('div','mscroll nofit'); var t = el('table','mrt'); var thd = document.createElement('thead'), tr = document.createElement('tr');
     cols.forEach(function(c){ var th = document.createElement('th'); th.textContent = c; tr.appendChild(th); }); thd.appendChild(tr); t.appendChild(thd);
     var tbd = document.createElement('tbody');
-    rows.forEach(function(r){ var tr2 = document.createElement('tr'); r.forEach(function(c, i){ var td = document.createElement('td'); td.setAttribute('data-l', cols[i] || ''); if (act && i === r.length - 1) act(td, c); else td.textContent = c; tr2.appendChild(td); }); tbd.appendChild(tr2); });
+    rows.forEach(function(r){ var tr2 = document.createElement('tr'); r.forEach(function(c, i){ var td = document.createElement('td'); td.setAttribute('data-l', cols[i] || ''); if (act && i === r.length - 1) act(td, c); else td.textContent = c; if (colorFn && i === 4){ var cc = colorFn(r[r.length - 1]); if (cc){ td.style.background = cc; td.style.color = '#1b1b1b'; td.style.fontWeight = '800'; } } tr2.appendChild(td); }); tbd.appendChild(tr2); });
     t.appendChild(tbd); wrap.appendChild(t); return wrap;
   }
   refresh(); markTab();
@@ -3548,22 +3552,44 @@ function exportRecordXlsx(r){
   var d = faDigits(r.date || '').replace(/[^0-9\/\-]/g,'').replace(/\//g,'-');
   askFileName(sh, recVals(r), nameAll(sh, r.vals, r.date));
 }
-function relatedRecs(r){   // the registered forms that belong together: same date and post (preferably the same line and device) as the opened record
-  var out = {}; out[r.form] = r;
-  var post = rv(r,'post'), line = rv(r,'line'); if (!post) return out;
-  function mineOk(p){ return !session || session.admin || p.uid === session.u; }
-  function pick(key, accept){ var best = null, bs = 0; (RECS || []).forEach(function(p){
-    if (p.form !== key || !mineOk(p) || !(p.date === r.date || (p.dk && p.dk === r.dk)) || rv(p,'post') !== post) return;
-    var s = 1; if (line && rv(p,'line') === line) s += 2; if (accept){ var a = accept(p); if (a < 0) return; s += a; }
-    if (s > bs){ bs = s; best = p; } }); return best; }
-  var plc = r.form === 'plc' ? r : pick('plc', DEVNAME[r.form] ? function(p){ var d = rv(p,'device').toLowerCase(); return d && d.indexOf(DEVNAME[r.form].toLowerCase()) >= 0 ? 2 : 0; } : null);
-  if (plc) out.plc = plc;
-  if (r.form !== 'lmu'){ var lm = pick('lmu'); if (lm) out.lmu = lm; }
-  var dv = plc ? rv(plc,'device').toLowerCase() : '';
-  Object.keys(DEVNAME).forEach(function(k){
-    if (k === r.form || DEVNAME[r.form]) return;   // a device form opened by itself keeps only its own PLC / LMU
-    if (!plc || dv.indexOf('optical') >= 0 || dv.indexOf(DEVNAME[k].toLowerCase()) < 0) return;
-    var d = pick(k); if (d) out[k] = d; });
+/* ---- which registered forms belong together: one PLC form is the centre; every LMU / SELTA / ABB / Dimat form joins the PLC form of the same user, date and post whose line, line number, device and TX/RX frequencies fit best ---- */
+var GCACHE = null;
+function fnum(t){ var m = String(faDigits(t == null ? '' : t)).replace(/[,٫]/g, '.').match(/\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; }
+function linkScore(q, p){   // q = LMU / device form, p = PLC form; -1 = cannot belong together
+  if (q.uid && p.uid && q.uid !== p.uid) return -1;
+  if (!(q.date === p.date || (q.dk && q.dk === p.dk))) return -1;
+  if (frNorm(rv(q,'post')) !== frNorm(rv(p,'post'))) return -1;
+  var lm = q.form === 'lmu', s = 1, a = frNorm(rv(q,'line')), b = frNorm(rv(p,'line')); if (a && b){ if (a !== b){ if (!lm) return -1; s -= 0.3; } else s += 4; }
+  if (q.form !== 'dimat'){ a = frNorm(rv(q,'num')); b = frNorm(rv(p,'num')); if (a && b){ if (a !== b){ if (!lm) return -1; s -= 0.3; } else s += 3; } }
+  var dp = rv(p,'device').toLowerCase();
+  if (q.form === 'lmu'){ var dq = rv(q,'device').toLowerCase(); if (dq && dp){ if (dq.indexOf(dp) < 0 && dp.indexOf(dq) < 0) s -= 0.3; else s += 3; } }
+  else { if (dp.indexOf('optical') >= 0) return -1; if (dp){ if (dp.indexOf(String(DEVNAME[q.form] || '').toLowerCase()) < 0) return -1; s += 3; }
+    var fp = frqRaw(p), fd = frqRaw(q);   // two PLC units of one line with different frequencies: the frequency decides
+    ['tx','rx'].forEach(function(k){ var x = fnum(fp[k]), y = fnum(fd[k]); if (x !== null && y !== null) s += Math.abs(x - y) < 0.01 ? 3 : -3; }); }
+  var d = Math.abs((q.ts || 0) - (p.ts || 0)); if (d < 3600000) s += 2; else if (d < 86400000) s += 1;
+  return s > 0.2 ? s : 0.2;
+}
+function linkGroups(){
+  if (GCACHE && GCACHE.n === (RECS || []).length) return GCACHE;
+  var plcs = [], owner = {}, mem = {}, sc = {}, byId = {}, i, j;
+  var bySid = {}; (RECS || []).forEach(function(r){ if (r.form === 'plc'){ plcs.push(r); byId[r.id] = r; if (r.sid) (bySid[r.sid] = bySid[r.sid] || []).push(r); } });
+  (RECS || []).forEach(function(q){
+    if (q.form === 'plc') return; var best = null, bs = 0, pool = (q.sid && bySid[q.sid]) || plcs;   // forms archived in the same service are linked by their service id; older forms by the best fit
+    for (i = 0; i < pool.length; i++){ var s = linkScore(q, pool[i]); if (pool !== plcs && s <= 0) s = 0.1; if (s > bs || (s === bs && best && Math.abs(q.ts - pool[i].ts) < Math.abs(q.ts - best.ts))){ bs = s; best = pool[i]; } }
+    if (best && bs > 0){ owner[q.id] = best.id; (mem[best.id] = mem[best.id] || []).push(q); sc[q.id] = bs; }
+  });
+  var col = {}, k = 0; plcs.slice().sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); }).forEach(function(p){ if (mem[p.id]){ col[p.id] = k++; } });
+  return GCACHE = {n: (RECS || []).length, byId: byId, owner: owner, mem: mem, sc: sc, col: col, k: k};
+}
+function groupId(r){ var g = linkGroups(); return r.form === 'plc' ? (g.mem[r.id] ? r.id : '') : (g.owner[r.id] || ''); }
+var GPAL = ['#ffe0b2','#c8e6c9','#bbdefb','#f8bbd0','#d1c4e9','#fff59d','#b2ebf2','#ffccbc','#dcedc8','#cfd8dc'];
+function groupHead(r){ var id = groupId(r); return (id && linkGroups().byId[id]) || r; }
+function groupColor(r){ var id = groupId(r); if (!id) return ''; var g = linkGroups(); return GPAL[g.col[id] % GPAL.length]; }
+function relatedRecs(r){   // the PLC form and the LMU / device forms that belong to the opened record (only these are opened)
+  var g = linkGroups(), out = {}, pid = r.form === 'plc' ? r.id : g.owner[r.id], p = null;
+  (RECS || []).forEach(function(x){ if (x.id === pid) p = x; });
+  out[r.form] = r; if (!p) return out; out.plc = p;
+  (g.mem[p.id] || []).forEach(function(q){ if (q.form === r.form) return; var c = out[q.form]; if (!c || (g.sc[q.id] > g.sc[c.id]) || (g.sc[q.id] === g.sc[c.id] && (q.ts || 0) > (c.ts || 0))) out[q.form] = q; });
   return out;
 }
 function openRecord(r){
@@ -3571,8 +3597,9 @@ function openRecord(r){
   var rel = relatedRecs(r);
   if (SHEETS.some(function(s){ return hasData(s.key); }) && !confirm('اطلاعات فعلی فرم ها با این رکورد و فرم های مرتبط با آن جایگزین شود؟')) return;
   SHEETS.forEach(function(s){ clearForm(s); }); lvLast = {};
-  Object.keys(rel).forEach(function(k){ state.vals[k] = recVals(rel[k]); (state.edit = state.edit || {})[k] = rel[k].id; });
-  saveStore();
+  var gs = ''; Object.keys(rel).forEach(function(k){ if (!gs && rel[k].sid) gs = rel[k].sid; }); if (!gs) gs = newSid();
+  Object.keys(rel).forEach(function(k){ state.vals[k] = recVals(rel[k]); (state.edit = state.edit || {})[k] = rel[k].id; rel[k].sid = gs; });
+  setSid(gs); saveRecs(); saveStore();
   state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = SHEETS.indexOf(sh); render(); $('desk').scrollTop = 0; toast(Object.keys(rel).length > 1 ? 'رکورد و فرم های مرتبط با آن در فرم ها باز شد' : 'رکورد در فرم باز شد');
 }
 // ---- export report as .xlsx (built from scratch)
@@ -3936,7 +3963,7 @@ $('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.acti
 
 function clearForm(sh){   // removes only what was typed / picked by hand; defaults (names, date, supervisor, fixed values) stay
   var key = sh.key, old = state.vals[key] || {}, base = state.base[key];
-  if (key === 'plc'){   // also take the values it pushed into the other forms back out
+  if (key === 'plc'){ setSid('');   // also take the values it pushed into the other forms back out
     var lm = state.vals.lmu; if (lm) Object.keys(SYNC).forEach(function(q){ if (lm[SYNC[q]] !== undefined && lm[SYNC[q]] === old[q]){ delete lm[SYNC[q]]; if (state.base.lmu) delete state.base.lmu[SYNC[q]]; } });
     Object.keys(devLast).forEach(function(k){ var o = state.vals[k], l = devLast[k]; Object.keys(l).forEach(function(r){ if (o && o[r] === l[r]) delete o[r]; if (state.base[k] && state.base[k][r] === l[r]) delete state.base[k][r]; }); });
     devLast = {};
@@ -4001,7 +4028,7 @@ var USER_KEY = 'plc_users_v1', SESS_KEY = 'plc_session_v1';
 var PERM_KEY = 'plc_perms_v1', PERMS = {};
 try { PERMS = JSON.parse(localStorage.getItem(PERM_KEY) || '{}') || {}; } catch(e){ PERMS = {}; }
 function savePerms(){ try { localStorage.setItem(PERM_KEY, JSON.stringify(PERMS)); } catch(e){} }
-var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['phone_view','Station Telephone: مشاهده تب'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران']];
+var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['phone_view','Station Telephone: مشاهده تب'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده']];
 var DEFON = ['rep_view','rep_open','rep_delete'];   // ticked by default for every user (the admin can untick them)
 function permOn(u, cap){ var v = (PERMS[u] || {})[cap]; return v === undefined ? DEFON.indexOf(cap) >= 0 : !!v; }
 function can(cap){ return !!(session && (session.admin || permOn(session.u, cap))); }
@@ -5356,8 +5383,8 @@ function renderDcfl(page, h){
   var card = el('div','mcard'); page.appendChild(card);
   var top = el('div','mambar two'); card.appendChild(top);
   var nb = el('button','btn pri'); nb.type = 'button'; nb.textContent = '➕ برداشت اطلاعات جدید'; top.appendChild(nb); nb.addEventListener('click', function(){ DCF = null; goPg('dcf'); });
-  var xb = el('button','btn pri'); xb.type = 'button'; xb.textContent = '⬇ ذخیره ی Excel (بازه ی زمانی)'; top.appendChild(xb); xb.addEventListener('click', function(){ dcfRangeBox(dcfToday()); });
-  var rb = el('button','btn pri full'); rb.type = 'button'; rb.textContent = '📊 گزارش ایستگاه های ثبت شده (Excel)'; top.appendChild(rb); rb.addEventListener('click', dcfRepBox);
+  var xb = el('button','btn pri'); xb.type = 'button'; xb.textContent = '⬇ ذخیره ی Excel (بازه ی زمانی)'; if (can('dcf_xls')) top.appendChild(xb); xb.addEventListener('click', function(){ dcfRangeBox(dcfToday()); });
+  var rb = el('button','btn pri full'); rb.type = 'button'; rb.textContent = '📊 گزارش ایستگاه های ثبت شده (Excel)'; if (can('dcf_rep')) top.appendChild(rb); rb.addEventListener('click', dcfRepBox);
   var fg = el('div','mamform'); card.appendChild(fg);
   var so = el('select','mi'); so.innerHTML = '<option value="">همه ی ادارات</option>'; dcfOffices().forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; so.appendChild(op); }); so.value = DCF_FILT.o;
   var q = el('input','mi'); q.placeholder = 'بخشی از نام ایستگاه'; q.value = DCF_FILT.q; q.setAttribute('autocomplete','off');
@@ -5575,6 +5602,9 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.95', d:'1.2.180', items:[{adm:'Report: فرم های هر سرویس (PLC، LMU، SELTA، ABB، Dimat که بین دو «سرویس جدید» ثبت می شوند) شناسه ی مشترک می گیرند و دقیقا به هم وصل می شوند؛ فرم LMU در فهرست رنگ می گیرد و با باز کردن PLC همه ی اطلاعاتش (نام دستگاه، کوپلینگ، فاز و ...) نمایش داده می شود؛ فرم های قدیمی با بهترین تطبیق وصل می شوند و با اولین باز کردن شناسه می گیرند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.94', d:'1.2.179', items:[{adm:'Report: ارتباط فرم های PLC، LMU، SELTA، ABB و Dimat دقیق تر شد (ایستگاه، تاریخ، ثبت کننده، خط، شماره خط، دستگاه و فرکانس TX/RX)؛ با هر بار باز کردن یک فرم فقط فرم های مرتبط با همان باز می شود؛ شماره خط فرم های مرتبط در فهرست هم رنگ شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.93', d:'1.2.178', items:[{adm:'بایگانی برداشت اطلاعات: دکمه های «ذخیره ی Excel (بازه ی زمانی)» و «گزارش ایستگاه های ثبت شده» فقط برای ادمین نمایش داده می شود؛ هر دو به «مدیریت دسترسی ها» اضافه شد (برای کاربران عادی پیش فرض خاموش).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.92', d:'1.2.177', items:[{adm:'بایگانی برداشت اطلاعات: دکمه ی «گزارش ایستگاه های ثبت شده» — فهرست همه ی ایستگاه ها هر اداره با وضعیت ثبت شده / ثبت نشده، شماره خط ها، تعداد دستگاه، آخرین تاریخ و ثبت کننده، با فیلتر اداره و وضعیت و خروجی Excel (شیت خلاصه ی ادارات).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.91', d:'1.2.176', items:[{adm:'اسکن بارکد شماره سریال سریع تر و خودکار شد (بدون نیاز به دکمه ی عکس): خواندن بارکد Code 128 تار و کم کنتراست، بدون نیاز به اینترنت؛ دکمه ی «گرفتن عکس از بارکد» برداشته شد.', usr:'اسکن بارکد شماره سریال سریع تر و خودکار شد.'}]},
     {v:'1.9.90', d:'1.2.175', items:[{adm:'Report: با «مشاهده و اصلاح» (و «باز کردن» در جستجو) هر فرم ثبت شده (PLC، LMU، SELTA، ABB، Dimat)، صفحه ی همان فرم نمایش داده می شود و فرم های مرتبط با آن (همان ایستگاه، تاریخ، خط و دستگاه) هم در برنامه باز می شوند؛ فرم های بی ارتباط پاک می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
