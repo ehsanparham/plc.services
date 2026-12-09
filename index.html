@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.91">
-<meta name="app-display-version" content="1.2.176">
+<meta name="app-version" content="1.9.92">
+<meta name="app-display-version" content="1.2.177">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.176</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.177</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.176</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.177</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -5302,12 +5302,62 @@ function dcfShowImage(rec){
   htmlToJpg(wr, o.w, o.h).then(function(res){ done(); showImageViewer(res, 'جدول مشخصات تجهیزات PLC' + (rec.station ? ' - ' + rec.station : ''), 'PLC_Equipment_' + (dcfNk(rec.station).replace(/\s+/g, '_') || 'table') + '_' + dayStamp()); }, function(e){ done(); console.error(e); toast('خطا: ساخت تصویر انجام نشد'); });
 }
 
+/* ---- report of the stations registered in «برداشت اطلاعات» (registered / not yet registered), on screen and as Excel ---- */
+function dcfRepRows(office, status){
+  var all = dcfLoad(), rows = [], sum = [], k = 0;
+  dcfOffices().forEach(function(o){
+    if (office && o !== office) return; var tot = 0, reg = 0;
+    dcfStations(o).forEach(function(st){
+      var rs = all.filter(function(r){ return r.office === o && r.station === st; }), ok = rs.length > 0; tot++; if (ok) reg++;
+      if (status === 'yes' && !ok) return; if (status === 'no' && ok) return;
+      var lines = [], users = [], dn = 0, last = ''; rs.forEach(function(r){ r.devs.forEach(function(d){ dn++; var l = String(d.line || '').trim(); if (l && lines.indexOf(l) < 0) lines.push(l); }); if (r.user && users.indexOf(r.user) < 0) users.push(r.user); if (dkey(r.date) > dkey(last)) last = r.date; });
+      k++; rows.push([String(k), o, st, ok ? 'ثبت شده' : 'ثبت نشده', lines.join(' ، '), ok ? String(dn) : '', ok ? (last || '') : '', users.join(' ، ')]);
+    });
+    sum.push([o, String(tot), String(reg), String(tot - reg), tot ? Math.round(reg * 100 / tot) + '%' : '0%']);
+  });
+  return {rows: rows, sum: sum};
+}
+function dcfRepXlsx(office, status){
+  if (!window.JSZip){ toast('کتابخانه ی ساخت فایل بارگذاری نشده است'); return; }
+  var d = dcfRepRows(office, status); if (!d.rows.length){ toast('موردی برای خروجی وجود ندارد'); return; }
+  var titles = ['شرکت تعمیرات نیروی برق فارس', 'گزارش ایستگاه های برداشت اطلاعات تجهیزات PLC' + (office ? ' - اداره بهره برداری ' + office : '') + ' (تاریخ گزارش ' + dcfToday() + ')'];
+  var r1 = [['ردیف','اداره بهره برداری','نام ایستگاه','وضعیت','شماره خط های ثبت شده','تعداد دستگاه','آخرین تاریخ ثبت','ثبت کننده']].concat(d.rows);
+  var r2 = [['اداره بهره برداری','تعداد ایستگاه','ثبت شده','ثبت نشده','درصد پیشرفت']].concat(d.sum);
+  var z = new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="ایستگاه ها" sheetId="1" r:id="rId1"/><sheet name="خلاصه ادارات" sheetId="2" r:id="rId2"/></sheets></workbook>');
+  z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  z.file('xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD9E8F5"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FF999999"/></left><right style="thin"><color rgb="FF999999"/></right><top style="thin"><color rgb="FF999999"/></top><bottom style="thin"><color rgb="FF999999"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs></styleSheet>');
+  z.file('xl/worksheets/sheet1.xml', sheetXml(r1,[6,18,26,12,24,12,16,22], titles, true));
+  z.file('xl/worksheets/sheet2.xml', sheetXml(r2,[24,14,12,12,14], titles));
+  var nm = 'DCF_Stations_Report_' + dayStamp() + '.xlsx';
+  z.generateAsync({type:'blob', mimeType:XLSX_MIME, compression:'DEFLATE'}).then(function(b){ downloadBlob(b, nm); toast('گزارش ذخیره شد: ' + nm); }).catch(function(e){ toast('خطا: ' + (e && e.message || e)); });
+}
+function dcfRepBox(){
+  var offs = dcfOffices(), oh = '<option value="">همه ی ادارات</option>' + offs.map(function(o){ return '<option value="' + o + '">' + o + '</option>'; }).join('');
+  openModal('<h2>گزارش ایستگاه های برداشت اطلاعات</h2><div style="display:flex;gap:10px;margin-top:6px"><div style="flex:1"><label class="fl" for="drO">اداره بهره برداری</label><select class="in" id="drO">' + oh + '</select></div><div style="flex:1"><label class="fl" for="drS">وضعیت</label><select class="in" id="drS"><option value="">همه</option><option value="yes">ثبت شده</option><option value="no">ثبت نشده</option></select></div></div>' +
+    '<div id="drInfo" style="font-size:15px;color:#33465c;margin:10px 0 6px;text-align:center;font-weight:700"></div><div id="drTab" style="max-height:48vh;overflow:auto;border:1px solid rgba(18,50,110,.2);border-radius:10px"></div>' +
+    '<div class="row2" style="margin-top:10px"><button class="btn pri" id="drX" style="justify-content:center">⬇ Excel گزارش</button><button class="btn sec" id="drC" style="justify-content:center">بستن</button></div>');
+  $('modal').style.width = 'min(900px,96vw)'; $('drC').onclick = closeModal;
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function draw(){
+    var o = $('drO').value, s = $('drS').value, d = dcfRepRows(o, ''), v = dcfRepRows(o, s), tot = d.rows.length, reg = d.rows.filter(function(r){ return r[3] === 'ثبت شده'; }).length;
+    $('drInfo').textContent = 'از ' + tot + ' ایستگاه، ' + reg + ' ایستگاه ثبت شده و ' + (tot - reg) + ' ایستگاه ثبت نشده است' + (tot ? ' (' + Math.round(reg * 100 / tot) + '%)' : '');
+    var h = '<table class="mrt" style="min-width:640px"><thead><tr><th>#</th><th>اداره</th><th>ایستگاه</th><th>وضعیت</th><th>خط ها</th><th>دستگاه</th><th>آخرین تاریخ</th><th>ثبت کننده</th></tr></thead><tbody>';
+    v.rows.forEach(function(r, i){ var ok = r[3] === 'ثبت شده'; h += '<tr><td>' + (i + 1) + '</td><td>' + esc(r[1]) + '</td><td class="mtl">' + esc(r[2]) + '</td><td style="font-weight:800;color:' + (ok ? '#1b7a3d' : '#b3261e') + '">' + r[3] + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td dir="ltr">' + esc(r[6]) + '</td><td>' + esc(r[7]) + '</td></tr>'; });
+    $('drTab').innerHTML = v.rows.length ? h + '</tbody></table>' : '<div class="mhint" style="text-align:center;padding:14px">موردی پیدا نشد.</div>';
+  }
+  $('drO').onchange = draw; $('drS').onchange = draw; $('drX').onclick = function(){ dcfRepXlsx($('drO').value, $('drS').value); };
+  draw();
+}
 function renderDcfl(page, h){
   h.textContent = 'بایگانی برداشت اطلاعات';
   var card = el('div','mcard'); page.appendChild(card);
   var top = el('div','mambar two'); card.appendChild(top);
   var nb = el('button','btn pri'); nb.type = 'button'; nb.textContent = '➕ برداشت اطلاعات جدید'; top.appendChild(nb); nb.addEventListener('click', function(){ DCF = null; goPg('dcf'); });
   var xb = el('button','btn pri'); xb.type = 'button'; xb.textContent = '⬇ ذخیره ی Excel (بازه ی زمانی)'; top.appendChild(xb); xb.addEventListener('click', function(){ dcfRangeBox(dcfToday()); });
+  var rb = el('button','btn pri full'); rb.type = 'button'; rb.textContent = '📊 گزارش ایستگاه های ثبت شده (Excel)'; top.appendChild(rb); rb.addEventListener('click', dcfRepBox);
   var fg = el('div','mamform'); card.appendChild(fg);
   var so = el('select','mi'); so.innerHTML = '<option value="">همه ی ادارات</option>'; dcfOffices().forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; so.appendChild(op); }); so.value = DCF_FILT.o;
   var q = el('input','mi'); q.placeholder = 'بخشی از نام ایستگاه'; q.value = DCF_FILT.q; q.setAttribute('autocomplete','off');
@@ -5525,6 +5575,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.92', d:'1.2.177', items:[{adm:'بایگانی برداشت اطلاعات: دکمه ی «گزارش ایستگاه های ثبت شده» — فهرست همه ی ایستگاه ها هر اداره با وضعیت ثبت شده / ثبت نشده، شماره خط ها، تعداد دستگاه، آخرین تاریخ و ثبت کننده، با فیلتر اداره و وضعیت و خروجی Excel (شیت خلاصه ی ادارات).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.91', d:'1.2.176', items:[{adm:'اسکن بارکد شماره سریال سریع تر و خودکار شد (بدون نیاز به دکمه ی عکس): خواندن بارکد Code 128 تار و کم کنتراست، بدون نیاز به اینترنت؛ دکمه ی «گرفتن عکس از بارکد» برداشته شد.', usr:'اسکن بارکد شماره سریال سریع تر و خودکار شد.'}]},
     {v:'1.9.90', d:'1.2.175', items:[{adm:'Report: با «مشاهده و اصلاح» (و «باز کردن» در جستجو) هر فرم ثبت شده (PLC، LMU، SELTA، ABB، Dimat)، صفحه ی همان فرم نمایش داده می شود و فرم های مرتبط با آن (همان ایستگاه، تاریخ، خط و دستگاه) هم در برنامه باز می شوند؛ فرم های بی ارتباط پاک می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.89', d:'1.2.174', items:[{adm:'اسکن بارکد شماره سریال روی آیفون بهبود یافت: خواندن بارکد Code 128 (علاوه بر EAN/UPC)، کیفیت تصویر دوربین بالاتر و فوکوس پیوسته، و دکمه ی «گرفتن عکس از بارکد» برای خواندن بارکد از عکس.', usr:'اسکن بارکد شماره سریال روی آیفون بهتر شد.'}]},
