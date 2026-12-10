@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.100">
-<meta name="app-display-version" content="2.1.1">
+<meta name="app-version" content="1.9.102">
+<meta name="app-display-version" content="2.1.3">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -778,7 +778,7 @@ body[data-theme="dark"] .dnote{color:#bfe3ff}
 .dcfgh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:#1d3e78;font-size:18px;margin-top:8px}
 .dcfrec{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid rgba(18,50,110,.18);border-radius:14px;background:rgba(255,255,255,.35)}
 
-.dcfinf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;flex:1 1 280px;min-width:0}.dcfinf>*+*::before{content:'|';margin:0 10px;color:#9aa8bd;font-weight:400}.dcfinf small{font-size:14px;color:#51637c}.dcfac{display:flex;gap:8px;flex-wrap:wrap}.dcfac .btn,.dcfgh .btn,.dcfbh .btn{padding:7px 12px;font-size:14px;border-radius:12px}
+.dcfinf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;flex:1 1 280px;min-width:0}.dcfinf>*+*::before{content:'|';margin:0 10px;color:#9aa8bd;font-weight:400}.dcfinf small{font-size:14px;color:#51637c}.dcfac{display:flex;gap:8px;flex-wrap:wrap}.dcfrec .dcfac{flex:1 1 100%;flex-wrap:nowrap}.dcfrec .dcfac .btn{flex:1 1 0;min-width:0;padding:9px 4px;font-size:13px;white-space:normal;line-height:1.35;text-align:center}.dcfac .btn,.dcfgh .btn,.dcfbh .btn{padding:7px 12px;font-size:14px;border-radius:12px}
 @media (min-width:900px){.mamform.dcftop{grid-template-columns:1.3fr 1.3fr .8fr 1fr 1fr;max-width:none}.dcftop>.t3,.dcftop>.t2{grid-column:auto}.dcftop .mi{font-size:17px}.dcfr .dsr .mi{font-size:19px}}
 
 body[data-theme="dark"] .mrt th{background:rgba(39,198,255,.15);color:#bfe3ff}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.1</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.3</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.1</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.3</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -3516,12 +3516,16 @@ function renderReport(){
   if (tbar.children.length) page.appendChild(tbox);
   var listWrap = el('div','mcard'); page.appendChild(listWrap);
   var trow = el('div'); trow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px'; var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; t2.style.margin = '0'; trow.appendChild(t2); ft.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer;direction:ltr'; if (session && session.admin) trow.appendChild(ft);
-  listWrap.appendChild(trow); listWrap.appendChild(fg);   /* Filter tick opposite the list title (left side); filter boxes open under the title, then the table */
+  listWrap.appendChild(trow);
+  var cntEl = el('div','mhint'); cntEl.style.cssText = 'font-weight:800;font-size:14px;margin:0 0 10px'; listWrap.appendChild(cntEl);   /* PLC services done this Jalali month = number of PLC forms registered in it */
+  function plcMonthCount(){ var jt = dkey(jalaliToday()), y = Math.floor(jt / 10000), m = Math.floor(jt / 100) % 100, lo = y * 10000 + m * 100, n = 0; RECS.forEach(function(r){ if (r.form !== 'plc') return; if (session && !session.admin && r.uid !== session.u) return; if (r.dk > lo && r.dk <= lo + 31) n++; }); return {n:n, label:(JMN[m - 1] || '') + ' ' + y}; }
+  listWrap.appendChild(fg);   /* Filter tick opposite the list title (left side); filter boxes open under the title, then the table */
   var listBox = el('div'); listWrap.appendChild(listBox);
 
   function refresh(){
     var list = filtered();
     listBox.innerHTML = '';
+    var pc = plcMonthCount(); cntEl.textContent = 'تعداد سرویس‌های PLC انجام شده در ' + pc.label + ': ' + pc.n;
     if (linkGroups().k){ var lg = el('div','mhint'); lg.textContent = 'ردیف های هم رنگ، فرم های مرتبط با هم هستند (یک سرویس: ایستگاه، خط، دستگاه و فرکانس).'; listBox.appendChild(lg); }
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = '—'; listBox.appendChild(e1); return; }
     function mkTable(list){ return table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
@@ -4038,7 +4042,7 @@ var USER_KEY = 'plc_users_v1', SESS_KEY = 'plc_session_v1';
 var PERM_KEY = 'plc_perms_v1', PERMS = {};
 try { PERMS = JSON.parse(localStorage.getItem(PERM_KEY) || '{}') || {}; } catch(e){ PERMS = {}; }
 function savePerms(){ try { localStorage.setItem(PERM_KEY, JSON.stringify(PERMS)); } catch(e){} }
-var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['phone_view','Station Telephone: مشاهده تب'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده'],['dcf_office_xls','بایگانی برداشت اطلاعات: Excel کل اداره']];
+var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['phone_view','Station Telephone: مشاهده تب'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده'],['dcf_office_xls','بایگانی برداشت اطلاعات: Excel کل اداره'],['dcf_rec_xls','بایگانی برداشت اطلاعات: Excel هر رکورد']];
 var DEFON = ['rep_view','rep_open','rep_delete'];   // ticked by default for every user (the admin can untick them)
 function permOn(u, cap){ var v = (PERMS[u] || {})[cap]; return v === undefined ? DEFON.indexOf(cap) >= 0 : !!v; }
 function can(cap){ return !!(session && (session.admin || permOn(session.u, cap))); }
@@ -5411,17 +5415,17 @@ function renderDcfl(page, h){
     var f = all.filter(function(r){ return (!DCF_FILT.o || r.office === DCF_FILT.o) && (!DCF_FILT.q.trim() || normFa(r.station).indexOf(normFa(DCF_FILT.q)) >= 0); });
     offs.forEach(function(o){
       var g = f.filter(function(r){ return r.office === o; }); if (!g.length) return;
-      var st = dcfStations(o); g.sort(function(a, b){ return st.indexOf(a.station) - st.indexOf(b.station); });
+      var k = 0, st = dcfStations(o); g.sort(function(a, b){ return st.indexOf(a.station) - st.indexOf(b.station); });
       var gh = el('div','dcfgh'), gt = el('span'); gt.textContent = 'اداره بهره برداری ' + o + ' (' + g.length + ' ایستگاه)'; gh.appendChild(gt);
       var gb = el('button','btn sec'); gb.type = 'button'; gb.textContent = '⬇ Excel کل اداره'; gb.addEventListener('click', function(){ var md = ''; g.forEach(function(r){ if ((r.date || '') > md) md = r.date; }); dcfExport(o, g.map(dcfClone), function(m){ toast(m); }, function(m){ toast(m); }, md); }); if (can('dcf_office_xls')) gh.appendChild(gb); list.appendChild(gh);
       g.forEach(function(r){
-        n++; var rw = el('div','dcfrec'), inf = el('div','dcfinf'), a = el('b'); a.textContent = n + '. ' + r.station; var b = el('span'); b.textContent = dcfDevSummary(r); var c = el('small'), c2 = el('small'); c.textContent = r.date || ''; c2.textContent = r.user || '';
+        n++; k++; var rw = el('div','dcfrec'), inf = el('div','dcfinf'), a = el('b'); a.textContent = k + '. ' + r.station; var b = el('span'); b.textContent = dcfDevSummary(r); var c = el('small'), c2 = el('small'); c.textContent = r.date || ''; c2.textContent = r.user || '';
         inf.appendChild(a); inf.appendChild(b); inf.appendChild(c); if (r.user) inf.appendChild(c2);   /* one line: station | device (line) | date | registered by */ rw.appendChild(inf);
         var ac = el('div','dcfac');
         function ab(t, fn){ var x = el('button','btn sec'); x.type = 'button'; x.textContent = t; x.addEventListener('click', fn); ac.appendChild(x); }
         ab('✏️ مشاهده / ویرایش', function(){ DCF = dcfClone(r); goPg('dcf'); });
         ab('🖼 تصویر', function(){ dcfShowImage(dcfClone(r)); });
-        ab('⬇ Excel', function(){ dcfExport(r.office, [dcfClone(r)], function(m){ toast(m); }, function(m){ toast(m); }, r.date); });
+        if (can('dcf_rec_xls')) ab('⬇ Excel', function(){ dcfExport(r.office, [dcfClone(r)], function(m){ toast(m); }, function(m){ toast(m); }, r.date); });
         ab('🗑 حذف', function(){ if (!window.confirm('اطلاعات ایستگاه ' + r.station + ' از بایگانی حذف شود؟')) return; dcfSave(dcfLoad().filter(function(x){ return x.id !== r.id; })); if (DCF && DCF.id === r.id) DCF = null; toast('اطلاعات ایستگاه ' + r.station + ' حذف شد'); draw(); });
         rw.appendChild(ac); list.appendChild(rw);
       });
@@ -5618,6 +5622,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.102', d:'2.1.3', items:[{adm:'بایگانی برداشت اطلاعات: شماره ردیف هر اداره بهره برداری از 1 شروع می شود؛ دکمه ی Excel هر رکورد فقط برای ادمین (در مدیریت دسترسی ها: Excel هر رکورد)؛ دکمه های مشاهده/ویرایش، تصویر، Excel و حذف در یک سطر.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.101', d:'2.1.2', items:[{adm:'Report: زیر عنوان فهرست فرم های ثبت شده، تعداد سرویس های PLC انجام شده در ماه جاری (جمع فرم های PLC ثبت شده در همان ماه) نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.100', d:'2.1.1', items:[{adm:'Report: تیک Filter روبروی عنوان فهرست فرم های ثبت شده (سمت چپ) قرار گرفت و کادر فیلترها زیر عنوان باز می شود؛ دکمه های پشتیبان گیری، بازیابی و خروجی Excel در یک سطر. شماره نسخه از 2.1.1 ادامه می یابد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.99', d:'1.2.184', items:[{adm:'Report: فیلترها با تیک «Filter» بالای صفحه باز می شوند و صفحه به طور پیش فرض از فهرست فرم های ثبت شده شروع می شود؛ دکمه های پشتیبان گیری، بازیابی و خروجی Excel گزارش (ادمین) بالای فهرست قرار گرفتند؛ برای کاربران عادی دکمه ی پشتیبان گیری از هدر صفحه به بالای فهرست منتقل شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.98', d:'1.2.183', items:[{adm:'Station Location: دکمه ی مسیریابی — در اندروید نشان، بلد و Waze با intent مستقیم باز می شوند و مختصات ایستگاه را می گیرند (اگر نصب نباشند صفحه ی وب باز می شود)؛ در آیفون Apple Maps هم اضافه شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
