@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.98">
-<meta name="app-display-version" content="1.2.183">
+<meta name="app-version" content="1.9.99">
+<meta name="app-display-version" content="1.2.184">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.183</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.184</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.183</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.184</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2379,7 +2379,7 @@ window.addEventListener('scroll', function(e){
   if (Math.abs(y - BB_LAST) > 8) BB_LAST = y;
 }, true);
 function markTab(){
-  var bb = $('btnBackup'); if (bb) bb.style.display = (session && !session.admin && state.report && !state.search) ? '' : 'none';
+  var bb = $('btnBackup'); if (bb) bb.style.display = 'none';
   var nav = $('tabs'); nav.innerHTML='';
   var adm = !!(session && session.admin), n3 = 0, none = !state.report && !state.search && !state.phone && !state.pg;
   SHEETS.forEach(function(s,i){
@@ -3129,7 +3129,7 @@ function devArea(r){   // SELTA / ABB / Dimat forms have no area: take it from t
   return best;
 }
 function rv(r, k){ if (k === 'area' && DEVNAME[r.form]){ var own = String(((r.vals||{})[(REFS[r.form]||{}).area] || '')).trim(); return own || devArea(r); } if (k === 'device' && DEVNAME[r.form]) return DEVNAME[r.form]; var R = REFS[r.form] || {}, v = R[k] ? (r.vals||{})[R[k]] : ''; return String(v === undefined ? '' : v).trim(); }
-var FILT = {from:'', to:'', form:'', user:'', q:''}, REP_DINIT = false;
+var FILT = {from:'', to:'', form:'', user:'', q:''}, REP_DINIT = false, FILT_ON = false;
 function filtered(){
   var f = dkey(FILT.from), t = dkey(FILT.to); if (f && !t) t = f; else if (t && !f) f = t;   // nothing entered = every record; a single date = just that day; both = a range
   var q = faDigits(FILT.q).trim().toLowerCase();
@@ -3489,7 +3489,9 @@ function renderReport(){
   var head = el('div','mhead'); var h = el('h2'); h.textContent = 'Report'; var sm = el('small'); sm.textContent = 'هر بار که فرمی ذخیره یا «ثبت در بایگانی» شود، اینجا ثبت می‌شود'; head.appendChild(h); head.appendChild(sm); page.appendChild(head);
 
   var card = el('div','mcard'); page.appendChild(card);
-  var fg = el('div','mgrid rfilter'); fg.style.minWidth = '0'; card.appendChild(fg);
+  var ft = el('label','rfton'); ft.style.cssText = 'display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer;padding:2px 4px'; var fc = document.createElement('input'); fc.type = 'checkbox'; fc.checked = FILT_ON; fc.style.cssText = 'width:22px;height:22px'; ft.appendChild(fc); var fs = el('span'); fs.textContent = 'Filter'; ft.appendChild(fs); card.appendChild(ft);   /* the filter boxes open only with this tick; by default the page starts at the list of registered forms */
+  fc.addEventListener('change', function(){ FILT_ON = fc.checked; if (!FILT_ON) FILT = {from:'',to:'',form:'',user:'',q:''}; renderReport(); });
+  var fg = el('div','mgrid rfilter'); fg.style.minWidth = '0'; fg.style.display = FILT_ON ? '' : 'none'; fg.style.marginTop = '10px'; card.appendChild(fg);
   function field(label, node){ var w = el('div','mlf'); var s = el('span'); s.textContent = label; w.appendChild(s); w.appendChild(node); fg.appendChild(w); return node; }
   function inp(key, ph){ var i = el('input','mi'); i.value = FILT[key]; i.placeholder = ph || ''; i.setAttribute('dir','ltr'); i.setAttribute('inputmode','none'); i.setAttribute('autocomplete','off'); i.addEventListener('input', function(){ FILT[key] = i.value; refresh(); }); var op = function(){ openJcal(i, function(v){ FILT[key] = v; refresh(); }); }; i.addEventListener('click', op); i.addEventListener('focus', op); return i; }
   field('از تاریخ', inp('from','1405/01/01')); field('تا تاریخ', inp('to','1405/12/29'));
@@ -3501,12 +3503,17 @@ function renderReport(){
   var cb = el('button','btn sec rgb'); cb.type = 'button'; cb.textContent = 'پاک‌کردن فیلترها'; cb.addEventListener('click', function(){ FILT = {from:'',to:'',form:'',user:'',q:''}; renderReport(); }); field(' ', cb);
   var xbox = null, xbar = null;   // users who were given the daily sheet / data-collection report / missions get their own small button row (the filter card stays admin-only)
   function xbtn(t, cls, fn){ if (session && session.admin) return btn(t, cls, fn); if (!xbox){ xbox = el('div','mcard'); xbar = el('div','mrbar'); xbox.appendChild(xbar); } var b = el('button','btn '+cls); b.textContent = t; b.addEventListener('click', fn); xbar.appendChild(b); return b; }
-  if (can('rep_backup')) btn('پشتیبان‌گیری (JSON)','sec', askBackup);
-  if (can('rep_restore')) btn('بازیابی از پشتیبان','sec', restoreRecs);
-  if (can('rep_export')) btn('⬇ خروجی Excel گزارش','pri', function(){ exportReport(); }, true);
-
   if (!(session && session.admin)){ card.style.display = 'none'; }
   if (xbox) page.appendChild(xbox);
+  /* buttons above the list: admin = backup, restore, Excel report; ordinary users = only backup (moved here from the page header) */
+  var tbox = el('div','mcard'), tbar = el('div','mrbar'); tbox.appendChild(tbar);
+  function tbtn(t, cls, fn){ var b = el('button','btn ' + cls); b.type = 'button'; b.textContent = t; b.addEventListener('click', fn); tbar.appendChild(b); return b; }
+  if (session && session.admin){
+    if (can('rep_backup')) tbtn('🗄 پشتیبان‌گیری (JSON)','sec', askBackup);
+    if (can('rep_restore')) tbtn('بازیابی از پشتیبان','sec', restoreRecs);
+    if (can('rep_export')) tbtn('⬇ خروجی Excel گزارش','pri', function(){ exportReport(); });
+  } else tbtn('🗄 پشتیبان‌گیری','sec', askBackup);
+  if (tbar.children.length) page.appendChild(tbox);
   var listBox = el('div','mcard'); page.appendChild(listBox);
 
   function refresh(){
@@ -5608,6 +5615,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.99', d:'1.2.184', items:[{adm:'Report: فیلترها با تیک «Filter» بالای صفحه باز می شوند و صفحه به طور پیش فرض از فهرست فرم های ثبت شده شروع می شود؛ دکمه های پشتیبان گیری، بازیابی و خروجی Excel گزارش (ادمین) بالای فهرست قرار گرفتند؛ برای کاربران عادی دکمه ی پشتیبان گیری از هدر صفحه به بالای فهرست منتقل شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.98', d:'1.2.183', items:[{adm:'Station Location: دکمه ی مسیریابی — در اندروید نشان، بلد و Waze با intent مستقیم باز می شوند و مختصات ایستگاه را می گیرند (اگر نصب نباشند صفحه ی وب باز می شود)؛ در آیفون Apple Maps هم اضافه شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.97', d:'1.2.182', items:[{adm:'بایگانی برداشت اطلاعات: دکمه ی «Excel کل اداره» فقط برای ادمین نمایش داده می شود و به «مدیریت دسترسی ها» اضافه شد (پیش فرض خاموش برای کاربران).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.96', d:'1.2.181', items:[{adm:'Report: رنگ گروه فرم های مرتبط در فهرست فرم های ثبت شده برای کل ردیف (همه ی ستون ها) اعمال شد، نه فقط ستون شماره خط.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
