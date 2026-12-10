@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.95">
-<meta name="app-display-version" content="1.2.180">
+<meta name="app-version" content="1.9.98">
+<meta name="app-display-version" content="1.2.183">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.180</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.183</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.180</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 1.2.183</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -3512,7 +3512,7 @@ function renderReport(){
   function refresh(){
     var list = filtered();
     listBox.innerHTML = '';
-    var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; listBox.appendChild(t2); if (linkGroups().k){ var lg = el('div','mhint'); lg.textContent = 'شماره خط های هم رنگ، فرم های مرتبط با هم هستند (یک ایستگاه، خط، دستگاه و فرکانس).'; listBox.appendChild(lg); }
+    var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; listBox.appendChild(t2); if (linkGroups().k){ var lg = el('div','mhint'); lg.textContent = 'ردیف های هم رنگ، فرم های مرتبط با هم هستند (یک سرویس: ایستگاه، خط، دستگاه و فرکانس).'; listBox.appendChild(lg); }
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = '—'; listBox.appendChild(e1); return; }
     function mkTable(list){ return table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
       var mine = session && (session.admin || r.uid === session.u);
@@ -3541,7 +3541,7 @@ function renderReport(){
     var wrap = el('div','mscroll nofit'); var t = el('table','mrt'); var thd = document.createElement('thead'), tr = document.createElement('tr');
     cols.forEach(function(c){ var th = document.createElement('th'); th.textContent = c; tr.appendChild(th); }); thd.appendChild(tr); t.appendChild(thd);
     var tbd = document.createElement('tbody');
-    rows.forEach(function(r){ var tr2 = document.createElement('tr'); r.forEach(function(c, i){ var td = document.createElement('td'); td.setAttribute('data-l', cols[i] || ''); if (act && i === r.length - 1) act(td, c); else td.textContent = c; if (colorFn && i === 4){ var cc = colorFn(r[r.length - 1]); if (cc){ td.style.background = cc; td.style.color = '#1b1b1b'; td.style.fontWeight = '800'; } } tr2.appendChild(td); }); tbd.appendChild(tr2); });
+    rows.forEach(function(r){ var tr2 = document.createElement('tr'); r.forEach(function(c, i){ var td = document.createElement('td'); td.setAttribute('data-l', cols[i] || ''); if (act && i === r.length - 1) act(td, c); else td.textContent = c; if (colorFn){ var cc = colorFn(r[r.length - 1]); if (cc){ td.style.background = cc; td.style.color = '#1b1b1b'; if (i === 4) td.style.fontWeight = '800'; } } tr2.appendChild(td); }); tbd.appendChild(tr2); });
     t.appendChild(tbd); wrap.appendChild(t); return wrap;
   }
   refresh(); markTab();
@@ -4028,7 +4028,7 @@ var USER_KEY = 'plc_users_v1', SESS_KEY = 'plc_session_v1';
 var PERM_KEY = 'plc_perms_v1', PERMS = {};
 try { PERMS = JSON.parse(localStorage.getItem(PERM_KEY) || '{}') || {}; } catch(e){ PERMS = {}; }
 function savePerms(){ try { localStorage.setItem(PERM_KEY, JSON.stringify(PERMS)); } catch(e){} }
-var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['phone_view','Station Telephone: مشاهده تب'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده']];
+var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['phone_view','Station Telephone: مشاهده تب'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده'],['dcf_office_xls','بایگانی برداشت اطلاعات: Excel کل اداره']];
 var DEFON = ['rep_view','rep_open','rep_delete'];   // ticked by default for every user (the admin can untick them)
 function permOn(u, cap){ var v = (PERMS[u] || {})[cap]; return v === undefined ? DEFON.indexOf(cap) >= 0 : !!v; }
 function can(cap){ return !!(session && (session.admin || permOn(session.u, cap))); }
@@ -4581,19 +4581,25 @@ function stnCoord(t){   // 'lat,lon' (Persian digits / Arabic comma allowed) -> 
 function stnSave(){ try { localStorage.setItem(STN_KEY, JSON.stringify(STN)); } catch(e){} }
 // navigation app chooser: the user picks Google Maps / Neshan / Balad / Waze / the phone's own app
 function stnNavChoose(r){
-  var p = r.c.split(','), la = p[0], lo = p[1], isAnd = /Android/i.test(navigator.userAgent || '');
-  var apps = [
-    ['Google Maps', 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo + '&travelmode=driving'],
-    ['نشان (Neshan)', 'https://neshan.org/maps/@' + la + ',' + lo + ',17.0z'],
-    ['بلد (Balad)', 'https://balad.ir/location?latitude=' + la + '&longitude=' + lo + '&zoom=17'],
-    ['Waze', 'https://waze.com/ul?ll=' + la + ',' + lo + '&navigate=yes']
-  ];
-  if (isAnd) apps.push(['برنامه های نصب شده روی گوشی', 'geo:' + la + ',' + lo + '?q=' + la + ',' + lo + '(' + encodeURIComponent(r.p) + ')']);
+  var p = r.c.split(','), la = p[0], lo = p[1], ua = navigator.userAgent || '', isAnd = /Android/i.test(ua), isIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var nm = encodeURIComponent(r.p || ''), gUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + la + ',' + lo + '&travelmode=driving';
+  var nsWeb = r.u || ('https://neshan.org/maps/@' + la + ',' + lo + ',17.0z'), bdWeb = 'https://balad.ir/location?latitude=' + la + '&longitude=' + lo + '&zoom=17', wzUrl = 'https://waze.com/ul?ll=' + la + ',' + lo + '&navigate=yes';
+  /* Android: an intent aimed at the app itself (geo: with the app's package) hands the station position straight to Neshan / Balad; the web page is only the fallback when the app is not installed */
+  function andIntent(pkg, web){ return 'intent://' + la + ',' + lo + '?q=' + la + ',' + lo + '(' + nm + ')#Intent;scheme=geo;package=' + pkg + ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end'; }
+  var apps = [['Google Maps', gUrl]];
+  if (isAnd){
+    apps.push(['نشان (Neshan)', andIntent('org.rajman.neshan.traffic.tehran', nsWeb)]); apps.push(['بلد (Balad)', andIntent('ir.balad', bdWeb)]);
+    apps.push(['Waze', 'intent://waze.com/ul?ll=' + la + ',' + lo + '&navigate=yes#Intent;scheme=https;package=com.waze;S.browser_fallback_url=' + encodeURIComponent(wzUrl) + ';end']);
+    apps.push(['برنامه های نصب شده روی گوشی', 'geo:' + la + ',' + lo + '?q=' + la + ',' + lo + '(' + nm + ')']);
+  } else {
+    if (isIos) apps.push(['Apple Maps', 'https://maps.apple.com/?daddr=' + la + ',' + lo + '&dirflg=d&q=' + nm]);
+    apps.push(['نشان (Neshan)', nsWeb]); apps.push(['بلد (Balad)', bdWeb]); apps.push(['Waze', wzUrl]);
+  }
   var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(5,15,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
   var bx = document.createElement('div'); bx.style.cssText = 'background:#fff;color:#12326e;border-radius:18px;padding:18px 18px 14px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)';
   var tt = document.createElement('div'); tt.style.cssText = 'font-weight:800;font-size:17px;margin-bottom:4px'; tt.textContent = 'مسیریابی با کدام برنامه؟';
   var sb = document.createElement('div'); sb.style.cssText = 'font-size:13px;opacity:.7;margin-bottom:12px'; sb.textContent = 'پست ' + r.p; bx.appendChild(tt); bx.appendChild(sb);
-  apps.forEach(function(a){ var b = document.createElement('button'); b.type = 'button'; b.className = 'btn pri'; b.textContent = a[0]; b.style.cssText = 'width:100%;margin-bottom:8px'; b.onclick = function(){ document.body.removeChild(ov); if (a[1].indexOf('geo:') === 0) location.href = a[1]; else window.open(a[1], '_blank', 'noopener'); }; bx.appendChild(b); });
+  apps.forEach(function(a){ var b = document.createElement('button'); b.type = 'button'; b.className = 'btn pri'; b.textContent = a[0]; b.style.cssText = 'width:100%;margin-bottom:8px'; b.onclick = function(){ document.body.removeChild(ov); if (a[1].indexOf('geo:') === 0 || a[1].indexOf('intent:') === 0) location.href = a[1]; else window.open(a[1], '_blank', 'noopener'); }; bx.appendChild(b); });
   var cn = document.createElement('button'); cn.type = 'button'; cn.className = 'btn sec'; cn.textContent = 'انصراف'; cn.style.cssText = 'width:100%'; cn.onclick = function(){ document.body.removeChild(ov); }; bx.appendChild(cn);
   ov.appendChild(bx); ov.addEventListener('click', function(e){ if (e.target === ov) document.body.removeChild(ov); }); document.body.appendChild(ov);
 }
@@ -5397,7 +5403,7 @@ function renderDcfl(page, h){
       var g = f.filter(function(r){ return r.office === o; }); if (!g.length) return;
       var st = dcfStations(o); g.sort(function(a, b){ return st.indexOf(a.station) - st.indexOf(b.station); });
       var gh = el('div','dcfgh'), gt = el('span'); gt.textContent = 'اداره بهره برداری ' + o + ' (' + g.length + ' ایستگاه)'; gh.appendChild(gt);
-      var gb = el('button','btn sec'); gb.type = 'button'; gb.textContent = '⬇ Excel کل اداره'; gb.addEventListener('click', function(){ var md = ''; g.forEach(function(r){ if ((r.date || '') > md) md = r.date; }); dcfExport(o, g.map(dcfClone), function(m){ toast(m); }, function(m){ toast(m); }, md); }); gh.appendChild(gb); list.appendChild(gh);
+      var gb = el('button','btn sec'); gb.type = 'button'; gb.textContent = '⬇ Excel کل اداره'; gb.addEventListener('click', function(){ var md = ''; g.forEach(function(r){ if ((r.date || '') > md) md = r.date; }); dcfExport(o, g.map(dcfClone), function(m){ toast(m); }, function(m){ toast(m); }, md); }); if (can('dcf_office_xls')) gh.appendChild(gb); list.appendChild(gh);
       g.forEach(function(r){
         n++; var rw = el('div','dcfrec'), inf = el('div','dcfinf'), a = el('b'); a.textContent = n + '. ' + r.station; var b = el('span'); b.textContent = dcfDevSummary(r); var c = el('small'), c2 = el('small'); c.textContent = r.date || ''; c2.textContent = r.user || '';
         inf.appendChild(a); inf.appendChild(b); inf.appendChild(c); if (r.user) inf.appendChild(c2);   /* one line: station | device (line) | date | registered by */ rw.appendChild(inf);
@@ -5602,6 +5608,9 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.98', d:'1.2.183', items:[{adm:'Station Location: دکمه ی مسیریابی — در اندروید نشان، بلد و Waze با intent مستقیم باز می شوند و مختصات ایستگاه را می گیرند (اگر نصب نباشند صفحه ی وب باز می شود)؛ در آیفون Apple Maps هم اضافه شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.97', d:'1.2.182', items:[{adm:'بایگانی برداشت اطلاعات: دکمه ی «Excel کل اداره» فقط برای ادمین نمایش داده می شود و به «مدیریت دسترسی ها» اضافه شد (پیش فرض خاموش برای کاربران).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.96', d:'1.2.181', items:[{adm:'Report: رنگ گروه فرم های مرتبط در فهرست فرم های ثبت شده برای کل ردیف (همه ی ستون ها) اعمال شد، نه فقط ستون شماره خط.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.95', d:'1.2.180', items:[{adm:'Report: فرم های هر سرویس (PLC، LMU، SELTA، ABB، Dimat که بین دو «سرویس جدید» ثبت می شوند) شناسه ی مشترک می گیرند و دقیقا به هم وصل می شوند؛ فرم LMU در فهرست رنگ می گیرد و با باز کردن PLC همه ی اطلاعاتش (نام دستگاه، کوپلینگ، فاز و ...) نمایش داده می شود؛ فرم های قدیمی با بهترین تطبیق وصل می شوند و با اولین باز کردن شناسه می گیرند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.94', d:'1.2.179', items:[{adm:'Report: ارتباط فرم های PLC، LMU، SELTA، ABB و Dimat دقیق تر شد (ایستگاه، تاریخ، ثبت کننده، خط، شماره خط، دستگاه و فرکانس TX/RX)؛ با هر بار باز کردن یک فرم فقط فرم های مرتبط با همان باز می شود؛ شماره خط فرم های مرتبط در فهرست هم رنگ شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.93', d:'1.2.178', items:[{adm:'بایگانی برداشت اطلاعات: دکمه های «ذخیره ی Excel (بازه ی زمانی)» و «گزارش ایستگاه های ثبت شده» فقط برای ادمین نمایش داده می شود؛ هر دو به «مدیریت دسترسی ها» اضافه شد (برای کاربران عادی پیش فرض خاموش).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
