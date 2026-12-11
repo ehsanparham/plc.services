@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.105">
-<meta name="app-display-version" content="2.1.6">
+<meta name="app-version" content="1.9.106">
+<meta name="app-display-version" content="2.1.7">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1075,7 +1075,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.6</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.7</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1103,7 +1103,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.6</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.1.7</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1145,6 +1145,11 @@ function optKey(v){ return OPT_MAP[String(v || '').trim().toLowerCase()] || ''; 
 var OPT_OFF = '';   // 'selta' / 'dimat' when the user answered "no need" after archiving a fibre-optic PLC form: the LMU page is then disabled until the device changes or a new service starts
 function lmuOff(){ return !!OPT_OFF && optKey((state.vals.plc || {}).M10) === OPT_OFF; }
 function gotoSheet(key){ for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].key === key){ state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = i; render(); fadeStage(); $('desk').scrollTop = 0; return; } }
+function afterDevArchive(){   // asked once a SELTA / DIMAT / ABB test sheet has been archived
+  openModal('<h2>تکمیل فرم LMU</h2><div style="font-size:16px;line-height:1.9;margin:6px 0 14px">لطفا چک لیست LMU را تکمیل کنید.</div><div style="display:flex;gap:8px"><button class="btn pri" id="lmGo" style="flex:1;justify-content:center">رفتن به فرم LMU</button><button class="btn sec" id="lmOk" style="flex:1;justify-content:center">باشه</button></div>');
+  $('lmGo').onclick = function(){ closeModal(); gotoSheet('lmu'); };
+  $('lmOk').onclick = closeModal;
+}
 function afterPlcArchive(){   // asked once the PLC form has been put in the archive
   var m10 = String((state.vals.plc || {}).M10 || '').trim(), ok = optKey(m10), dk = DEV_FORM[m10.toLowerCase()];
   if (ok){
@@ -3991,7 +3996,7 @@ function restoreRecs(){
   f.click();
 }
 $('btnBackup').addEventListener('click', askBackup);
-$('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.active]; if (!hasUserData(sh.key)){ toast('خطا: هیچ اطلاعاتی به‌صورت دستی وارد نشده است؛ رکورد ثبت نشد'); return; } if (sh.key === 'plc') phSync(state.vals.plc && state.vals.plc.E10, state.vals.plc && state.vals.plc.G10, state.vals.plc && state.vals.plc.R27); if (addRecord(sh)){ toast(addRecord.upd ? 'رکورد قبلی اصلاح و جایگزین شد' + (addRecord.moved ? ' - تاریخ ' + addRecord.moved + ' فرم دیگر همین خط هم تغییر کرد' : '') : 'در بایگانی ثبت شد'); if (sh.key === 'plc') afterPlcArchive(); } });
+$('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.active]; if (!hasUserData(sh.key)){ toast('خطا: هیچ اطلاعاتی به‌صورت دستی وارد نشده است؛ رکورد ثبت نشد'); return; } if (sh.key === 'plc') phSync(state.vals.plc && state.vals.plc.E10, state.vals.plc && state.vals.plc.G10, state.vals.plc && state.vals.plc.R27); if (addRecord(sh)){ toast(addRecord.upd ? 'رکورد قبلی اصلاح و جایگزین شد' + (addRecord.moved ? ' - تاریخ ' + addRecord.moved + ' فرم دیگر همین خط هم تغییر کرد' : '') : 'در بایگانی ثبت شد'); if (sh.key === 'plc') afterPlcArchive(); else if (sh.key === 'selta' || sh.key === 'dimat' || sh.key === 'abb') afterDevArchive(); } });
 
 function clearForm(sh){   // removes only what was typed / picked by hand; defaults (names, date, supervisor, fixed values) stay
   var key = sh.key, old = state.vals[key] || {}, base = state.base[key];
@@ -5640,6 +5645,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.106', d:'2.1.7', items:[{adm:'بعد از «ثبت در بایگانی» فرم تست شیت SELTA / DIMAT / ABB پیام «لطفا چک لیست LMU را تکمیل کنید» با دکمه ی رفتن به فرم LMU نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.105', d:'2.1.6', items:[{adm:'نام ایستگاه «دهقاید» در همه ی بخش ها به «دهقائد» تغییر کرد (فهرست ایستگاه ها، خط ها و رکوردهای قبلی)؛ نام شیت این ایستگاه در فایل Excel اداره برازجان هم همین بود و حالا درست جور می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.104', d:'2.1.5', items:[{adm:'بایگانی برداشت اطلاعات: دکمه ی Excel هر رکورد حذف شد و فقط «Excel کل اداره» می ماند که همه ی ایستگاه های ثبت شده ی آن اداره (بدون توجه به فیلتر جستجو) را در یک فایل و در شیت هر ایستگاه ثبت می کند؛ «مشاهده / ویرایش» به «ویرایش» تغییر کرد و ایستگاه، خط، تاریخ، ثبت کننده و دکمه های ویرایش، تصویر و حذف در یک ردیف هستند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.103', d:'2.1.4', items:[{adm:'منوی پایین: جای LMU و Device عوض شد؛ بعد از «ثبت در بایگانی» فرم PLC برای SELTA/DIMAT/ABB پیام تکمیل فرم تست شیت همان دستگاه نمایش داده می شود؛ برای SELTA/DIMAT Optical Fiber پرسیده می شود که آیا فرم LMU و تست شیت همچنان نیاز به تکمیل دارند و با پاسخ «خیر» صفحه ی LMU (و Device) غیرفعال می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
