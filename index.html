@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.113">
-<meta name="app-display-version" content="2.2.4">
+<meta name="app-version" content="1.9.115">
+<meta name="app-display-version" content="2.2.6">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1077,7 +1077,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.4</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.6</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1105,7 +1105,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.4</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.6</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1166,6 +1166,19 @@ function afterPlcArchive(){   // asked once the PLC form has been put in the arc
     $('dvOk').onclick = closeModal; return true;
   }
   return false;
+}
+var NS_FORCE = false;
+function afterLmuArchive(){   // asked once the LMU form has been archived: the whole service is registered, OK starts a new blank service
+  var esc = function(t){ return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  var lv = state.vals.lmu || {}, pv = state.vals.plc || {};
+  var post = String(pv.G10 || lv.G11 || '').trim(), lname = String(pv.I10 || lv.I11 || '').trim(), lnum = String(pv.K10 || lv.K11 || '').trim(), date = '', sid = curSid();
+  var lr = (typeof RECS !== 'undefined' && LREG.lmu) ? RECS.filter(function(x){ return x.id === LREG.lmu; })[0] : null; if (lr) date = lr.date || '';
+  if (!date) date = faDigits(String((info && info.date) || jalaliToday() || ''));
+  var have = {}; RECS.forEach(function(x){ if (x.sid === sid) have[x.form] = 1; });
+  var names = [['plc','PLC'],['lmu','LMU'],['selta','SELTA'],['dimat','DIMAT'],['abb','ABB']].filter(function(p){ return have[p[0]]; }).map(function(p){ return p[1]; });
+  openModal('<h2 style="text-align:center">ثبت فرم ها</h2><div style="font-size:16px;line-height:2;margin:6px 0 14px;text-align:center"><div>فرم چک لیست ایستگاه های ' + esc(post) + (lname ? ' به ' + esc(lname) : '') + (lnum ? ' با شماره خط ' + esc(lnum) : '') + '</div><div>در تاریخ ' + esc(date) + ' در بایگانی ثبت شدند.</div><div dir="ltr" style="font-weight:800">' + esc(names.join(' - ')) + '</div></div><div style="display:flex"><button class="btn pri" id="lsOk" style="flex:1;justify-content:center">تایید</button></div>');
+  $('lsOk').onclick = function(){ closeModal(); NS_FORCE = true; try { $('btnClear').click(); } finally { NS_FORCE = false; } };
+  return true;
 }
 function isOpt(v){ return !!optKey(v); }
 function optDevText(v){ return (optKey(v) === 'selta' ? 'SELTA' : 'DIMAT') + '\nOptical Fiber'; }
@@ -4073,7 +4086,7 @@ function restoreRecs(){
 }
 $('btnBackup').addEventListener('click', askBackup);
 $('btnPhAdd').addEventListener('click', function(){ PH_PAGE = 'add'; PH_EDIT = null; render(); fadeStage(); $('desk').scrollTop = 0; });
-$('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.active]; if (!hasUserData(sh.key)){ toast('خطا: هیچ اطلاعاتی به‌صورت دستی وارد نشده است؛ رکورد ثبت نشد'); return; } if (sh.key === 'plc') phSync(state.vals.plc && state.vals.plc.E10, state.vals.plc && state.vals.plc.G10, state.vals.plc && state.vals.plc.R27); if (addRecord(sh)){ toast(addRecord.upd ? 'رکورد قبلی اصلاح و جایگزین شد' + (addRecord.moved ? ' - تاریخ ' + addRecord.moved + ' فرم دیگر همین خط هم تغییر کرد' : '') : 'در بایگانی ثبت شد'); var asked = false; if (sh.key === 'plc') asked = afterPlcArchive(); else if (sh.key === 'selta' || sh.key === 'dimat' || sh.key === 'abb') asked = afterDevArchive(); if (asked){ var tt = $('toast'), mb = $('modal').getBoundingClientRect(); tt.classList.add('tup'); tt.style.setProperty('--tt', Math.max(8, Math.round(mb.top - tt.offsetHeight - 12)) + 'px'); } } });   /* the «saved» message goes to the top of the screen when a question window follows, so it does not sit on the window */
+$('btnArchive').addEventListener('click', function(){ var sh = SHEETS[state.active]; if (!hasUserData(sh.key)){ toast('خطا: هیچ اطلاعاتی به‌صورت دستی وارد نشده است؛ رکورد ثبت نشد'); return; } if (sh.key === 'plc') phSync(state.vals.plc && state.vals.plc.E10, state.vals.plc && state.vals.plc.G10, state.vals.plc && state.vals.plc.R27); if (addRecord(sh)){ toast(addRecord.upd ? 'رکورد قبلی اصلاح و جایگزین شد' + (addRecord.moved ? ' - تاریخ ' + addRecord.moved + ' فرم دیگر همین خط هم تغییر کرد' : '') : 'در بایگانی ثبت شد'); var asked = false; if (sh.key === 'plc') asked = afterPlcArchive(); else if (sh.key === 'selta' || sh.key === 'dimat' || sh.key === 'abb') asked = afterDevArchive(); else if (sh.key === 'lmu') asked = afterLmuArchive(); if (asked){ var tt = $('toast'), mb = $('modal').getBoundingClientRect(); tt.classList.add('tup'); tt.style.setProperty('--tt', Math.max(8, Math.round(mb.top - tt.offsetHeight - 12)) + 'px'); } } });   /* the «saved» message goes to the top of the screen when a question window follows, so it does not sit on the window */
 
 function clearForm(sh){   // removes only what was typed / picked by hand; defaults (names, date, supervisor, fixed values) stay
   var key = sh.key, old = state.vals[key] || {}, base = state.base[key];
@@ -4099,7 +4112,7 @@ $('btnClear').addEventListener('click', function(){
   var any = SHEETS.some(function(s){ return hasData(s.key) || Object.keys(state.vals[s.key] || {}).length; });
   function toPlc(){ state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = pi; }
   if (!any){ if (onPlc){ toast('فرم خالی است'); return; } toPlc(); render(); $('desk').scrollTop = 0; return; }
-  if (confirm('همه ی اطلاعات واردشده در فرم ' + SHEETS[pi].tab + ' و بقیه ی فرم ها (LMU، SELTA، ABB، Dimat) پاک شود؟')){
+  if (NS_FORCE || confirm('همه ی اطلاعات واردشده در فرم ' + SHEETS[pi].tab + ' و بقیه ی فرم ها (LMU، SELTA، ABB، Dimat) پاک شود؟')){
     SHEETS.forEach(function(s){ clearForm(s); }); lvLast = {};
     toPlc(); saveStore(); render(); $('desk').scrollTop = 0; toast('همه ی فرم ها پاک شد'); }
 });
@@ -5735,6 +5748,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.115', d:'2.2.6', items:[{adm:'پنجره ی بعد از ثبت LMU: سطر اول «فرم چک لیست ایستگاه های (نام پست) به (نام خط) با شماره خط (شماره خط فرم PLC)» شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.114', d:'2.2.5', items:[{adm:'بعد از «ثبت در بایگانی» فرم LMU پنجره ی کوچک «فرم های مربوط به ایستگاه … از ناحیه … در تاریخ … در بایگانی ثبت شدند» با نام فرم های ثبت شده (PLC - LMU - SELTA - DIMAT - ABB) و دکمه ی تایید نمایش داده می شود؛ با تایید، فرم PLC خام برای سرویس جدید باز می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.113', d:'2.2.4', items:[{adm:'افزودن لوکیشن ایستگاه: زیر فرم فقط ایستگاهی که همان لحظه ثبت می شود نمایش داده می شود. ثبت برداشت اطلاعات: بعد از «ثبت در بایگانی» پرسیده می شود آیا اطلاعات دستگاه PLC دیگری برای همان ایستگاه ثبت شود؛ «بله» یک فرم دستگاه جدید زیر فرم باز می کند و «خیر» فرم پاک جدید نشان می دهد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.112', d:'2.2.3', items:[{adm:'افزودن لوکیشن ایستگاه: ایستگاه های ثبت شده زیر فرم نمایش داده می شود (تازه ترین اول). دکمه ی «سرویس جدید» در هدر صفحه های Report، ثبت و بایگانی برداشت اطلاعات، فرکانس ایستگاه ها، ثبت فرکانس، لوکیشن ایستگاه ها و افزودن لوکیشن هم نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.111', d:'2.2.2', items:[{adm:'افزودن شماره تلفن: ناحیه و نام پست منوی کشویی هستند و فهرست آن ها از فرم PLC گرفته می شود؛ شماره های افزوده، ویرایش و حذف شده ی دفترچه ی تلفن در فایل پشتیبان ذخیره و هنگام بازیابی برگردانده می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
