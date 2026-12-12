@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.110">
-<meta name="app-display-version" content="2.2.1">
+<meta name="app-version" content="1.9.113">
+<meta name="app-display-version" content="2.2.4">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -654,7 +654,7 @@ body{overscroll-behavior-x:none}
 .dri .bl{height:22px;max-width:76px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 6px;margin-left:auto;flex:0 0 auto}
 .dri.ltr .dt{flex:0 1 auto}
 
-body[data-report="1"] .savewrap,body[data-report="1"] #btnClear,body[data-report="1"] .hint{display:none}
+body[data-report="1"] .savewrap,body[data-report="1"]:not([data-ns="1"]) #btnClear,body[data-report="1"] .hint{display:none}
 @media (max-width:640px){
   body[data-report="1"] .actions>.umenu:last-of-type{flex:1 1 0}
   body[data-report="1"] .actions>#btnSaveAll{order:8;flex:1 1 100%}
@@ -1077,7 +1077,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.1</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.4</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً ناحیه مربوطه و تاریخ روز را وارد کنید</p>
@@ -1105,7 +1105,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.1</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.4</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2244,6 +2244,9 @@ function phDup(kind, num, skipId){ var n = phNum(num), hit = null; phRows().forE
 function phOk(kind, v){ v = faDigits(String(v || '')).replace(/\s+/g,''); if (kind === 'plc') return /^\d{3,5}$/.test(v); if (kind === 'm') return /^0?9\d{9}$/.test(v); return /^0?\d{7,11}$/.test(v); }
 function phBack(){ PH_PAGE = ''; PH_EDIT = null; render(); fadeStage(); $('desk').scrollTop = 0; }
 function phDel(r){ if (!window.confirm('شماره های «' + r.p + '» از دفترچه ی تلفن حذف شود؟')) return; PH_OV.del[r.id] = 1; phSave(); toast('حذف شد'); render(); }
+function phPosts(area){ var out = (POSTS[area] || []).slice(); return out; }
+function phSel(opts, val, ph){ var s = el('select','mi'); var o0 = document.createElement('option'); o0.value = ''; o0.textContent = ph; s.appendChild(o0); var list = opts.slice(); if (val && list.indexOf(val) < 0) list.unshift(val); list.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); }); s.value = val || ''; return s; }
+function phFind(A, P){ var na = phNorm(A), np = phNorm(P), all = phRows().filter(function(r){ return r.k === 's' && phNorm(r.p) === np; }); var ex = all.filter(function(r){ return phNorm(r.a) === na; })[0]; if (ex) return ex; return all.length === 1 ? all[0] : null; }
 function renderPhAdd(page){
   var row = PH_EDIT ? phRows().filter(function(r){ return r.id === PH_EDIT; })[0] : null, edit = !!row;
   var card = el('div','mcard'); page.appendChild(card);
@@ -2252,13 +2255,11 @@ function renderPhAdd(page){
   var F = {};
   function fld(key, label, node){ var w = el('div','mlf'), s = el('span'); s.textContent = label; w.appendChild(s); w.appendChild(node); g.appendChild(w); F[key] = node; return node; }
   function inp(val, dir){ var x = el('input','mi'); x.type = 'text'; x.value = val || ''; x.setAttribute('autocomplete','off'); if (dir) x.setAttribute('dir', dir); return x; }
-  var areas = [], seen = {}; phRows().forEach(function(r){ if (!seen[r.a]){ seen[r.a] = 1; areas.push(r.a); } });
-  var dl = document.createElement('datalist'); dl.id = 'phAreas'; areas.forEach(function(a){ var o = document.createElement('option'); o.value = a; dl.appendChild(o); }); card.appendChild(dl);
-  var dp = document.createElement('datalist'); dp.id = 'phPosts'; card.appendChild(dp);
-  var a = fld('a', 'ناحیه', inp(row ? row.a : '')); a.setAttribute('list','phAreas');
-  var p = fld('p', 'نام پست', inp(row ? row.p : '')); p.setAttribute('list','phPosts');
-  function posts(){ dp.innerHTML = ''; var na = phNorm(a.value); phRows().filter(function(r){ return phNorm(r.a) === na; }).forEach(function(r){ var o = document.createElement('option'); o.value = r.p; dp.appendChild(o); }); }
-  a.addEventListener('input', posts); posts();
+  /* area and post come from the same lists as the PLC form (AREAS / POSTS[area]) */
+  var a = fld('a', 'ناحیه', phSel(AREAS, row ? row.a : '', 'انتخاب ناحیه'));
+  var p = fld('p', 'نام پست', phSel(phPosts(a.value), row ? row.p : '', 'انتخاب نام پست'));
+  function posts(keep){ var cur = keep ? p.value : ''; p.innerHTML = ''; var o0 = document.createElement('option'); o0.value = ''; o0.textContent = a.value ? 'انتخاب نام پست' : 'ابتدا ناحیه را انتخاب کنید'; p.appendChild(o0); var list = phPosts(a.value); if (cur && list.indexOf(cur) < 0) list.unshift(cur); list.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; p.appendChild(o); }); p.value = cur; }
+  a.addEventListener('change', function(){ posts(false); }); posts(true);
   var kind = null, num = null, intr = null, wI = null;
   if (!edit){
     kind = el('select','mi'); ['plc','d','m'].forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = PH_KIND[k]; kind.appendChild(o); }); fld('k', 'نوع شماره', kind);
@@ -2275,13 +2276,13 @@ function renderPhAdd(page){
   function dupMsg(h, k, n){ return 'شماره ' + n + ' تکراری است؛ قبلاً به عنوان ' + PH_KIND[k] + ' برای «' + h.a + ' - ' + h.p + '» ثبت شده است.'; }
   sv.addEventListener('click', function(){
     err.textContent = ''; var A = a.value.trim(), P = p.value.trim();
-    if (!A || !P){ fail('لطفا ناحیه و نام پست را وارد کنید'); return; }
+    if (!A || !P){ fail('لطفا ناحیه و نام پست را از فهرست انتخاب کنید'); return; }
     if (!edit){
       var k = kind.value, n = faDigits(num.value.trim()).replace(/\s+/g,'');
       if (!n){ fail('لطفا شماره تلفن را وارد کنید'); return; }
       if (!phOk(k, n)){ fail('شماره ی ' + PH_KIND[k] + ' معتبر نیست'); return; }
       var h = phDup(k, n); if (h){ fail(dupMsg(h, k, n)); return; }
-      var ex = phRows().filter(function(r){ return r.k === 's' && phNorm(r.a) === phNorm(A) && phNorm(r.p) === phNorm(P); })[0], iv = faDigits(intr.value.trim());
+      var ex = phFind(A, P), iv = faDigits(intr.value.trim());
       if (ex){
         var o = {a:ex.a, p:ex.p, plc:ex.plc || '', d:ex.d || '', i:ex.i || '', m:ex.m || ''};
         if (k === 'plc') o.plc = o.plc ? o.plc + ' - ' + n : n; else if (k === 'd'){ o.d = o.d ? o.d + '\n' + n : n; if (iv) o.i = o.i ? o.i + ' - ' + iv : iv; } else o.m = o.m ? o.m + '\n' + n : n;
@@ -2469,6 +2470,7 @@ window.addEventListener('scroll', function(e){
   if (Math.abs(y - BB_LAST) > 8) BB_LAST = y;
 }, true);
 function markTab(){
+  (function(){ var ns = !state.search && !state.phone && (state.report || state.daily || ['daq','dcf','dcfl','dcfr','freq','frqadd','stn','stnadd'].indexOf(state.pg) >= 0); if (ns) document.body.setAttribute('data-ns','1'); else document.body.removeAttribute('data-ns'); })();
   var bb = $('btnBackup'); if (bb) bb.style.display = 'none'; if (!state.phone) PH_PAGE = ''; var pa = $('btnPhAdd'); if (pa) pa.style.display = (phAdm() && state.phone && !state.search && !state.pg) ? '' : 'none';
   var nav = $('tabs'); nav.innerHTML='';
   var adm = !!(session && session.admin), n3 = 0, none = !state.report && !state.search && !state.phone && !state.pg;
@@ -4048,8 +4050,14 @@ function restoreRecs(){
       if (addL){ LOGS.sort(function(a,b){ return a.tin - b.tin; }); saveLogs(); }
       var pbN = 0, pb = o.phonebook;   // phone book changes made by users (PLC numbers fixed / stations added)
       if (pb && typeof pb === 'object'){
-        Object.keys(pb.plc || {}).forEach(function(k){ if (/^[bn]\d+$/.test(k) && /^\d{4}$/.test(String(pb.plc[k])) && PH_OV.plc[k] !== pb.plc[k]){ PH_OV.plc[k] = String(pb.plc[k]); pbN++; } });
-        (Array.isArray(pb.add) ? pb.add : []).forEach(function(r, i){ if (!r || !r.p) return; var have = PH_OV.add.some(function(x){ return phNorm(x.p) === phNorm(r.p) && phNorm(x.a) === phNorm(r.a); }); if (!have){ var ni = PH_OV.add.length; PH_OV.add.push({a:String(r.a || '—'), p:String(r.p), plc:String(r.plc || '')}); if (pb.plc && pb.plc['n' + i] !== undefined) PH_OV.plc['n' + ni] = String(pb.plc['n' + i]); pbN++; } });
+        var nmap = {};
+        (Array.isArray(pb.add) ? pb.add : []).forEach(function(r, i){ if (!r || !r.p) return; var hi = -1; PH_OV.add.forEach(function(x, xi){ if (hi < 0 && phNorm(x.p) === phNorm(r.p) && phNorm(x.a) === phNorm(r.a)) hi = xi; });
+          if (hi < 0){ hi = PH_OV.add.length; PH_OV.add.push({a:String(r.a || '—'), p:String(r.p), plc:String(r.plc || ''), d:String(r.d || ''), i:String(r.i || ''), m:String(r.m || ''), k:'s'}); pbN++; }
+          nmap[i] = hi; });
+        var mapId = function(k){ var q = /^n(\d+)$/.exec(k); if (!q) return /^b\d+$/.test(k) ? k : ''; return nmap[+q[1]] !== undefined ? 'n' + nmap[+q[1]] : ''; };
+        Object.keys(pb.plc || {}).forEach(function(k){ var id = mapId(k); if (id && /^\d{4}$/.test(String(pb.plc[k])) && PH_OV.plc[id] !== String(pb.plc[k])){ PH_OV.plc[id] = String(pb.plc[k]); pbN++; } });
+        Object.keys(pb.ed || {}).forEach(function(k){ var id = mapId(k), e = pb.ed[k]; if (!id || !e || PH_OV.ed[id]) return; PH_OV.ed[id] = {a:String(e.a || ''), p:String(e.p || ''), plc:String(e.plc || ''), d:String(e.d || ''), i:String(e.i || ''), m:String(e.m || '')}; pbN++; });   // numbers added / edited in the phone book travel with the backup
+        Object.keys(pb.del || {}).forEach(function(k){ var id = mapId(k); if (id && !PH_OV.del[id]){ PH_OV.del[id] = 1; pbN++; } });
         if (pbN) phSave();
       }
       if (Array.isArray(o.stations)){ stnLoad(); var hs = {}; STN.recs.forEach(function(q){ hs[q.id] = 1; }); o.stations.forEach(function(q){ if (q && q.id && q.p && (q.u || q.c) && !hs[q.id]){ STN.recs.push(q); hs[q.id] = 1; } }); stnSave(); }
@@ -4762,7 +4770,7 @@ function stnPickMap(startC, done){
 }
 function renderStn(page, h, mode){
   stnLoad(); h.textContent = mode === 'add' ? 'افزودن لوکیشن ایستگاه' : 'لوکیشن ایستگاه ها';
-  var isAdm = can('stn_edit'), q = '', editId = null;
+  var isAdm = can('stn_edit'), q = '', editId = null, lastId = null;
   var fcard = el('div','mcard'); if (mode === 'add') page.appendChild(fcard);
   var form = el('div','mamform'); var fields = {};
   if (mode === 'add' && !isAdm){ var na = el('div','mhint'); na.textContent = 'افزودن لوکیشن فقط برای ادمین امکان پذیر است.'; fcard.appendChild(na); }
@@ -4793,26 +4801,25 @@ function renderStn(page, h, mode){
       if (fields.c.value.trim() && !r.c){ nt.textContent = 'مختصات نامعتبر است؛ مثال: 30.2454, 51.9949'; return; }
       if (r.u && !/^https?:\/\/\S+$/i.test(r.u)){ nt.textContent = 'لینک لوکیشن باید با https:// شروع شود'; return; }
       if (!r.c && !r.u){ nt.textContent = 'مختصات یا لینک لوکیشن را وارد کنید'; return; }
-      if (editId){ STN.recs.forEach(function(x){ if (x.id === editId){ x.a = r.a; x.p = r.p; x.v = r.v; x.c = r.c; x.u = r.u; } }); } else { r.id = 's' + Date.now() + Math.floor(Math.random() * 1000); STN.recs.push(r); }
-      var wasEdit = !!editId; stnSave(); nt.textContent = wasEdit ? 'تغییرات ذخیره شد' : 'ایستگاه ثبت شد'; editId = null; okB.textContent = '✅ ثبت ایستگاه'; loadF(null);
+      if (editId){ STN.recs.forEach(function(x){ if (x.id === editId){ x.a = r.a; x.p = r.p; x.v = r.v; x.c = r.c; x.u = r.u; } }); } else { r.id = 's' + Date.now() + Math.floor(Math.random() * 1000); STN.recs.push(r); lastId = r.id; }
+      var wasEdit = !!editId; stnSave(); nt.textContent = wasEdit ? 'تغییرات ذخیره شد' : 'ایستگاه ثبت شد'; editId = null; okB.textContent = '✅ ثبت ایستگاه'; loadF(null); drawList();
       if (wasEdit){ toast('تغییرات ذخیره شد'); state.pg = 'stn'; render(); fadeStage(); $('desk').scrollTop = 0; }
     });
     if (STN_EDIT){ var er = STN.recs.filter(function(x){ return x.id === STN_EDIT; })[0]; STN_EDIT = null; if (er){ editId = er.id; loadF(er); okB.textContent = '💾 ذخیره ی تغییرات'; nt.textContent = 'در حال ویرایش؛ پس از اصلاح، دکمه ی ذخیره را بزنید'; } }
     var bk0 = el('button','btn sec'); bk0.type = 'button'; bk0.textContent = '‹ لیست ایستگاه ها'; bk0.style.cssText = 'display:block;margin:10px auto 0'; fcard.appendChild(bk0); bk0.addEventListener('click', function(){ goStn('stn'); });
   }
-  if (mode !== 'list') return;
   var lcard = el('div','mcard'); page.appendChild(lcard);
-  var lt = el('div','mamsub'); lt.textContent = 'فهرست ایستگاه ها'; lcard.appendChild(lt);
+  var lt = el('div','mamsub'); lt.textContent = mode === 'add' ? 'ایستگاه ثبت شده' : 'فهرست ایستگاه ها'; lcard.appendChild(lt);
   var sb = el('input','mi'); sb.placeholder = 'جستجوی نام پست یا ناحیه'; sb.setAttribute('autocomplete','off'); sb.style.maxWidth = '420px'; sb.style.margin = '0 auto'; lcard.appendChild(sb);
   var cnt = el('div','mhint'); cnt.style.textAlign = 'center'; cnt.style.margin = '8px 0'; lcard.appendChild(cnt);
   var lbox = el('div','mamlist'); lcard.appendChild(lbox);
   var back = el('button','btn sec'); back.type = 'button'; back.textContent = '‹ بازگشت به Report'; back.style.margin = '0 auto'; lcard.appendChild(back);
   back.addEventListener('click', function(){ state.pg = ''; state.report = true; state.search = false; state.phone = false; render(); fadeStage(); $('desk').scrollTop = 0; });
-  sb.addEventListener('input', function(){ q = sb.value.trim(); drawList(); });
+  sb.addEventListener('input', function(){ q = sb.value.trim(); drawList(); }); if (mode === 'add') sb.style.display = 'none';
   function drawList(){
     lbox.innerHTML = '';
-    var list = STN.recs.filter(function(r){ return !q || (r.p + ' ' + r.a).indexOf(q) >= 0; });
-    cnt.textContent = list.length ? (list.length + ' ایستگاه') : (STN.recs.length ? 'موردی یافت نشد' : 'هنوز ایستگاهی ثبت نشده است');
+    var list = STN.recs.filter(function(r){ return mode === 'add' ? (!!lastId && r.id === lastId) : (!q || (r.p + ' ' + r.a).indexOf(q) >= 0); });
+    cnt.textContent = mode === 'add' ? (list.length ? '' : 'ایستگاهی که ثبت کنید، همین جا نمایش داده می شود') : (list.length ? (list.length + ' ایستگاه') : (STN.recs.length ? 'موردی یافت نشد' : 'هنوز ایستگاهی ثبت نشده است'));
     if (!list.length) return;
     var wrap = el('div','mscroll'), tb = el('table','mrt mamtb'), thd = document.createElement('thead'), htr = document.createElement('tr');
     ['ردیف','ناحیه','نام پست','ولتاژ','عملیات'].forEach(function(t){ var th = document.createElement('th'); th.textContent = t; htr.appendChild(th); }); thd.appendChild(htr); tb.appendChild(thd);
@@ -5307,9 +5314,21 @@ function renderDcf(page, h){
   bL.addEventListener('click', function(){ goPg('dcfl'); });
   bA.addEventListener('click', function(){
     var e = check(); if (e){ say(e); toast(e); return; }
-    var rec = dcfCommit(DCF), m = 'اطلاعات ایستگاه ' + rec.station + ' در بایگانی ثبت شد و فرم پاک شد.';
-    DCF = dcfBlank(); drawTop(); drawBlocks(); say(m, true); toast(m);
-    var d = $('desk'); if (d) d.scrollTop = 0;
+    var rec = dcfCommit(DCF), stn = rec.station, m = 'اطلاعات ایستگاه ' + stn + ' در بایگانی ثبت شد.';
+    DCF = dcfClone(rec);   /* kept as the saved record: pressing archive again overwrites it, never duplicates it */
+    toast(m);
+    openModal('<h2>دستگاه PLC دیگر</h2><div style="font-size:16px;line-height:1.9;margin:6px 0 14px">آیا می خواهید اطلاعات دستگاه PLC دیگری را برای ایستگاه ' + stn.replace(/&/g,'&amp;').replace(/</g,'&lt;') + ' ثبت کنید؟</div><div style="display:flex;gap:8px"><button class="btn pri" id="dqYes" style="flex:1;justify-content:center">بله</button><button class="btn sec" id="dqNo" style="flex:1;justify-content:center">خیر</button></div>');
+    var tt = $('toast'), mb = $('modal').getBoundingClientRect(); tt.classList.add('tup'); tt.style.setProperty('--tt', Math.max(8, Math.round(mb.top - tt.offsetHeight - 12)) + 'px');
+    $('dqYes').onclick = function(){
+      closeModal();
+      var nd = dcfDev(); nd.line = dcfFreeLine(DCF, DCF.station, DCF.devs.length); DCF.devs.push(nd);
+      drawTop(); drawBlocks(); say('اطلاعات این دستگاه ثبت شد؛ اطلاعات دستگاه بعدی را در فرم زیر وارد کنید.', true);
+      var bl = blocks.lastChild; if (bl && bl.scrollIntoView) bl.scrollIntoView({block: 'start', behavior: 'smooth'});
+    };
+    $('dqNo').onclick = function(){
+      closeModal(); DCF = dcfBlank(); drawTop(); drawBlocks(); say(m + ' فرم پاک شد.', true);
+      var d = $('desk'); if (d) d.scrollTop = 0;
+    };
   });
   bX.addEventListener('click', function(){
     var e = check(); if (e){ say(e); toast(e); return; }
@@ -5716,6 +5735,9 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.113', d:'2.2.4', items:[{adm:'افزودن لوکیشن ایستگاه: زیر فرم فقط ایستگاهی که همان لحظه ثبت می شود نمایش داده می شود. ثبت برداشت اطلاعات: بعد از «ثبت در بایگانی» پرسیده می شود آیا اطلاعات دستگاه PLC دیگری برای همان ایستگاه ثبت شود؛ «بله» یک فرم دستگاه جدید زیر فرم باز می کند و «خیر» فرم پاک جدید نشان می دهد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.112', d:'2.2.3', items:[{adm:'افزودن لوکیشن ایستگاه: ایستگاه های ثبت شده زیر فرم نمایش داده می شود (تازه ترین اول). دکمه ی «سرویس جدید» در هدر صفحه های Report، ثبت و بایگانی برداشت اطلاعات، فرکانس ایستگاه ها، ثبت فرکانس، لوکیشن ایستگاه ها و افزودن لوکیشن هم نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.111', d:'2.2.2', items:[{adm:'افزودن شماره تلفن: ناحیه و نام پست منوی کشویی هستند و فهرست آن ها از فرم PLC گرفته می شود؛ شماره های افزوده، ویرایش و حذف شده ی دفترچه ی تلفن در فایل پشتیبان ذخیره و هنگام بازیابی برگردانده می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.110', d:'2.2.1', items:[{adm:'دفترچه ی تلفن (Station Telephone) و افزودن، ویرایش و حذف شماره تلفن فقط برای ادمین است؛ این گزینه ها از مدیریت دسترسی ها برداشته شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.109', d:'2.2.0', items:[{adm:'Report: متن تعداد سرویس های ماه وسط چین و بزرگ تر، حذف جمله ی ردیف های هم رنگ، کم شدن فاصله ها، دکمه های بالای صفحه وسط چین؛ گزارش ایستگاه های ثبت شده در بایگانی داخل خود برنامه باز می شود؛ دفترچه ی تلفن: دکمه ی افزودن شماره تلفن در هدر (تلفن PLC / مستقیم / همراه با بررسی تکراری بودن) و ویرایش و حذف در ستون آخر جدول (در مدیریت دسترسی ها: افزودن و ویرایش/حذف).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.108', d:'2.1.9', items:[{adm:'پیام «در بایگانی ثبت شد» دقیقاً بالای پنجره ی کوچک سوال (رفتن به فرم SELTA / LMU ...) و چسبیده به آن نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
