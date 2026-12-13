@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.123">
-<meta name="app-display-version" content="2.2.14">
+<meta name="app-version" content="1.9.124">
+<meta name="app-display-version" content="2.2.15">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.14</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.15</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1098,7 +1098,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
       <div class="umenu srbox"><button id="srBtn" title="Search" aria-label="Search" style="display:none">🔍</button></div>
       <button class="btn ghost" id="btnBackup" style="display:none">🗄 پشتیبان‌گیری</button><button class="btn ghost" id="btnSaveAll">💾 ذخیره فرم‌های تکمیل‌شده</button><button class="btn ghost" id="btnMenu" aria-label="منو" title="منو">☰ منو</button><button class="btn ghost" id="btnPhAdd" style="display:none">☎ افزودن شماره تلفن</button><button class="btn ghost" id="btnClear">سرویس جدید</button>
       <div class="umenu"><button id="umBtn">👤 <span id="umName"></span> ▾</button>
-        <div class="drop" id="umDrop"><button id="miPw">تغییر رمز عبور من</button><button id="miSup">تغییر نام مهندس ناظر</button><button id="miPerms" style="display:none">مدیریت دسترسی‌ها</button><button id="miAdmin" style="display:none">مدیریت کاربران</button><button id="miLog" style="display:none">ثبت ورود و خروج کاربران</button><button id="miRecs" style="display:none">رکوردهای ثبت شده توسط کاربران</button><button id="miHist">سابقه ی بروزرسانی ها</button><hr><button id="miOut">خروج از حساب</button></div></div>
+        <div class="drop" id="umDrop"><button id="miPw">تغییر رمز عبور من</button><button id="miSup">تغییر نام مهندس ناظر</button><button id="miPerms" style="display:none">مدیریت دسترسی‌ها</button><button id="miAdmin" style="display:none">مدیریت کاربران</button><button id="miLog" style="display:none">ثبت ورود و خروج کاربران</button><button id="miRecs" style="display:none">رکوردهای ثبت شده توسط کاربران</button><button id="miRest" style="display:none">سابقه بازیابی ها</button><button id="miHist">سابقه ی بروزرسانی ها</button><hr><button id="miOut">خروج از حساب</button></div></div>
     </div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.14</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.15</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1351,7 +1351,7 @@ function render(){
   if (chg){ var up = function(){ try { window.scrollTo({top: 0, left: 0, behavior: 'instant'}); } catch(e){ window.scrollTo(0, 0); } if (document.scrollingElement) document.scrollingElement.scrollTop = 0; }; up(); requestAnimationFrame(up); setTimeout(up, 120); }   // every page opens from its top
 }
 function phAdm(){ return !!(session && session.admin); }   // the whole phone book (tab, add, edit, delete) is for the admin only
-function render0(){ if (state.phone && !phAdm()){ state.phone = false; PH_PAGE = ''; } if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view')) || ((state.pg === 'freq' && !can('frq_view')) || (state.pg === 'frqadd' && !(can('frq_add') || (FRQ_EDIT && can('frq_edit')))) || (state.pg === 'urec' && !can('urec_view')))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'frqadd' || state.pg === 'urec' || state.pg === 'daq' || state.pg === 'dcf' || state.pg === 'dcfl' || state.pg === 'dcfr'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !phAdm()) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
+function render0(){ if (state.phone && !phAdm()){ state.phone = false; PH_PAGE = ''; } if ((state.pg === 'map' && !can('map_view')) || (state.pg === 'tps' && !can('tps_view')) || ((state.pg === 'mam' || state.pg === 'mamadd') && !can('mam_view')) || ((state.pg === 'stn' || state.pg === 'stnadd') && !can('stn_view')) || (state.pg === 'daq' && !can('daq_view')) || ((state.pg === 'freq' && !can('frq_view')) || (state.pg === 'frqadd' && !(can('frq_add') || (FRQ_EDIT && can('frq_edit')))) || (state.pg === 'urec' && !can('urec_view')) || (state.pg === 'rest' && !can('rest_view')))) state.pg = ''; if (state.pg){ state.report = (state.pg === 'mam' || state.pg === 'mamadd' || state.pg === 'freq' || state.pg === 'frqadd' || state.pg === 'urec' || state.pg === 'rest' || state.pg === 'daq' || state.pg === 'dcf' || state.pg === 'dcfl' || state.pg === 'dcfr'); state.search = false; state.phone = false; state.daily = false; renderPg(); return; } if (state.daily && (state.report || state.search || state.phone || !can('daily_view'))) state.daily = false; if (state.daily && !state.phone){ renderDaily(); return; } if (!state.phone) document.body.removeAttribute('data-phone'); if (state.phone && !phAdm()) state.phone = false; if (state.phone){ state.report = false; state.search = false; renderPhone(); return; } if (state.report && !can('rep_view')) state.report = false; if (state.search && !can('sea_view')) state.search = false; if (state.search){ renderSearch(); return; } if (state.report){ renderReport(); return; } document.body.removeAttribute('data-report'); renderModern(); }
 function renderClassic(o){
   o = o || {};
   var sh = o.sh || SHEETS[state.active], vals = o.vals || state.vals[sh.key], rtl = !!sh.rtl;
@@ -4081,7 +4081,7 @@ function restoreRecs(){
       var fbN = 0; if (Array.isArray(o.freqbank)){ var fcur = frqLoad(), fh = {}; fcur.forEach(function(x){ fh[x.id] = 1; }); o.freqbank.forEach(function(q){ if (q && q.id && q.post && !fh[q.id]){ fcur.push(q); fh[q.id] = 1; fbN++; } }); if (fbN) frqSave(fcur); }
       if (Array.isArray(o.freqhide)) o.freqhide.forEach(function(id){ frqHideAdd(String(id)); });   // frequencies registered by hand in the Frequency Bank travel with the backup
       var mmN = 0; if (Array.isArray(o.missions)){ mamLoad(); var hm = {}; MAM.recs.forEach(function(q){ hm[q.id] = 1; }); o.missions.forEach(function(q){ if (q && q.id && q.p && !hm[q.id]){ MAM.recs.push(q); hm[q.id] = 1; mmN++; } }); if (mmN) mamSave(); }
-      saveRecs(); renderReport(); toast(add + ' رکورد جدید' + (mmN ? ' و ' + mmN + ' مأموریت' : '') + (fbN ? ' و ' + fbN + ' فرکانس بانک فرکانس' : '') + (dcN ? ' و ' + dcN + ' برداشت اطلاعات ایستگاه' : '') + (addL ? ' و ' + addL + ' ورود و خروج' : '') + (pbN ? ' و ' + pbN + ' تغییر دفترچه تلفن' : '') + ' بازیابی شد');
+      saveRecs(); renderReport(); var rmsg = (add + ' رکورد جدید' + (mmN ? ' و ' + mmN + ' مأموریت' : '') + (fbN ? ' و ' + fbN + ' فرکانس بانک فرکانس' : '') + (dcN ? ' و ' + dcN + ' برداشت اطلاعات ایستگاه' : '') + (addL ? ' و ' + addL + ' ورود و خروج' : '') + (pbN ? ' و ' + pbN + ' تغییر دفترچه تلفن' : '') + ' بازیابی شد'); toast(rmsg); rmsgAdd({ts: rts, file: file.name, msg: rmsg, u: byU});
     } catch(e){ toast('فایل پشتیبان معتبر نیست'); } };
     fr.readAsText(file); };
   f.click();
@@ -4157,7 +4157,7 @@ var USER_KEY = 'plc_users_v1', SESS_KEY = 'plc_session_v1';
 var PERM_KEY = 'plc_perms_v1', PERMS = {};
 try { PERMS = JSON.parse(localStorage.getItem(PERM_KEY) || '{}') || {}; } catch(e){ PERMS = {}; }
 function savePerms(){ try { localStorage.setItem(PERM_KEY, JSON.stringify(PERMS)); } catch(e){} }
-var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده'],['dcf_office_xls','بایگانی برداشت اطلاعات: Excel کل اداره']];
+var CAPS = [['rep_view','Report: مشاهده تب'],['rep_export','Report: خروجی Excel'],['rep_backup','Report: پشتیبان‌گیری JSON'],['rep_restore','Report: بازیابی از پشتیبان'],['rep_open','Report: مشاهده و اصلاح رکوردهای خود'],['rep_delete','Report: حذف رکوردهای خود'],['sea_view','Search: مشاهده تب'],['sea_open','Search: باز کردن رکورد'],['map_view','PLC Map: مشاهده تب'],['tps_view','TPS Wireing: مشاهده تب'],['daily_view','Report: تست شیت روزانه'],['daq_view','Report: گزارش برداشت اطلاعات'],['mam_view','Report: مأموریت‌ها'],['stn_view','Station Location: مشاهده تب'],['stn_edit','Station Location: افزودن، ویرایش و حذف لوکیشن'],['frq_view','Station Frequency Bank: فرکانس ایستگاه ها'],['frq_add','Station Frequency Bank: ثبت فرکانس ایستگاه'],['frq_edit','Station Frequency Bank: ویرایش و حذف فرکانس ها'],['urec_view','پروفایل: رکوردهای ثبت شده توسط کاربران'],['rest_view','پروفایل: سابقه بازیابی ها'],['log_view','پروفایل: ثبت ورود و خروج کاربران'],['dcf_xls','بایگانی برداشت اطلاعات: ذخیره ی Excel (بازه ی زمانی)'],['dcf_rep','بایگانی برداشت اطلاعات: گزارش ایستگاه های ثبت شده'],['dcf_office_xls','بایگانی برداشت اطلاعات: Excel کل اداره']];
 var DEFON = ['rep_view','rep_open','rep_delete'];   // ticked by default for every user (the admin can untick them)
 function permOn(u, cap){ var v = (PERMS[u] || {})[cap]; return v === undefined ? DEFON.indexOf(cap) >= 0 : !!v; }
 function can(cap){ return !!(session && (session.admin || permOn(session.u, cap))); }
@@ -4229,7 +4229,7 @@ function showWelcome(name){
 }
 function refreshHeader(){
   $('umName').textContent = session ? (session.admin ? session.name : (function(n){ var w = String(n || '').trim().split(/\s+/); return w.length > 1 ? w.slice(1).join(' ') : w[0]; })(session.name)) : '';
-  $('miAdmin').style.display = (session && session.admin) ? 'block' : 'none'; $('miLog').style.display = can('log_view') ? 'block' : 'none'; $('miRecs').style.display = can('urec_view') ? 'block' : 'none';
+  $('miAdmin').style.display = (session && session.admin) ? 'block' : 'none'; $('miLog').style.display = can('log_view') ? 'block' : 'none'; $('miRecs').style.display = can('urec_view') ? 'block' : 'none'; $('miRest').style.display = can('rest_view') ? 'block' : 'none';
   $('miPerms').style.display = (session && session.admin) ? 'block' : 'none';
   $('hdrMeta').textContent = '\u200F - تاریخ: ' + (info.date || '—');
 }
@@ -4354,6 +4354,20 @@ function recsHtml(selUser){   // admin: which records were entered by which user
     h += '</tbody></table></div>'; }
   return h;
 }
+var RMSG_KEY = 'plc_restmsg_v1';   // every restore of a backup file keeps the message that was shown (admin: «سابقه بازیابی ها»)
+function rmsgLoad(){ try { var a = JSON.parse(localStorage.getItem(RMSG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+function rmsgAdd(e){ var a = rmsgLoad(); a.push(e); if (a.length > 300) a = a.slice(-300); try { localStorage.setItem(RMSG_KEY, JSON.stringify(a)); } catch(e2){} }
+function renderRest(page, hd){
+  hd.textContent = 'سابقه بازیابی ها'; var card = el('div','mcard'); page.appendChild(card);
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var lg = rmsgLoad().slice().reverse();
+  var h = '<div style="font-size:15px;color:#6b7a8c">پیام هر بار بازیابی فایل پشتیبان (همان پیامی که بعد از بازیابی نمایش داده شد). تعداد: ' + lg.length + '</div>';
+  if (!lg.length) h += '<div class="msg" style="display:block">هنوز فایل پشتیبانی بازیابی نشده است. از این به بعد پیام هر بازیابی اینجا نگه داشته می شود.</div>';
+  else { h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt" style="min-width:560px"><thead><tr><th>#</th><th>تاریخ</th><th>ساعت</th><th>نام فایل پشتیبان</th><th>نتیجه ی بازیابی</th><th>رکورد به تفکیک کاربر</th></tr></thead><tbody>';
+    lg.forEach(function(l, i){ var a = logFmt(l.ts); h += '<tr><td>' + (lg.length - i) + '</td><td dir="ltr">' + a[0] + '</td><td dir="ltr">' + a[1] + '</td><td dir="ltr" style="font-size:12px">' + esc(l.file || '—') + '</td><td style="text-align:right;font-weight:700">' + esc(l.msg || '—') + '</td><td style="text-align:right;font-size:13px">' + (Object.keys(l.u || {}).map(function(n){ return esc(n) + ': ' + l.u[n]; }).join('<br>') || '—') + '</td></tr>'; });
+    h += '</tbody></table></div>'; }
+  card.innerHTML = h;
+}
 var UREC_SEL = '';
 function renderUrec(page, hd){
   hd.textContent = 'رکوردهای ثبت شده توسط کاربران'; var card = el('div','mcard'); page.appendChild(card);
@@ -4361,6 +4375,7 @@ function renderUrec(page, hd){
   draw();
 }
 $('miRecs').addEventListener('click', function(){ UREC_SEL = ''; goPg('urec'); });
+$('miRest').addEventListener('click', function(){ goPg('rest'); });
 $('miLog').addEventListener('click', function(){ showLogins(''); });
 $('miHist').addEventListener('click', function(){ if (window.__showHistory) window.__showHistory(); });
 $('miOut').addEventListener('click', function(){
@@ -5697,6 +5712,7 @@ function renderPg(){
   if (state.pg === 'freq'){ renderFreqPg(page, h); return; }
   if (state.pg === 'frqadd'){ renderFrqAdd(page, h); return; }
   if (state.pg === 'urec'){ renderUrec(page, h); return; }
+  if (state.pg === 'rest'){ renderRest(page, h); return; }
   if (state.pg === 'daq'){ renderDaqPg(page, h); return; }
   if (state.pg === 'dcf'){ renderDcf(page, h); return; }
   if (state.pg === 'dcfl'){ renderDcfl(page, h); return; }
@@ -5764,6 +5780,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.124', d:'2.2.15', items:[{adm:'منوی پروفایل (ادمین): گزینه ی «سابقه بازیابی ها». پیام هر بار بازیابی فایل پشتیبان (مثلا ۵ رکورد جدید و … بازیابی شد) با تاریخ، ساعت و نام فایل نگه داشته می شود و در این صفحه دوباره دیده می شود. دسترسی: مدیریت دسترسی ها (rest_view).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.123', d:'2.2.14', items:[{adm:'فرم برداشت اطلاعات: شماره سریال UCC Interface Card (برند SELTA) در بررسی تکراری بودن شماره سریال ها حساب نمی شود؛ همان شماره برای چند ایستگاه یا چند دستگاه بدون خطا ثبت می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.122', d:'2.2.13', items:[{adm:'فرم برداشت اطلاعات: ثبت دوباره ی همان ایستگاه و همان شماره خط بعد از چند روز خطا نمی دهد؛ اگر شماره سریال ها با قبلی فرق داشته باشد، جدول جدید در شیت همان ایستگاه زیر جدول قبلی اضافه می شود (فقط اگر همه ی سریال ها دقیقا همان قبلی باشد هشدار می دهد). با تیک TPS Terminal برای برند SELTA مدل پیش فرض TPS-NU است. فیلد کارت های UB و E1 غیرفعال است و با چک باکس کنار عنوانشان فعال می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.121', d:'2.2.12', items:[{adm:'صفحه ی تایید تاریخ: کلمه ی «تاریخ» بالای کادر حذف شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
