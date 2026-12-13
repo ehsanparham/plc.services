@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.124">
-<meta name="app-display-version" content="2.2.15">
+<meta name="app-version" content="1.9.125">
+<meta name="app-display-version" content="2.2.16">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.15</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.16</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.15</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.16</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4057,8 +4057,8 @@ function restoreRecs(){
   f.onchange = function(){ var file = f.files && f.files[0]; if (!file) return; var fr = new FileReader();
     fr.onload = function(){ try {
       var o = JSON.parse(fr.result), arr = o && o.recs; if (!Array.isArray(arr)) throw 0;
-      var have = {}; RECS.forEach(function(r){ have[r.id] = 1; }); var add = 0, rts = Date.now(), byU = {};
-      arr.forEach(function(r){ if (r && r.id && r.form && r.vals && !have[r.id]){ r.dk = dkey(r.date); r.rts = rts; RECS.push(r); have[r.id] = 1; add++; var un = String(r.user || r.uid || '—'); byU[un] = (byU[un] || 0) + 1; } });
+      var have = {}; RECS.forEach(function(r){ have[r.id] = 1; }); var add = 0, rts = Date.now(), byU = {}, byF = {}, bfOf = function(n){ return byF[n] || (byF[n] = {plc: 0, dcf: 0}); };
+      arr.forEach(function(r){ if (r && r.id && r.form && r.vals && !have[r.id]){ r.dk = dkey(r.date); r.rts = rts; RECS.push(r); have[r.id] = 1; add++; var un = String(r.user || r.uid || '—'); byU[un] = (byU[un] || 0) + 1; if (r.form === 'plc') bfOf(un).plc++; } });
       if (add) rlogAdd({ts: rts, file: file.name, n: add, u: byU});
       var haveL = {}, addL = 0; LOGS.forEach(function(l){ haveL[l.id] = 1; });
       (Array.isArray(o.logins) ? o.logins : []).forEach(function(l){ if (l && l.id && l.uid && l.tin && !haveL[l.id]){ LOGS.push({id:l.id, uid:l.uid, name:l.name || l.uid, tin:+l.tin, tout:+l.tout || 0, seen:+l.seen || +l.tin}); haveL[l.id] = 1; addL++; } });
@@ -4077,11 +4077,11 @@ function restoreRecs(){
       }
       if (Array.isArray(o.stations)){ stnLoad(); var hs = {}; STN.recs.forEach(function(q){ hs[q.id] = 1; }); o.stations.forEach(function(q){ if (q && q.id && q.p && (q.u || q.c) && !hs[q.id]){ STN.recs.push(q); hs[q.id] = 1; } }); stnSave(); }
       if (o.linex && typeof o.linex === 'object'){ Object.keys(o.linex).forEach(function(k){ (o.linex[k] || []).forEach(function(n){ var a = LINEX[k] || (LINEX[k] = []); if (/^\d{2,5}$/.test(String(n)) && a.indexOf(String(n)) < 0) a.push(String(n)); }); }); linexSave(); }
-      var dcN = 0; if (Array.isArray(o.dcf)){ var dcur = dcfLoad(), dh = {}; dcur.forEach(function(x, i){ dh[x.id] = i; }); o.dcf.forEach(function(q){ if (!q || !q.id || !q.office || !q.station) return; q = dcfFix(q); if (dh[q.id] === undefined){ dcur.push(q); dh[q.id] = dcur.length - 1; dcN++; } else if (dkey(q.date) > dkey(dcur[dh[q.id]].date)){ dcur[dh[q.id]] = q; dcN++; } }); if (dcN) dcfSave(dcur); }
+      var dcN = 0; if (Array.isArray(o.dcf)){ var dcur = dcfLoad(), dh = {}; dcur.forEach(function(x, i){ dh[x.id] = i; }); o.dcf.forEach(function(q){ if (!q || !q.id || !q.office || !q.station) return; q = dcfFix(q); if (dh[q.id] === undefined){ dcur.push(q); dh[q.id] = dcur.length - 1; dcN++; bfOf(String(q.user || '—')).dcf += (q.devs || []).length; } else if (dkey(q.date) > dkey(dcur[dh[q.id]].date)){ dcur[dh[q.id]] = q; dcN++; bfOf(String(q.user || '—')).dcf += (q.devs || []).length; } }); if (dcN) dcfSave(dcur); }
       var fbN = 0; if (Array.isArray(o.freqbank)){ var fcur = frqLoad(), fh = {}; fcur.forEach(function(x){ fh[x.id] = 1; }); o.freqbank.forEach(function(q){ if (q && q.id && q.post && !fh[q.id]){ fcur.push(q); fh[q.id] = 1; fbN++; } }); if (fbN) frqSave(fcur); }
       if (Array.isArray(o.freqhide)) o.freqhide.forEach(function(id){ frqHideAdd(String(id)); });   // frequencies registered by hand in the Frequency Bank travel with the backup
       var mmN = 0; if (Array.isArray(o.missions)){ mamLoad(); var hm = {}; MAM.recs.forEach(function(q){ hm[q.id] = 1; }); o.missions.forEach(function(q){ if (q && q.id && q.p && !hm[q.id]){ MAM.recs.push(q); hm[q.id] = 1; mmN++; } }); if (mmN) mamSave(); }
-      saveRecs(); renderReport(); var rmsg = (add + ' رکورد جدید' + (mmN ? ' و ' + mmN + ' مأموریت' : '') + (fbN ? ' و ' + fbN + ' فرکانس بانک فرکانس' : '') + (dcN ? ' و ' + dcN + ' برداشت اطلاعات ایستگاه' : '') + (addL ? ' و ' + addL + ' ورود و خروج' : '') + (pbN ? ' و ' + pbN + ' تغییر دفترچه تلفن' : '') + ' بازیابی شد'); toast(rmsg); rmsgAdd({ts: rts, file: file.name, msg: rmsg, u: byU});
+      saveRecs(); renderReport(); var rmsg = (add + ' رکورد جدید' + (mmN ? ' و ' + mmN + ' مأموریت' : '') + (fbN ? ' و ' + fbN + ' فرکانس بانک فرکانس' : '') + (dcN ? ' و ' + dcN + ' برداشت اطلاعات ایستگاه' : '') + (addL ? ' و ' + addL + ' ورود و خروج' : '') + (pbN ? ' و ' + pbN + ' تغییر دفترچه تلفن' : '') + ' بازیابی شد'); toast(rmsg); if (add + mmN + fbN + dcN + addL + pbN > 0) rmsgAdd({ts: rts, file: file.name, msg: rmsg, f: byF});   /* a restore that added nothing is not kept in «سابقه بازیابی ها» */
     } catch(e){ toast('فایل پشتیبان معتبر نیست'); } };
     fr.readAsText(file); };
   f.click();
@@ -4360,11 +4360,11 @@ function rmsgAdd(e){ var a = rmsgLoad(); a.push(e); if (a.length > 300) a = a.sl
 function renderRest(page, hd){
   hd.textContent = 'سابقه بازیابی ها'; var card = el('div','mcard'); page.appendChild(card);
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  var lg = rmsgLoad().slice().reverse();
+  var lg = rmsgLoad().filter(function(l){ return !/^0 رکورد جدید بازیابی شد$/.test(String(l.msg || '')); }).slice().reverse();   /* old «0 رکورد» entries are hidden */
   var h = '<div style="font-size:15px;color:#6b7a8c">پیام هر بار بازیابی فایل پشتیبان (همان پیامی که بعد از بازیابی نمایش داده شد). تعداد: ' + lg.length + '</div>';
   if (!lg.length) h += '<div class="msg" style="display:block">هنوز فایل پشتیبانی بازیابی نشده است. از این به بعد پیام هر بازیابی اینجا نگه داشته می شود.</div>';
-  else { h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt" style="min-width:560px"><thead><tr><th>#</th><th>تاریخ</th><th>ساعت</th><th>نام فایل پشتیبان</th><th>نتیجه ی بازیابی</th><th>رکورد به تفکیک کاربر</th></tr></thead><tbody>';
-    lg.forEach(function(l, i){ var a = logFmt(l.ts); h += '<tr><td>' + (lg.length - i) + '</td><td dir="ltr">' + a[0] + '</td><td dir="ltr">' + a[1] + '</td><td dir="ltr" style="font-size:12px">' + esc(l.file || '—') + '</td><td style="text-align:right;font-weight:700">' + esc(l.msg || '—') + '</td><td style="text-align:right;font-size:13px">' + (Object.keys(l.u || {}).map(function(n){ return esc(n) + ': ' + l.u[n]; }).join('<br>') || '—') + '</td></tr>'; });
+  else { h += '<div style="overflow:auto;margin:10px 0;border:1px solid rgba(18,50,110,.2);border-radius:10px"><table class="mrt" style="min-width:560px"><thead><tr><th>#</th><th>تاریخ</th><th>ساعت</th><th>نام فایل پشتیبان</th><th>نتیجه ی بازیابی</th><th>تفکیک هر کاربر (فرم PLC / فرم برداشت اطلاعات)</th></tr></thead><tbody>';
+    lg.forEach(function(l, i){ var a = logFmt(l.ts); h += '<tr><td>' + (lg.length - i) + '</td><td dir="ltr">' + a[0] + '</td><td dir="ltr">' + a[1] + '</td><td dir="ltr" style="font-size:12px">' + esc(l.file || '—') + '</td><td style="text-align:right;font-weight:700">' + esc(l.msg || '—') + '</td><td style="text-align:right;font-size:13px">' + (Object.keys(l.f || {}).map(function(n){ return '<b>' + esc(n) + '</b>: PLC ' + l.f[n].plc + ' | برداشت اطلاعات ' + l.f[n].dcf; }).join('<br>') || '—') + '</td></tr>'; });
     h += '</tbody></table></div>'; }
   card.innerHTML = h;
 }
@@ -5780,6 +5780,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.125', d:'2.2.16', items:[{adm:'سابقه بازیابی ها: بازیابی ای که چیزی اضافه نکرده (0 رکورد) ثبت نمی شود؛ برای هر کاربر تعداد فرم های PLC و فرم های برداشت اطلاعاتی که از فایل پشتیبان وارد سیستم شده در جدول نوشته می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.124', d:'2.2.15', items:[{adm:'منوی پروفایل (ادمین): گزینه ی «سابقه بازیابی ها». پیام هر بار بازیابی فایل پشتیبان (مثلا ۵ رکورد جدید و … بازیابی شد) با تاریخ، ساعت و نام فایل نگه داشته می شود و در این صفحه دوباره دیده می شود. دسترسی: مدیریت دسترسی ها (rest_view).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.123', d:'2.2.14', items:[{adm:'فرم برداشت اطلاعات: شماره سریال UCC Interface Card (برند SELTA) در بررسی تکراری بودن شماره سریال ها حساب نمی شود؛ همان شماره برای چند ایستگاه یا چند دستگاه بدون خطا ثبت می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.122', d:'2.2.13', items:[{adm:'فرم برداشت اطلاعات: ثبت دوباره ی همان ایستگاه و همان شماره خط بعد از چند روز خطا نمی دهد؛ اگر شماره سریال ها با قبلی فرق داشته باشد، جدول جدید در شیت همان ایستگاه زیر جدول قبلی اضافه می شود (فقط اگر همه ی سریال ها دقیقا همان قبلی باشد هشدار می دهد). با تیک TPS Terminal برای برند SELTA مدل پیش فرض TPS-NU است. فیلد کارت های UB و E1 غیرفعال است و با چک باکس کنار عنوانشان فعال می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
