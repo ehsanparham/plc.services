@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.125">
-<meta name="app-display-version" content="2.2.16">
+<meta name="app-version" content="1.9.126">
+<meta name="app-display-version" content="2.2.17">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.16</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.17</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.16</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.17</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -5384,13 +5384,13 @@ function renderDcf(page, h){
 /* ---- «ذخیره ی Excel»: date range of the archive (like the saved forms box); several offices → one zip, folder per registration date ---- */
 function dcfBase(o){ return (dcfD().fn[o] || ('اداره بهره برداری ' + o + '.xlsx')).replace(/\.xlsx$/i, ''); }
 function dcfInRange(f, t){ return dcfLoad().filter(function(r){ var k = dkey(r.date); return k >= f && k <= t; }); }
-function dcfZipRange(recs, fs, ts, ok, bad){
+function dcfZipRange(recs, fs, ts, ok, bad, trim){
   var zip = new JSZip(), groups = {}, chain = Promise.resolve();
   recs.forEach(function(r){ var d = String(dkey(r.date) || 'nodate'), g = groups[d] || (groups[d] = {}); (g[r.office] = g[r.office] || []).push(r); });
   Object.keys(groups).sort().forEach(function(d){ Object.keys(groups[d]).forEach(function(o){
-    chain = chain.then(function(){ return dcfXlsx(o, groups[d][o].map(dcfClone)); }).then(function(b){ zip.file(d + '/' + dcfBase(o) + '.xlsx', b); });
+    chain = chain.then(function(){ return dcfXlsx(o, groups[d][o].map(dcfClone), trim); }).then(function(b){ zip.file(d + '/' + dcfBase(o) + '.xlsx', b); });
   }); });
-  var zn = 'PLC Data Collection(' + fs + ')_(' + ts + ').zip';
+  var zn = (trim ? 'PLC Data Collection - Registered Sheets(' : 'PLC Data Collection(') + fs + ')_(' + ts + ').zip';
   chain.then(function(){ return zip.generateAsync({type: 'blob', compression: 'DEFLATE'}); }).then(function(b){ downloadBlob(b, zn); ok('فایل فشرده ذخیره شد: ' + zn); }).catch(function(e){ bad((e && e.msg) || 'خطا در ساخت فایل فشرده'); });
 }
 function dcfRangeBox(d0){
@@ -5399,7 +5399,7 @@ function dcfRangeBox(d0){
   openModal('<h2>ذخیره ی Excel برداشت اطلاعات</h2><div style="font-size:15px;color:#6b7a8c">بازه ی تاریخ ثبت برداشت اطلاعات در بایگانی را مشخص کنید.</div>' +
     '<div style="display:flex;gap:10px;margin-top:8px"><div style="flex:1"><label class="fl" for="dxFrom">از تاریخ</label><input class="in" id="dxFrom" dir="ltr" inputmode="none" autocomplete="off" placeholder="1405/01/01" style="text-align:center"></div><div style="flex:1"><label class="fl" for="dxTo">تا تاریخ</label><input class="in" id="dxTo" dir="ltr" inputmode="none" autocomplete="off" placeholder="1405/12/29" style="text-align:center"></div></div>' +
     '<div id="dxInfo" style="font-size:15px;color:#33465c;margin:10px 0 2px;text-align:center"></div><div class="msg" id="dxMsg"></div>' +
-    '<button class="btn pri" id="dxOne" style="width:100%;margin:6px 0 8px;justify-content:center">⬇ ذخیره ی فایل Excel</button><button class="btn pri" id="dxZip" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره به صورت فایل فشرده (پوشه ی هر تاریخ)</button><div class="row2"><button class="btn sec" id="dxCancel">انصراف</button></div>');
+    '<button class="btn pri" id="dxOne" style="width:100%;margin:6px 0 8px;justify-content:center">⬇ ذخیره ی فایل Excel</button><button class="btn pri" id="dxZip" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره به صورت فایل فشرده (پوشه ی هر تاریخ)</button><button class="btn pri" id="dxZipT" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره شیت های ثبت شده اکسل (پوشه ی هر تاریخ)</button><div class="row2"><button class="btn sec" id="dxCancel">انصراف</button></div>');
   $('dxFrom').value = td; $('dxTo').value = td; $('dxCancel').onclick = closeModal;
   function sel(){
     var f = dkey($('dxFrom').value), t = dkey($('dxTo').value); if (f && !t) t = f; else if (t && !f) f = t;
@@ -5420,12 +5420,13 @@ function dcfRangeBox(d0){
     if (Object.keys(offs).length > 1){ msg($('dxMsg'), 'در این بازه اطلاعات چند اداره بهره برداری ثبت شده است؛ برای ذخیره ی همه، فایل فشرده را انتخاب کنید', false); return; }
     var o = Object.keys(offs)[0]; closeModal(); dcfExport(o, r.map(dcfClone), function(m){ toast(m); }, function(m){ toast(m); });
   };
-  $('dxZip').onclick = function(){
+  function zipGo(trim){
     var r = sel(); if (!r){ msg($('dxMsg'), 'تاریخ را از تقویم انتخاب کنید', false); return; }
     if (!r.length){ msg($('dxMsg'), 'در این بازه اطلاعاتی در بایگانی ثبت نشده است', false); return; }
     var fs = faDigits($('dxFrom').value).replace(/\//g, '-').trim(), ts = faDigits($('dxTo').value || $('dxFrom').value).replace(/\//g, '-').trim();
-    closeModal(); toast('در حال ساخت فایل فشرده ...'); dcfZipRange(r, fs, ts, function(m){ toast(m); }, function(m){ toast(m); });
-  };
+    closeModal(); toast('در حال ساخت فایل فشرده ...'); dcfZipRange(r, fs, ts, function(m){ toast(m); }, function(m){ toast(m); }, trim);
+  }
+  $('dxZip').onclick = function(){ zipGo(false); }; $('dxZipT').onclick = function(){ zipGo(true); };
 }
 function dcfRecsOf(office, st, exId){ return dcfLoad().filter(function(x){ return x.office === office && dcfNk(x.station) === dcfNk(st) && x.id !== exId; }); }
 function dcfSerials(dv){ var out = [], rows = dcfRows(dv); if (!rows) return out; rows.forEach(function(r, ri){ if (r.k !== 'term' && r.k !== 'card') return; if (/^UCC\b/i.test(String(r.c[0].v || '').trim())) return; /* UCC Interface Card serials are mostly identical: never counted as duplicates */ var v = dv.cells[ri] && dv.cells[ri][r.k === 'term' ? 3 : 1]; v = String(v == null ? '' : v).trim().toUpperCase(); if (v) out.push(v); }); return out; }
@@ -5677,20 +5678,92 @@ function dcfSheetPath(zip, station){
     var t = hit[0].t; return t.charAt(0) === '/' ? t.slice(1) : 'xl/' + t;
   });
 }
-function dcfXlsx(office, recs){
+function dcfXe(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function dcfXd(s){ return String(s == null ? '' : s).replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'); }
+function dcfColN(c){ var n = 0; for (var i = 0; i < c.length; i++) n = n * 26 + c.charCodeAt(i) - 64; return n; }
+function dcfColL(n){ var s = ''; while (n > 0){ var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+function dcfTrimHome(xml, keepNames){   // HOME sheet: only the stations that stay in the workbook are listed (renumbered, packed from the top of the list)
+  var hm = xml.match(/<hyperlinks>([\s\S]*?)<\/hyperlinks>/); if (!hm) return xml;
+  function cellRe(ref){ return new RegExp('<c r="' + ref + '"(?: [^>]*?)?(?:/>|>[\\s\\S]*?</c>)'); }
+  function getCell(ref){ var m = xml.match(cellRe(ref)); if (!m) return null; var im = m[0].match(/>([\s\S]*)<\/c>$/); return {s: (m[0].match(/\bs="(\d+)"/) || [])[1], t: (m[0].match(/\bt="(\w+)"/) || [])[1], inner: im ? im[1] : ''}; }
+  function mk(ref, s, t, inner){ return '<c r="' + ref + '"' + (s != null ? ' s="' + s + '"' : '') + (t ? ' t="' + t + '"' : '') + (inner ? '>' + inner + '</c>' : '/>'); }
+  var slots = [], others = '';
+  hm[1].replace(/<hyperlink\b[^>]*\/>/g, function(t){
+    var rf = t.match(/\bref="([A-Z]+)(\d+)"/), lc = t.match(/\blocation="([^"]*)"/);
+    if (!rf || !lc){ others += t; return t; }
+    var nm = dcfXd(lc[1]).replace(/![^!]*$/, ''); if (nm.charAt(0) === "'") nm = nm.slice(1, -1).replace(/''/g, "'");
+    slots.push({col: rf[1], row: +rf[2], tag: t, name: nm}); return t;
+  });
+  if (!slots.length) return xml;
+  slots.forEach(function(s){
+    s.ref = s.col + s.row; s.nref = dcfColL(dcfColN(s.col) + 1) + s.row; s.cell = getCell(s.ref); s.ncell = getCell(s.nref);
+    var nv = s.ncell && !s.ncell.t ? (s.ncell.inner.match(/<v>([\d.]+)<\/v>/) || [])[1] : null;
+    s.hasNum = nv != null; s.key = s.hasNum ? parseFloat(nv) : 1e9 + dcfColN(s.col) * 1000 + s.row;
+  });
+  var order = slots.slice().sort(function(a, b){ return a.key - b.key; });
+  var kept = order.filter(function(s){ return keepNames[s.name] && s.cell; });
+  var links = '', numSet = {};
+  order.forEach(function(tg, i){
+    var en = kept[i];
+    if (tg.cell) xml = xml.replace(cellRe(tg.ref), function(){ return en ? mk(tg.ref, tg.cell.s, en.cell.t, en.cell.inner) : mk(tg.ref, tg.cell.s, '', ''); });
+    if (tg.hasNum && tg.ncell){ xml = xml.replace(cellRe(tg.nref), function(){ return mk(tg.nref, tg.ncell.s, '', en ? '<v>' + (i + 1) + '</v>' : ''); }); if (en) numSet[tg.nref] = 1; }
+    if (en) links += en.tag.replace(/\bref="[^"]*"/, 'ref="' + tg.ref + '"');
+  });
+  var ncols = {}; slots.forEach(function(q){ ncols[dcfColL(dcfColN(q.col) + 1)] = 1; });
+  Object.keys(ncols).forEach(function(L){   // loose numbers left beside empty rows are cleared too
+    xml = xml.replace(new RegExp('<c r="' + L + '(\\d+)"((?: [^>]*?)?)><v>[\\d.]+</v></c>', 'g'), function(t, rw, at){ return numSet[L + rw] || /\bt="/.test(at) ? t : '<c r="' + L + rw + '"' + at + '/>'; });
+  });
+  var all = others + links;
+  return all ? xml.replace(/<hyperlinks>[\s\S]*?<\/hyperlinks>/, function(){ return '<hyperlinks>' + all + '</hyperlinks>'; }) : xml.replace(/<hyperlinks>[\s\S]*?<\/hyperlinks>/, '');
+}
+function dcfTrim(zip, keepPaths){   // drops every worksheet of a station that has no registered data; HOME (the first sheet) stays
+  var rd = function(p){ return zip.file(p) ? zip.file(p).async('string') : Promise.resolve(''); };
+  return Promise.all([rd('xl/workbook.xml'), rd('xl/_rels/workbook.xml.rels'), rd('[Content_Types].xml'), rd('docProps/app.xml')]).then(function(p){
+    var wb = p[0], rl = p[1], ct = p[2], app = p[3], tg = {}, sheets = [];
+    rl.replace(/<Relationship\b[^>]*\/>/g, function(t){ var i = (t.match(/\bId="([^"]*)"/) || [])[1], g = (t.match(/\bTarget="([^"]*)"/) || [])[1]; if (i) tg[i] = g; return t; });
+    wb.replace(/<sheet\b[^>]*\/>/g, function(t){
+      var id = (t.match(/\br:id="([^"]*)"/) || [])[1], tt = tg[id] || '', path = tt.charAt(0) === '/' ? tt.slice(1) : 'xl/' + tt;
+      sheets.push({tag: t, name: dcfXd((t.match(/\bname="([^"]*)"/) || [])[1]), id: id, path: path, keep: sheets.length === 0 || !!keepPaths[path]}); return t;
+    });
+    var removed = sheets.filter(function(s){ return !s.keep; }), stay = sheets.filter(function(s){ return s.keep; }), idxMap = {}, ni = 0, gone = {}, gid = {};
+    sheets.forEach(function(s, i){ if (s.keep) idxMap[i] = ni++; });
+    removed.forEach(function(s){ wb = wb.replace(s.tag, ''); gid[s.id] = 1; gone[s.path] = 1; });
+    wb = wb.replace(/<definedName\b[^>]*>[\s\S]*?<\/definedName>/g, function(t){ var m = t.match(/\blocalSheetId="(\d+)"/); if (!m) return t; var k = idxMap[+m[1]]; return k == null ? '' : t.replace(/\blocalSheetId="\d+"/, 'localSheetId="' + k + '"'); }).replace(/<definedNames>\s*<\/definedNames>/, '').replace(/\s(?:activeTab|firstSheet)="\d+"/g, '');
+    rl = rl.replace(/<Relationship\b[^>]*\/>/g, function(t){ var i = (t.match(/\bId="([^"]*)"/) || [])[1]; return gid[i] ? '' : t; });
+    var relOf = function(path){ var k = path.lastIndexOf('/'); return path.slice(0, k + 1) + '_rels/' + path.slice(k + 1) + '.rels'; };
+    var tgts = function(path){ return rd(relOf(path)).then(function(x){ var out = []; x.replace(/<Relationship\b[^>]*\/>/g, function(t){ var g = (t.match(/\bTarget="([^"]*)"/) || [])[1], m = (t.match(/\bTargetMode="([^"]*)"/) || [])[1]; if (g && m !== 'External'){ var base = path.slice(0, path.lastIndexOf('/')).split('/'); g.split('/').forEach(function(q){ if (q === '..') base.pop(); else if (q !== '.' && q !== '') base.push(q); }); out.push(g.charAt(0) === '/' ? g.slice(1) : base.join('/')); } return t; }); return out; }); };
+    var inUse = {}, chain = Promise.resolve();
+    stay.forEach(function(s){ chain = chain.then(function(){ return tgts(s.path); }).then(function(a){ a.forEach(function(q){ inUse[q] = 1; }); }); });
+    removed.forEach(function(s){ chain = chain.then(function(){ return tgts(s.path); }).then(function(a){ a.forEach(function(q){ if (!inUse[q]) gone[q] = 1; }); zip.remove(relOf(s.path)); }); });
+    return chain.then(function(){
+      Object.keys(gone).forEach(function(q){ if (!inUse[q]) zip.remove(q); });
+      ct = ct.replace(/<Override\b[^>]*\/>/g, function(t){ var pn = (t.match(/\bPartName="\/?([^"]*)"/) || [])[1]; return pn && gone[pn] && !inUse[pn] ? '' : t; });
+      if (app && /<HeadingPairs>[\s\S]*?<vt:vector size="2"[\s\S]*?<vt:lpstr>Worksheets<\/vt:lpstr>/.test(app)){
+        var nmz = stay.map(function(s){ return '<vt:lpstr>' + dcfXe(s.name) + '</vt:lpstr>'; }).join('');
+        app = app.replace(/(<vt:lpstr>Worksheets<\/vt:lpstr><\/vt:variant><vt:variant><vt:i4>)\d+(<\/vt:i4>)/, '$1' + stay.length + '$2').replace(/<TitlesOfParts>[\s\S]*?<\/TitlesOfParts>/, function(){ return '<TitlesOfParts><vt:vector size="' + stay.length + '" baseType="lpstr">' + nmz + '</vt:vector></TitlesOfParts>'; });
+        zip.file('docProps/app.xml', app, {createFolders: false});
+      }
+      zip.file('xl/workbook.xml', wb, {createFolders: false}); zip.file('xl/_rels/workbook.xml.rels', rl, {createFolders: false}); zip.file('[Content_Types].xml', ct, {createFolders: false});
+      var keepNames = {}; stay.forEach(function(s, i){ if (i) keepNames[s.name] = 1; });
+      return rd(stay[0].path).then(function(hx){ zip.file(stay[0].path, dcfTrimHome(hx, keepNames), {createFolders: false}); });
+    });
+  });
+}
+function dcfXlsx(office, recs, trim){
   recs = dcfMergeSt(recs);
   var D = dcfD(), b64 = D.files[office];
   if (!b64) return Promise.reject({msg: 'خطا: فایل اکسل اداره بهره برداری ' + office + ' در برنامه پیدا نشد'});
   return JSZip.loadAsync(b64, {base64: true, createFolders: false}).then(function(zip){
     return zip.file('xl/styles.xml').async('string').then(function(stx){
-      var sty = dcfStyles(stx), chain = Promise.resolve();
+      var sty = dcfStyles(stx), chain = Promise.resolve(), kept = {};
       recs.forEach(function(rec){
         chain = chain.then(function(){ return dcfSheetPath(zip, rec.station); }).then(function(path){
           if (!path || !zip.file(path)) throw {msg: 'خطا: شیت ایستگاه ' + rec.station + ' در فایل اکسل اداره ' + office + ' پیدا نشد'};
+          kept[path] = 1;
           return zip.file(path).async('string').then(function(x){ zip.file(path, dcfPatch(x, rec, sty), {createFolders: false}); });
         });
       });
-      return chain.then(function(){ zip.file('xl/styles.xml', sty.xml(), {createFolders: false}); return zip.generateAsync({type: 'blob', mimeType: XLSX_MIME, compression: 'DEFLATE'}); });
+      return chain.then(function(){ zip.file('xl/styles.xml', sty.xml(), {createFolders: false}); return trim ? dcfTrim(zip, kept) : null; }).then(function(){ return zip.generateAsync({type: 'blob', mimeType: XLSX_MIME, compression: 'DEFLATE'}); });
     });
   });
 }
@@ -5780,6 +5853,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.126', d:'2.2.17', items:[{adm:'ذخیره ی Excel برداشت اطلاعات: گزینه ی «ذخیره شیت های ثبت شده اکسل (پوشه ی هر تاریخ)» اضافه شد؛ فایل فشرده ی پوشه ی هر تاریخ با فایل های Excel ادارات، فقط با شیت ایستگاه هایی که اطلاعات در آن ها ثبت شده و فهرست HOME همان ایستگاه ها.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.125', d:'2.2.16', items:[{adm:'سابقه بازیابی ها: بازیابی ای که چیزی اضافه نکرده (0 رکورد) ثبت نمی شود؛ برای هر کاربر تعداد فرم های PLC و فرم های برداشت اطلاعاتی که از فایل پشتیبان وارد سیستم شده در جدول نوشته می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.124', d:'2.2.15', items:[{adm:'منوی پروفایل (ادمین): گزینه ی «سابقه بازیابی ها». پیام هر بار بازیابی فایل پشتیبان (مثلا ۵ رکورد جدید و … بازیابی شد) با تاریخ، ساعت و نام فایل نگه داشته می شود و در این صفحه دوباره دیده می شود. دسترسی: مدیریت دسترسی ها (rest_view).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.123', d:'2.2.14', items:[{adm:'فرم برداشت اطلاعات: شماره سریال UCC Interface Card (برند SELTA) در بررسی تکراری بودن شماره سریال ها حساب نمی شود؛ همان شماره برای چند ایستگاه یا چند دستگاه بدون خطا ثبت می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
