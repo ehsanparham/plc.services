@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.119">
-<meta name="app-display-version" content="2.2.10">
+<meta name="app-version" content="1.9.121">
+<meta name="app-display-version" content="2.2.12">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -151,6 +151,7 @@ body[data-view="login"] #vLogin, body[data-view="info"] #vInfo{display:flex}
 .btn.pri{background:var(--accent);color:#fff}
 .ul{margin-top:10px;border:1px solid #e0e7ef;border-radius:12px;overflow:hidden}
 .irow{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px 10px;align-items:center;margin-top:14px}.irow .fl{margin:0;white-space:nowrap}.irow .in{min-width:0;margin:0}
+#infoForm .irow{display:flex;flex-direction:column;align-items:center;gap:8px}#infoForm .irow .fl{text-align:center}#infoForm .irow .in{width:200px;max-width:100%;text-align:center}
 #infoForm{width:min(620px,100%);max-width:620px}
 #infoForm p.sub{font-size:19px;font-weight:600;margin-top:2px;background:none !important;border:0 !important;padding:0 !important;color:#e4f1ff !important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .supshow{text-align:center;font-weight:700;font-size:17px;margin-top:12px;min-height:0;color:#1d3e78}.supshow:empty{display:none}
@@ -1077,12 +1078,12 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.10</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.12</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
   <input type="hidden" id="inSup">
-  <div class="irow"><input type="hidden" id="inArea"><label class="fl" for="inDate">تاریخ</label><input class="in" id="inDate" placeholder="مثال: 1405/07/20" inputmode="text" dir="ltr"></div>
+  <div class="irow"><input type="hidden" id="inArea"><input class="in" id="inDate" aria-label="تاریخ" placeholder="مثال: 1405/07/20" inputmode="text" dir="ltr"></div>
   <button class="btn go" type="submit">تایید و ورود به سامانه</button>
 </form></section>
 
@@ -1104,7 +1105,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.10</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.12</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -5744,6 +5745,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.121', d:'2.2.12', items:[{adm:'صفحه ی تایید تاریخ: کلمه ی «تاریخ» بالای کادر حذف شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.120', d:'2.2.11', items:[{adm:'صفحه ی تایید تاریخ بعد از ورود: کادر تاریخ وسط چین و در وسط پنجره قرار گرفت.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.119', d:'2.2.10', items:[{adm:'صفحه ی بعد از ورود فقط تاریخ روز را می پرسد و با «تایید و ورود به سامانه» وارد برنامه می شوید؛ انتخاب ناحیه از این صفحه برداشته شد (ناحیه از خود فرم ها انتخاب می شود).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.118', d:'2.2.9', items:[{adm:'«تایید» پنجره ی بعد از ثبت LMU: فرم PLC خام نمایش داده می شود، همه ی فرم ها خام می شوند و پیام «شروع سرویس جدید» می آید. ثبت مأموریت: زیر فرم فقط مأموریتی که همان لحظه ثبت می شود در جدول نمایش داده می شود. گزارش مأموریت: ترتیب از جدیدترین به قدیمی ترین تاریخ.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.117', d:'2.2.8', items:[{adm:'با زدن «تایید» در پنجره ی بعد از ثبت LMU، فرم ها برای سرویس جدید پاک می شوند و صفحه ی گزارش سرویس ها (Report) نمایش داده می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
