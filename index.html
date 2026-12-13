@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.126">
-<meta name="app-display-version" content="2.2.17">
+<meta name="app-version" content="1.9.127">
+<meta name="app-display-version" content="2.2.18">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.17</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.18</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.17</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.18</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -5680,8 +5680,6 @@ function dcfSheetPath(zip, station){
 }
 function dcfXe(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function dcfXd(s){ return String(s == null ? '' : s).replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'); }
-function dcfColN(c){ var n = 0; for (var i = 0; i < c.length; i++) n = n * 26 + c.charCodeAt(i) - 64; return n; }
-function dcfColL(n){ var s = ''; while (n > 0){ var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
 function dcfTrimHome(xml, keepNames){   // HOME sheet: only the stations that stay in the workbook are listed (renumbered, packed from the top of the list)
   var hm = xml.match(/<hyperlinks>([\s\S]*?)<\/hyperlinks>/); if (!hm) return xml;
   function cellRe(ref){ return new RegExp('<c r="' + ref + '"(?: [^>]*?)?(?:/>|>[\\s\\S]*?</c>)'); }
@@ -5696,7 +5694,7 @@ function dcfTrimHome(xml, keepNames){   // HOME sheet: only the stations that st
   });
   if (!slots.length) return xml;
   slots.forEach(function(s){
-    s.ref = s.col + s.row; s.nref = dcfColL(dcfColN(s.col) + 1) + s.row; s.cell = getCell(s.ref); s.ncell = getCell(s.nref);
+    s.ref = s.col + s.row; s.nref = dcfCol(dcfColN(s.col) + 1) + s.row; s.cell = getCell(s.ref); s.ncell = getCell(s.nref);
     var nv = s.ncell && !s.ncell.t ? (s.ncell.inner.match(/<v>([\d.]+)<\/v>/) || [])[1] : null;
     s.hasNum = nv != null; s.key = s.hasNum ? parseFloat(nv) : 1e9 + dcfColN(s.col) * 1000 + s.row;
   });
@@ -5709,7 +5707,7 @@ function dcfTrimHome(xml, keepNames){   // HOME sheet: only the stations that st
     if (tg.hasNum && tg.ncell){ xml = xml.replace(cellRe(tg.nref), function(){ return mk(tg.nref, tg.ncell.s, '', en ? '<v>' + (i + 1) + '</v>' : ''); }); if (en) numSet[tg.nref] = 1; }
     if (en) links += en.tag.replace(/\bref="[^"]*"/, 'ref="' + tg.ref + '"');
   });
-  var ncols = {}; slots.forEach(function(q){ ncols[dcfColL(dcfColN(q.col) + 1)] = 1; });
+  var ncols = {}; slots.forEach(function(q){ ncols[dcfCol(dcfColN(q.col) + 1)] = 1; });
   Object.keys(ncols).forEach(function(L){   // loose numbers left beside empty rows are cleared too
     xml = xml.replace(new RegExp('<c r="' + L + '(\\d+)"((?: [^>]*?)?)><v>[\\d.]+</v></c>', 'g'), function(t, rw, at){ return numSet[L + rw] || /\bt="/.test(at) ? t : '<c r="' + L + rw + '"' + at + '/>'; });
   });
@@ -5853,6 +5851,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.127', d:'2.2.18', items:[{adm:'ذخیره ی Excel برداشت اطلاعات: خطای نسخه ی 2.2.17 که جدول های شیت ایستگاه ها را در همه ی خروجی های Excel به هم می ریخت برطرف شد؛ شیت ها و جدول ها دوباره دقیقاً مثل قبل در جای خودشان نوشته می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.126', d:'2.2.17', items:[{adm:'ذخیره ی Excel برداشت اطلاعات: گزینه ی «ذخیره شیت های ثبت شده اکسل (پوشه ی هر تاریخ)» اضافه شد؛ فایل فشرده ی پوشه ی هر تاریخ با فایل های Excel ادارات، فقط با شیت ایستگاه هایی که اطلاعات در آن ها ثبت شده و فهرست HOME همان ایستگاه ها.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.125', d:'2.2.16', items:[{adm:'سابقه بازیابی ها: بازیابی ای که چیزی اضافه نکرده (0 رکورد) ثبت نمی شود؛ برای هر کاربر تعداد فرم های PLC و فرم های برداشت اطلاعاتی که از فایل پشتیبان وارد سیستم شده در جدول نوشته می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.124', d:'2.2.15', items:[{adm:'منوی پروفایل (ادمین): گزینه ی «سابقه بازیابی ها». پیام هر بار بازیابی فایل پشتیبان (مثلا ۵ رکورد جدید و … بازیابی شد) با تاریخ، ساعت و نام فایل نگه داشته می شود و در این صفحه دوباره دیده می شود. دسترسی: مدیریت دسترسی ها (rest_view).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
