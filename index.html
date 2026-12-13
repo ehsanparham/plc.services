@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.121">
-<meta name="app-display-version" content="2.2.12">
+<meta name="app-version" content="1.9.123">
+<meta name="app-display-version" content="2.2.14">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -771,6 +771,7 @@ body[data-theme="emerald"] .mrt th,body[data-theme="emerald"] .mrt td{border-col
 .dcfr .dlb{display:flex;align-items:center;justify-content:center;gap:10px}
 .dtps{display:inline-flex;align-items:center;cursor:pointer}.dtps input{width:22px;height:22px;margin:0;accent-color:#2f62c9}
 .dcfr.tpsoff>:not(.dlb),.dcfr.tpsoff2{display:none}
+.dcfr.optoff input.mi{opacity:.45;cursor:not-allowed}.dcfr.optoff .dscan,.dcfr.optoff .dnote{opacity:.4;pointer-events:none}.dopt{margin-inline-start:8px}
 .dcfr.k-card .dlb{justify-content:flex-start}
 .dscan{flex:0 0 auto;width:42px;height:42px;border:1px solid rgba(18,50,110,.3);border-radius:12px;background:rgba(80,130,220,.18);font-size:21px;line-height:1;padding:0;cursor:pointer}
 .dnote input{width:20px;height:20px;margin:0;accent-color:#2f62c9}
@@ -1078,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.12</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.14</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1105,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.12</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.14</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -5227,13 +5228,26 @@ function renderDcf(page, h){
       var k = r.k, c = r.c.map(function(x){ return x.v; }), segs = dcfSegs(r);
       if (k === 'gap' || k === 'hdr' || k === 'sub'){ if (k !== 'gap') hv = c; return; }
       if (k === 'title'){ var t = el('div','dcfh'); t.textContent = c[0]; box.appendChild(t); return; }
-      var row = el('div','dcfr k-' + k), serA = k === 'term' ? 3 : 1, items = {}, noteInp = null, isTps = dcfIsTps(r);
+      var row = el('div','dcfr k-' + k), serA = k === 'term' ? 3 : 1, items = {}, noteInp = null, isTps = dcfIsTps(r), optRow = null;
       if (k === 'card' && tpsG){ tpsG.items.push({row: row, ri: ri, r: r}); if (!tpsG.on) row.classList.add('tpsoff2'); } else if (k === 'term' && !isTps) tpsG = null;
       function put(v, a){ var o = dv.cells[ri] || (dv.cells[ri] = {}); o[a] = v; say(''); }
       segs.forEach(function(sg){
         var a = sg[0];
         if (a === 0){
           var lb = el('span','dlb'), lt = el('span'); lt.textContent = c[0]; lb.appendChild(lt); row.appendChild(lb);
+          if (k === 'card' && /^(UB|E1)\b/i.test(String(c[0] || '').trim())){   // UB / E1 cards stay disabled until their own check box is ticked
+            var ol = el('label','dtps dopt'), oc = document.createElement('input'); oc.type = 'checkbox';
+            var oo = dv.opt && dv.opt[ri] !== undefined ? !!dv.opt[ri] : (!!dv.cells[ri] && Object.keys(dv.cells[ri]).some(function(q){ return String(dv.cells[ri][q] || '').trim() !== ''; }));
+            oc.checked = oo; ol.appendChild(oc); lb.appendChild(ol); optRow = {on: oo, cb: oc};
+            oc.addEventListener('change', function(){
+              var ins = [].slice.call(row.querySelectorAll('input.mi, .dscan, .dnote input'));
+              if (oc.checked){ (dv.opt = dv.opt || {})[ri] = true; row.classList.remove('optoff'); ins.forEach(function(x){ x.disabled = false; }); say(''); try { var fi = row.querySelector('input.mi'); if (fi) fi.focus(); } catch(x){} return; }
+              var cc = dv.cells[ri], has = !!cc && Object.keys(cc).some(function(q){ return String(cc[q] || '').trim() !== ''; });
+              if (has && !window.confirm('اطلاعات این کارت پاک شود؟')){ oc.checked = true; return; }
+              delete dv.cells[ri]; (dv.opt = dv.opt || {})[ri] = false; [].forEach.call(row.querySelectorAll('input.mi'), function(x){ x.value = ''; }); row.classList.remove('shn'); var nb = row.querySelector('.dnote input'); if (nb) nb.checked = false;
+              row.classList.add('optoff'); ins.forEach(function(x){ x.disabled = true; }); say('');
+            });
+          }
           if (isTps){   // the TPS Terminal table opens only with this check box
             var tl = el('label','dtps'), tc = document.createElement('input'); tc.type = 'checkbox'; tc.checked = dcfTpsOn(dv, ri); tl.appendChild(tc); lb.appendChild(tl);
             var G = tpsG = {ri: ri, on: tc.checked, items: []}; if (!tc.checked) row.classList.add('tpsoff');
@@ -5241,7 +5255,7 @@ function renderDcf(page, h){
             tc.addEventListener('change', function(){
               var all = [{row: row, ri: ri, r: r}].concat(G.items);
               if (tc.checked){
-                (dv.tps = dv.tps || {})[ri] = true; G.on = true; all.forEach(syncRow); row.classList.remove('tpsoff'); G.items.forEach(function(x){ x.row.classList.remove('tpsoff2'); }); say(''); return;
+                (dv.tps = dv.tps || {})[ri] = true; G.on = true; if (/^selta$/i.test(String(dcfCellVal(dv, ri, r, 1, firstTerm) || '').trim()) && !String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim()) put('TPS-NU', 2); all.forEach(syncRow); row.classList.remove('tpsoff'); G.items.forEach(function(x){ x.row.classList.remove('tpsoff2'); }); say(''); return;
               }
               var has = all.some(function(x){ var cc = dv.cells[x.ri]; return !!cc && Object.keys(cc).some(function(q){ return String(cc[q] || '').trim() !== ''; }); });
               if (has && !window.confirm('اطلاعات TPS Terminal و کارت های زیر آن پاک شود؟')){ tc.checked = true; return; }
@@ -5259,7 +5273,7 @@ function renderDcf(page, h){
         f.placeholder = hv[a] || '';
         if (grp === 's'){ f.setAttribute('dir','ltr'); f.setAttribute('autocapitalize','characters'); if (k === 'card'){ f.setAttribute('inputmode','numeric'); f.setAttribute('pattern','[0-9]*'); } } else f.setAttribute('dir','auto');   /* card serials: number keyboard only (PLC / TPS Terminal serials keep the full keyboard) */
         f.value = dcfCellVal(dv, ri, r, a, firstTerm); if (k === 'term' && a === 3) f.value = f.value.toUpperCase();
-        if (r.opts && r.opts[a]){ makeCombo(f, {strict: true, opts: r.opts[a]}, function(v){ put(v, a); }); f.dataset.dg = ''; }
+        if (r.opts && r.opts[a]){ makeCombo(f, {strict: true, opts: r.opts[a]}, function(v){ put(v, a); if (isTps && a === 1 && /^selta$/i.test(String(v || '').trim()) && dcfTpsOn(dv, ri) && !String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim()){ put('TPS-NU', 2); if (items[2]) items[2].value = 'TPS-NU'; } }); f.dataset.dg = ''; }
         else f.addEventListener('input', function(){
           if (k === 'term' && a === 3){ var u = f.value.toUpperCase(); if (u !== f.value){ var p0 = f.selectionStart; f.value = u; try { f.setSelectionRange(p0, p0); } catch(x){} } }   // PLC / TPS terminal serials: capital letters
           put(f.value, a);
@@ -5283,6 +5297,7 @@ function renderDcf(page, h){
         });
       }
       row.appendChild(wrap); if (noteInp) row.appendChild(noteInp);
+      if (optRow && !optRow.on){ row.classList.add('optoff'); [].forEach.call(row.querySelectorAll('input.mi, .dscan, .dnote input'), function(x){ x.disabled = true; }); }
       box.appendChild(row);
     });
     box.addEventListener('keydown', function(e){   // ENTER → the cell below in the same column (serial → next serial, ...)
@@ -5398,7 +5413,7 @@ function dcfRangeBox(d0){
   };
 }
 function dcfRecsOf(office, st, exId){ return dcfLoad().filter(function(x){ return x.office === office && dcfNk(x.station) === dcfNk(st) && x.id !== exId; }); }
-function dcfSerials(dv){ var out = [], rows = dcfRows(dv); if (!rows) return out; rows.forEach(function(r, ri){ if (r.k !== 'term' && r.k !== 'card') return; var v = dv.cells[ri] && dv.cells[ri][r.k === 'term' ? 3 : 1]; v = String(v == null ? '' : v).trim().toUpperCase(); if (v) out.push(v); }); return out; }
+function dcfSerials(dv){ var out = [], rows = dcfRows(dv); if (!rows) return out; rows.forEach(function(r, ri){ if (r.k !== 'term' && r.k !== 'card') return; if (/^UCC\b/i.test(String(r.c[0].v || '').trim())) return; /* UCC Interface Card serials are mostly identical: never counted as duplicates */ var v = dv.cells[ri] && dv.cells[ri][r.k === 'term' ? 3 : 1]; v = String(v == null ? '' : v).trim().toUpperCase(); if (v) out.push(v); }); return out; }
 function dcfDupCheck(rec){   // no duplicate device / serial number: neither inside the form nor against what is already archived for this station
   var seen = {}, msg = '', i;
   rec.devs.forEach(function(dv){ dcfSerials(dv).forEach(function(sn){ if (!msg && seen[sn]) msg = 'شماره سریال ' + sn + ' تکراری است (در این فرم دو بار وارد شده است)'; seen[sn] = 1; }); });
@@ -5408,8 +5423,12 @@ function dcfDupCheck(rec){   // no duplicate device / serial number: neither ins
       var os = dcfSerials(od);
       rec.devs.forEach(function(dv){
         if (msg) return;
-        if (dv.dev && dv.dev === od.dev && String(dv.line || '').trim() === String(od.line || '').trim()){ msg = 'دستگاه ' + dcfDevName(dv.dev) + (String(dv.line || '').trim() ? ' (خط ' + dv.line + ')' : '') + ' قبلا برای این ایستگاه ثبت شده است (' + (o.date || '') + ')؛ برای تغییر آن از بایگانی ویرایش کنید'; return; }
-        dcfSerials(dv).forEach(function(sn){ if (!msg && os.indexOf(sn) >= 0) msg = 'شماره سریال ' + sn + ' قبلا برای این ایستگاه ثبت شده است (' + (o.date || '') + ')'; });
+        var ns = dcfSerials(dv), same = dv.dev && dv.dev === od.dev && String(dv.line || '').trim() === String(od.line || '').trim();
+        if (same){   // the same device on the same line again (days later): allowed — a new table is stacked under the old one, unless every serial number is identical (already registered)
+          if (ns.length && os.length === ns.length && ns.every(function(sn){ return os.indexOf(sn) >= 0; })) msg = 'دستگاه ' + dcfDevName(dv.dev) + (String(dv.line || '').trim() ? ' (خط ' + dv.line + ')' : '') + ' با همین شماره سریال ها قبلا برای این ایستگاه ثبت شده است (' + (o.date || '') + ')؛ برای تغییر آن از بایگانی ویرایش کنید';
+          return;
+        }
+        ns.forEach(function(sn){ if (!msg && os.indexOf(sn) >= 0) msg = 'شماره سریال ' + sn + ' قبلا برای این ایستگاه ثبت شده است (' + (o.date || '') + ')'; });
       });
     });
   });
@@ -5745,6 +5764,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.123', d:'2.2.14', items:[{adm:'فرم برداشت اطلاعات: شماره سریال UCC Interface Card (برند SELTA) در بررسی تکراری بودن شماره سریال ها حساب نمی شود؛ همان شماره برای چند ایستگاه یا چند دستگاه بدون خطا ثبت می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.122', d:'2.2.13', items:[{adm:'فرم برداشت اطلاعات: ثبت دوباره ی همان ایستگاه و همان شماره خط بعد از چند روز خطا نمی دهد؛ اگر شماره سریال ها با قبلی فرق داشته باشد، جدول جدید در شیت همان ایستگاه زیر جدول قبلی اضافه می شود (فقط اگر همه ی سریال ها دقیقا همان قبلی باشد هشدار می دهد). با تیک TPS Terminal برای برند SELTA مدل پیش فرض TPS-NU است. فیلد کارت های UB و E1 غیرفعال است و با چک باکس کنار عنوانشان فعال می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.121', d:'2.2.12', items:[{adm:'صفحه ی تایید تاریخ: کلمه ی «تاریخ» بالای کادر حذف شد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.120', d:'2.2.11', items:[{adm:'صفحه ی تایید تاریخ بعد از ورود: کادر تاریخ وسط چین و در وسط پنجره قرار گرفت.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.119', d:'2.2.10', items:[{adm:'صفحه ی بعد از ورود فقط تاریخ روز را می پرسد و با «تایید و ورود به سامانه» وارد برنامه می شوید؛ انتخاب ناحیه از این صفحه برداشته شد (ناحیه از خود فرم ها انتخاب می شود).', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
