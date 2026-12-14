@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.128">
-<meta name="app-display-version" content="2.2.19">
+<meta name="app-version" content="1.9.129">
+<meta name="app-display-version" content="2.2.20">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.19</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.20</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.19</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.20</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4910,9 +4910,30 @@ function stnPop(btn, items){
 })();
 /* ===== فرم برداشت اطلاعات: جدول «مشخصات تجهیزات PLC» ایستگاه → فایل Excel اداره بهره برداری ===== */
 var DCF_KEY = 'plc_dcf_v1', DCF = null, DCF_FILT = {o:'', q:''}, DCF_DEVS = ['SELTA','DIMAT','ABB'];
-function dcfD(){ return window.DCF_DATA || {st:{}, fn:{}, files:{}, model:{dev:{}, styles:[]}}; }
+function dcfD(){
+  var D = window.DCF_DATA || {st:{}, fn:{}, files:{}, model:{dev:{}, styles:[]}};
+  if (!D.__v2){ D.__v2 = 1; try { var dm = D.model.dev.dimat; if (dm) dm.rows.forEach(function(r){ if (dcfIsTps(r)){ r.opts = r.opts || {}; if (!r.opts[1]) r.opts[1] = ['SELTA', 'DIMAT', 'Hadaf Gostar']; } }); } catch(e){} }
+  return D;
+}
 function dcfModel(dv){ return dcfD().model.dev[String(dv && dv.dev || '').toLowerCase()] || null; }
-function dcfRows(dv){ var m = dcfModel(dv); return m ? m.rows : null; }
+var DCF_N2 = ['BBPU', 'BBPU', 'TPU BF', 'CMU ADV', 'DPU'];   // SELTA PLC Terminal, model STE-N2: first five cards
+var DCF_DTC = ['ATPU', 'MWTU', 'IPTU 1', 'IPTU 2', 'IDTU'];    // TPS Terminal, brand DIMAT (model TPU-1): its cards
+function dcfRaw(r, dv, ri, a){ var o = dv.cells && dv.cells[ri]; if (o && o[a] != null) return String(o[a]); var v = r.c[a] ? r.c[a].v : ''; return v == null ? '' : String(v); }
+function dcfLbl(row, label, model){ var o = {}; Object.keys(row).forEach(function(q){ o[q] = row[q]; }); o.c = row.c.map(function(x, j){ return j === 0 ? {v: label, s: x.s} : (j === 2 && model ? {v: model, s: x.s} : x); }); if (model && row.opts){ o.opts = {}; Object.keys(row.opts).forEach(function(q){ o.opts[q] = row.opts[q]; }); o.opts[2] = [model]; } return o; }
+function dcfRows(dv){   // the table of the device; the cards follow the chosen brand / model (SELTA STE-N2, TPS Terminal DIMAT)
+  var m = dcfModel(dv); if (!m) return null; var rows = m.rows, t0 = dcfFirstTerm(rows), i, g = -1, n2 = false, dt = false;
+  if (String(dv.dev || '').toLowerCase() === 'selta' && t0 >= 0 && /^STE-N2$/i.test(dcfRaw(rows[t0], dv, t0, 2).trim())) n2 = true;
+  for (i = 0; i < rows.length; i++) if (dcfIsTps(rows[i])){ g = i; break; }
+  if (g >= 0 && /^dimat$/i.test(dcfRaw(rows[g], dv, g, 1).trim())) dt = true;
+  if (!n2 && !dt) return rows;
+  var out = rows.slice();
+  if (n2) for (i = 0; i < DCF_N2.length; i++) if (out[t0 + 2 + i] && out[t0 + 2 + i].k === 'card') out[t0 + 2 + i] = dcfLbl(out[t0 + 2 + i], DCF_N2[i]);
+  if (dt){
+    var T = rows.slice(g + 2).filter(function(x){ return x.k === 'card'; }); out = out.slice(0, g); out.push(dcfLbl(rows[g], rows[g].c[0].v, 'TPU-1')); out.push(rows[g + 1]);
+    DCF_DTC.forEach(function(lb, j){ out.push(dcfLbl(T[j === 0 ? 0 : (j === DCF_DTC.length - 1 ? T.length - 1 : 1)], lb)); });
+  }
+  return out;
+}
 function dcfFix(r){   if (r && r.station === 'دهقاید') r.station = 'دهقائد';   /* old spelling of the station name */
    // records of the first version kept the cells as arrays [brand, model, count, serial, note]
   (r && r.devs || []).forEach(function(dv){
@@ -5285,7 +5306,9 @@ function renderDcf(page, h){
             tc.addEventListener('change', function(){
               var all = [{row: row, ri: ri, r: r}].concat(G.items);
               if (tc.checked){
-                (dv.tps = dv.tps || {})[ri] = true; G.on = true; if (/^selta$/i.test(String(dcfCellVal(dv, ri, r, 1, firstTerm) || '').trim()) && !String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim()) put('TPS-NU', 2); all.forEach(syncRow); row.classList.remove('tpsoff'); G.items.forEach(function(x){ x.row.classList.remove('tpsoff2'); }); say(''); return;
+                (dv.tps = dv.tps || {})[ri] = true; G.on = true;
+                if (String(dv.dev || '').toLowerCase() === 'dimat' && !String(dcfCellVal(dv, ri, r, 1, firstTerm) || '').trim()){ put('DIMAT', 1); put('TPU-1', 2); say(''); drawBlocks(); return; }
+                if (/^selta$/i.test(String(dcfCellVal(dv, ri, r, 1, firstTerm) || '').trim()) && !String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim()) put('TPS-NU', 2); all.forEach(syncRow); row.classList.remove('tpsoff'); G.items.forEach(function(x){ x.row.classList.remove('tpsoff2'); }); say(''); return;
               }
               var has = all.some(function(x){ var cc = dv.cells[x.ri]; return !!cc && Object.keys(cc).some(function(q){ return String(cc[q] || '').trim() !== ''; }); });
               if (has && !window.confirm('اطلاعات TPS Terminal و کارت های زیر آن پاک شود؟')){ tc.checked = true; return; }
@@ -5303,7 +5326,26 @@ function renderDcf(page, h){
         f.placeholder = hv[a] || '';
         if (grp === 's'){ f.setAttribute('dir','ltr'); f.setAttribute('autocapitalize','characters'); if (k === 'card'){ f.setAttribute('inputmode','numeric'); f.setAttribute('pattern','[0-9]*'); } } else f.setAttribute('dir','auto');   /* card serials: number keyboard only (PLC / TPS Terminal serials keep the full keyboard) */
         f.value = dcfCellVal(dv, ri, r, a, firstTerm); if (k === 'term' && a === 3) f.value = f.value.toUpperCase();
-        if (r.opts && r.opts[a]){ makeCombo(f, {strict: true, opts: r.opts[a]}, function(v){ put(v, a); if (isTps && a === 1 && /^selta$/i.test(String(v || '').trim()) && dcfTpsOn(dv, ri) && !String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim()){ put('TPS-NU', 2); if (items[2]) items[2].value = 'TPS-NU'; } }); f.dataset.dg = ''; }
+        if (r.opts && r.opts[a]){ makeCombo(f, {strict: true, opts: r.opts[a]}, function(v){
+          var rb = dcfRows(dv), snap = dv.cells[ri] ? JSON.stringify(dv.cells[ri]) : null, nv = String(v || '').trim();
+          put(v, a);
+          if (isTps && a === 1){
+            if (/^dimat$/i.test(nv)) put('TPU-1', 2);
+            else { if (/^TPU-1$/i.test(String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim())) put('', 2); if (/^selta$/i.test(nv) && dcfTpsOn(dv, ri) && !String(dcfCellVal(dv, ri, r, 2, firstTerm) || '').trim()) put('TPS-NU', 2); }
+          }
+          var ra = dcfRows(dv), aff = [], q, la, lb2, n = Math.max(rb.length, ra.length);
+          for (q = 0; q < n; q++){ la = rb[q] ? String(rb[q].c[0].v) : null; lb2 = ra[q] ? String(ra[q].c[0].v) : null; if (la !== lb2 && ((rb[q] && rb[q].k === 'card') || (ra[q] && ra[q].k === 'card'))) aff.push(q); }
+          if (aff.length){   // the cards of this table are different now
+            var has = aff.some(function(x){ var cc = dv.cells[x]; return !!cc && Object.keys(cc).some(function(z){ return String(cc[z] || '').trim() !== ''; }); });
+            if (has && !window.confirm('با تغییر برند / مدل، کارت های جدول عوض می شود و شماره سریال کارت های قبلی پاک می شود. ادامه می دهید؟')){
+              if (snap == null) delete dv.cells[ri]; else dv.cells[ri] = JSON.parse(snap);
+              f.value = dcfCellVal(dv, ri, r, a, firstTerm); if (items[2]) items[2].value = dcfCellVal(dv, ri, r, 2, firstTerm); return;
+            }
+            aff.forEach(function(x){ delete dv.cells[x]; if (dv.opt) delete dv.opt[x]; });
+            say(''); drawBlocks(); return;
+          }
+          if (items[2] && isTps) items[2].value = dcfCellVal(dv, ri, r, 2, firstTerm);
+        }); f.dataset.dg = ''; }
         else f.addEventListener('input', function(){
           if (k === 'term' && a === 3){ var u = f.value.toUpperCase(); if (u !== f.value){ var p0 = f.selectionStart; f.value = u; try { f.setSelectionRange(p0, p0); } catch(x){} } }   // PLC / TPS terminal serials: capital letters
           put(f.value, a);
@@ -5487,7 +5529,7 @@ function dcfImgHtml(rec){
   var G = 1.5, tabs = [], totalH = 0, maxW = 0;
   rec.devs.forEach(function(dv){
     var m = dcfModel(dv); if (!m) return;
-    var rows = m.rows, W = [], ft = dcfFirstTerm(rows), sum = 0;
+    var rows = dcfRows(dv), W = [], ft = dcfFirstTerm(rows), sum = 0;
     for (var i = 0; i < 6; i++){ var w = Math.round(((m.w[i] || 8.43) * 7 + 5) * G); W.push(w); sum += w; }
     var hh = '<table style="border-collapse:collapse;table-layout:fixed;width:' + sum + 'px;border:3px solid #000;font-family:Calibri,Arial,sans-serif;color:#000;background:#fff;direction:ltr"><colgroup>' + W.map(function(w){ return '<col style="width:' + w + 'px">'; }).join('') + '</colgroup>';
     var n = 0, hv = [], off = dcfOff(dv);
@@ -5651,7 +5693,7 @@ function dcfPatch(xml, rec, sty){
   var start = 6, last = 6, merges = [], widths = null;
   rec.devs.forEach(function(dv){
     var m = dcfModel(dv); if (!m) return; if (!widths) widths = m.w;
-    var rowsM = m.rows, nData = 0, ft = dcfFirstTerm(rowsM), off = dcfOff(dv), pos = 0; rowsM.forEach(function(x, i){ if (x.k !== 'gap' && !off[i]) nData++; });
+    var rowsM = dcfRows(dv), nData = 0, ft = dcfFirstTerm(rowsM), off = dcfOff(dv), pos = 0; rowsM.forEach(function(x, i){ if (x.k !== 'gap' && !off[i]) nData++; });
     rowsM.forEach(function(x, ri){
       if (off[ri]) return;
       var rr = start + pos++, starts = {};
@@ -5867,6 +5909,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.129', d:'2.2.20', items:[{adm:'فرم و Excel برداشت اطلاعات: TPS Terminal با برند Dimat فقط مدل TPU-1 و کارت های ATPU, MWTU, IPTU 1, IPTU 2, IDTU دارد؛ برند SELTA مدل STE-N2 کارت های BBPU, BBPU, TPU BF, CMU ADV, DPU دارد؛ جدول فرم و خروجی Excel و تصویر مطابق برند و مدل انتخابی ساخته می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.128', d:'2.2.19', items:[{adm:'خروجی Excel و تصویر برداشت اطلاعات: بخش TPS Terminal فقط وقتی تیکش زده شده و اطلاعاتی در آن وارد شده در خروجی می آید؛ در غیر این صورت جدول با PowerSupply Card بخش PLC Terminal تمام می شود و جدول زیر آن نمایش داده نمی شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.127', d:'2.2.18', items:[{adm:'ذخیره ی Excel برداشت اطلاعات: خطای نسخه ی 2.2.17 که جدول های شیت ایستگاه ها را در همه ی خروجی های Excel به هم می ریخت برطرف شد؛ شیت ها و جدول ها دوباره دقیقاً مثل قبل در جای خودشان نوشته می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.126', d:'2.2.17', items:[{adm:'ذخیره ی Excel برداشت اطلاعات: گزینه ی «ذخیره شیت های ثبت شده اکسل (پوشه ی هر تاریخ)» اضافه شد؛ فایل فشرده ی پوشه ی هر تاریخ با فایل های Excel ادارات، فقط با شیت ایستگاه هایی که اطلاعات در آن ها ثبت شده و فهرست HOME همان ایستگاه ها.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
