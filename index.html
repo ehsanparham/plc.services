@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.129">
-<meta name="app-display-version" content="2.2.20">
+<meta name="app-version" content="1.9.131">
+<meta name="app-display-version" content="2.2.22">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.20</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.22</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.20</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.22</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2246,6 +2246,42 @@ var PH_KEY = 'plc_phonebook_v1', PH_OV = {plc:{}, add:[], ed:{}, del:{}}, PQ = {
 try { var _po = JSON.parse(localStorage.getItem(PH_KEY) || 'null'); if (_po && _po.plc && _po.add){ PH_OV = _po; PH_OV.ed = PH_OV.ed || {}; PH_OV.del = PH_OV.del || {}; } } catch(e){}
 function phSave(){ try { localStorage.setItem(PH_KEY, JSON.stringify(PH_OV)); } catch(e){} }
 function phNorm(s){ return faDigits(String(s == null ? '' : s)).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[‌‎‏\s]+/g,'').toLowerCase(); }
+
+/* one-time import of the phone list sent by the user (PLC_Phone_Directory.xlsx): new numbers are added, duplicates are skipped,
+   and a second number for an already known post / person is appended to its row (the old numbers are kept) */
+var PH_IMP = [["بوشهر","یزدان پناه","4111",[],["09171794924"],""],["بوشهر","مرکزی","4101",["07733550584"],[],"اپراتور"],["بوشهر","پودر","4123",["07733557644"],[],"اپراتور"],["بوشهر","تنگسیر","4106",["07733326583"],[],"اپراتور"],["بوشهر","فانوس","4122",["07733322028"],[],"اپراتور"],["بوشهر","بهمنی","4119",["07733542790"],[],"اپراتور"],["بوشهر","ماهینی","4108",["07733444186"],[],"اپراتور"],["چادک","عالیشهر","4313",["07733682296"],[],"اپراتور"],["چادک","132 چادک","4304",["07733548501"],[],"اپراتور"],["چادک","اهرم","4159",["07733542787"],[],"اپراتور"],["چادک","خورموج","4162",["07735310205"],[],"اپراتور"],["چادک","کاکی","4161",["07735312022"],[],"اپراتور"],["بوشهر","دیر","",["07735462532"],[],""],["بوشهر","132 کنگان","",["07737223204"],[],""],["بوشهر","132 عسلویه","",[],["09387849264"],""],["کنگان","تشان","4160",[],["09039756315"],"اپراتور"],["چادک","رستمی","4314",["07733557094"],["09179247529"],"اپراتور"],["بوشهر","گلوگاه","",["07737292376"],[],""],["کنگان","نیروگاه کنگان","4160",[],["09172705930"],"اپراتور"],["بوشهر","پالایشگاه جم","",["07731682625"],[],""],["بوشهر","چاشک","",[],["09170338086"],""],["عسلویه","اخند","7302",[],["09902883520"],"اپراتور"],["بوشهر","جم","",["07737646292"],[],""],["عسلویه","پرک","4163",[],["09175107915"],"اپراتور"],["بوشهر","سبزاباد","4158",["07733542785"],[],"اپراتور"],["بوشهر","ازادی","4154",["07733453470","07733548492"],[],"اپراتور"],["بوشهر","جفره","4155",["07733548498","07733533321"],[],"اپراتور"],["بوشهر","اتمی","",["07731118680"],[],""],["بوشهر","دانشجو","4153",["07733444913"],[],"اپراتور"],["برازجان","دشتستان","4221",["07733554010","07734843964","07734843783"],[],"اپراتور"],["برازجان","230 برازجان","4200",["07734230244","07734228499","07733548493"],[],"اپراتور"],["بوشهر","بوشهر 2","4120",["07733554005","07733554024"],[],"اپراتور"],["بوشهر","بوشهر 1","4152",["07733444338","07733449451"],[],"ناظر"],["بوشهر","هلیله","4109",["07733539277"],[],"اپراتور"],["بوشهر","بیدخون","",[],["09900185672"],""],["چادک","400 چادک","4300",["07733548501"],[],"اپراتور"],["چادک","400 چادک","4302",["07733558499"],[],"اپراتور"],["چادک","400 دشتی","4305",["07733532300"],[],"اپراتور"],["کنگان","400 کنگان","7400",["07733548495"],["09172708735"],"اپراتور"],["بوشهر","خارک","",["07733822459"],[],""],["بوشهر","مند","",[],["09031836220"],""],["بوشهر","سیمان دشتی","",["07735341291","07735341249"],[],""],["بوشهر","صنعتی","",["07733440299"],[],""],["بوشهر","گازی بوشهر","",["07733454427"],[],""],["بوشهر","اتمی","",["07731114137","07731117295"],[],""],["گناوه","نیروگاه گناوه","4602",["07733846226","07733548490","07733846250"],[],"اپراتور ، 33846250 داخلی 269"],["چادک","چاهنیک","4307",["07733558499"],[],"اپراتور"],["گناوه","سیاه مکان","2809",["07429144335"],[],"اپراتور"],["چادک","نفت خایز","4311",["07733550358"],[],"اپراتور"],["عسلویه","پارس","7300",["07733554021"],[],"اپراتور"],["برازجان","برازجان 1","4211",["07734234272"],[],"اپراتور"],["برازجان","برازجان 2","4217",["07734263116"],[],"اپراتور"],["برازجان","پشتکوه","4212",["07734212170"],["09175875044"],"اپراتور"],["برازجان","آبپخش","4205",["07733542784"],[],"اپراتور"],["بوشهر","گناوه 1","",[],["09919706432"],""],["بوشهر","ریگ","",["07733833355"],[],""],["بوشهر","تنوب","",["07733242332"],[],""],["بوشهر","برازجان 3","",["07734244884"],[],""],["گناوه","گناوه 2","4614",[],["09917560572"],"اپراتور"],["بوشهر","سیمان دشتستان","",["07734392410"],[],"داخلی 1028"],["برازجان","اتحاد","4222",[],["09906930520"],"اپراتور"],["بوشهر","شبانکاره","4209",["07733562954"],[],""],["بوشهر","فرهنگ","",[],["09175860419"],""],["بوشهر","AOC Center","2798",["07132340306"],[],""],["بوشهر","RDC Center","2780",["07132330004"],[],""],["فارس","RDC Center","2789",[],[],""],["فارس","RDC Center","2802",[],[],""],["بوشهر","رودخله","",[],["09917560574"],""],["بوشهر","ساحل","",["07733148697"],[],""],["گناوه","نفت امید","4609",["07733263275"],[],"اپراتور"],["گناوه","گوره 230","4157",["07733550359"],[],"اپراتور"],["کنگان","اختر","7412",[],["09170831235"],"اپراتور"],["بوشهر","بردخون","",[],["09916846307"],""],["بوشهر","ابدان","",[],["09179166370"],""],["بوشهر","کف مردی","",[],["09107100094"],""],["گناوه","230 دیلم","4118",["07733554022"],[],"اپراتور"],["بوشهر","خدری","4100",[],["09171764527"],""],["بوشهر","زارع","4113",[],["09171703109"],""],["بوشهر","کامران","4112",[],["09173714151"],""],["برازجان","تنگ ارم","4213",[],["09175107835"],"اپراتور"],["بوشهر","دهقائد","",[],["09054657934"],""],["بوشهر","گازی کنگان","",[],["09172702962"],""],["گناوه","بینک","4615",[],[],"اپراتور"],["گناوه","گناوه 230","4600",["07733132623","07733548496"],[],"اپراتور"],["چادک","دشتی جدید","4305",["07733550359"],[],"اپراتور"],["بوشهر","L.N.G","",[],["09178732825"],""],["برازجان","میاندشت","4216",["07733542782"],[],"اپراتور"],["بوشهر","شیرینو","",["07737295582"],[],""],["بوشهر","دشمن زیاری","4117",[],["09173764675"],""],["بوشهر","روشن کار","",[],["09176590639"],""],["بوشهر","نعمتی","",[],["09375276617"],""],["بوشهر","سالار زایی","",[],["09171749282"],""],["بوشهر","هاشمی","",[],["09015798637"],""],["بوشهر","بهادری","",[],["09106694228"],""],["بوشهر","غریبی","",[],["09177779064"],""],["بوشهر","تنگکی","",[],["09178711324"],""],["بوشهر","فرهنگ منش","",[],["09371305358"],""],["بوشهر","اسماعیلی","4147",[],["09171793963"],""],["بوشهر","جهانی","",[],["09173781542"],""],["کنگان","400 کنگان","7401",[],[],"اپراتور"],["کنگان","400 کنگان","7402",[],[],"رییس ناحیه"],["کنگان","400 کنگان","7403",[],[],"نظارت"],["کنگان","400 کنگان","7407",[],[],"نگهبانی"],["عسلویه","400 پارس","7301",[],[],"اپراتور"],["عسلویه","400 پارس","7303",[],[],"رییس ناحیه"],["عسلویه","400 پارس","7304",[],[],"حراست"],["عسلویه","400 پارس","7308",[],[],"ناظر"],["عسلویه","400 پارس","7309",[],[],"ناظر"],["برازجان","230 برازجان","4204",[],[],"ناظر"],["برازجان","230 برازجان","4202",[],[],"ناظر"],["برازجان","230 برازجان","4203",[],[],"رییس ناحیه"],["برازجان","230 برازجان","4220",[],[],"نگهبانی"],["برازجان","میاندشت","4219",[],[],"نگهبانی"],["برازجان","دشتستان","4223",[],[],"حراست"],["گناوه","230 گناوه","4613",[],[],"نگهبانی"],["گناوه","دیلم","4156",[],[],"نگهبانی"],["گناوه","چهارروستایی","4610",[],[],"اپراتور"],["چادک","400 چادک","4306",[],[],"نگهبانی"],["چادک","400 چادک","4303",[],[],"رییس ناحیه"],["چادک","دشتی جدید","4124",[],[],"ناظر"],["بوشهر","بوشهر 2","4121",[],[],"حراست"],["بوشهر","بوشهر 1","4150",[],[],"اپراتور"],["بوشهر","بوشهر 1","4151",[],[],"ناظر"],["بوشهر","تعمیرات","4107",[],[],""],["بوشهر","شجاعی پور","4141",[],[],""],["بوشهر","مرکز کنترل 1","4114",[],[],""],["بوشهر","جان احمدی","4128",[],[],""],["بوشهر","مرکز کنترل 2","4115",[],[],""],["بوشهر","باصولی","4125",[],[],""],["بوشهر","برق منطقه ای","111",[],[],""],["بوشهر","سلحشور","4126",[],[],""],["بوشهر","بهره برداری شیراز","130",[],[],""],["بوشهر","زنده بودی","4127",[],[],""],["بوشهر","شهید پور","4129",[],[],""],["بوشهر","بهنام ور","4133",[],[],""],["بوشهر","طاهرزاده","4131",[],[],""],["بوشهر","دشتی","4132",[],[],""],["بوشهر","نوایی","4140",[],[],""],["بوشهر","ازادمهر","4105",[],[],""],["بوشهر","شهابی","4143",[],[],""],["بوشهر","حمادی","4135",[],[],""],["بوشهر","شریفی","4136",[],[],""],["بوشهر","دهقان کللی","4137",[],[],""],["بوشهر","خورده بین","4138",[],[],""],["بوشهر","محمدی","4146",[],[],""],["بوشهر","تمیمی","4145",[],[],""],["بوشهر","حسامی","4138",[],[],""],["بوشهر","نگهبانی","4144",[],[],""],["بوشهر","کاشفی","4130",[],[],""],["بوشهر","مرکز کنترل PLC","4116",[],[],"از کادر پایین تصویر ۲"],["بوشهر","اداره بندر DG","",["07731661870"],["09177178028"],"از کادر پایین تصویر ۲"]];
+function phImport(){
+  if ((PH_OV.imp || 0) >= 2) return;
+  var AMAP = {'چادک':'چغادک'}, ROLE = {'رییس ناحیه':'رئیس ناحیه','رئیس ناحیه':'رئیس ناحیه','ناظر':'ناظر','نظارت':'نظارت','نگهبانی':'نگهبانی','حراست':'حراست'};
+  function put(row, nw, inner){
+    var o = {a:row.a, p:row.p, plc:row.plc || '', d:row.d || '', i:row.i || '', m:row.m || ''};
+    nw.plc.forEach(function(n){ o.plc = o.plc ? o.plc + ' - ' + n : n; });
+    nw.d.forEach(function(n){ o.d = o.d ? o.d + '\n' + n : n; });
+    nw.m.forEach(function(n){ o.m = o.m ? o.m + '\n' + n : n; });
+    if (inner && !o.i && nw.d.length) o.i = inner;
+    PH_OV.ed[row.id] = o;
+  }
+  PH_IMP.forEach(function(q){
+    var A = AMAP[q[0]] || q[0], N = q[1], note = q[5] || '', role = ROLE[note] || '', rows = phRows(), nw = {plc:[], d:[], m:[]}, anchor = null;
+    var all = {plc: q[2] ? [q[2]] : [], d: q[3], m: q[4]};
+    ['plc','d','m'].forEach(function(k){ all[k].forEach(function(n){
+      var h = phDup(k, n); if (h){ if (k === 'plc' && !anchor) anchor = h; return; }
+      if (nw[k].some(function(y){ return phNum(y) === phNum(n); })) return;
+      nw[k].push(k === 'plc' ? phNum(n) : faDigits(n));
+    }); });
+    if (!anchor){
+      var nA = phNorm(A), byName = function(nm){ var nn = phNorm(nm); return rows.filter(function(r){ return phNorm(r.a) === nA && phNorm(r.p) === nn; }); };
+      var c = role ? byName(N + ' - ' + role) : byName(N);
+      if (c.length) anchor = c.filter(function(r){ return r.k === 's'; })[0] || c[0];
+    }
+    if (!nw.plc.length && !nw.d.length && !nw.m.length) return;
+    var inner = (/داخلی\s*(\d+)/.exec(note) || [])[1] || '';
+    if (anchor) put(anchor, nw, inner);
+    else PH_OV.add.push({a:A, p:role ? N + ' - ' + role : N, plc:nw.plc.join(' - '), d:nw.d.join('\n'), i:nw.d.length ? inner : '', m:nw.m.join('\n'), k:role ? 'r' : 's'});
+  });
+  PH_OV.imp = 2; phSave();
+}
+phImport();
 function phRows(){
   var out = PH_BASE.map(function(r,i){ var o = PH_OV.plc['b'+i]; return {id:'b'+i, a:r[0], p:r[1], plc:o !== undefined ? o : r[2], d:r[3], i:r[4], m:r[5], k:r[6]}; });
   PH_OV.add.forEach(function(r,i){ var o = PH_OV.plc['n'+i]; out.push({id:'n'+i, a:r.a, p:r.p, plc:o !== undefined ? o : r.plc, d:r.d || '', i:r.i || '', m:r.m || '', k:r.k || 's'}); });
@@ -2260,7 +2296,7 @@ function phBack(){ PH_PAGE = ''; PH_EDIT = null; render(); fadeStage(); $('desk'
 function phDel(r){ if (!window.confirm('شماره های «' + r.p + '» از دفترچه ی تلفن حذف شود؟')) return; PH_OV.del[r.id] = 1; phSave(); toast('حذف شد'); render(); }
 function phPosts(area){ var out = (POSTS[area] || []).slice(); return out; }
 function phSel(opts, val, ph){ var s = el('select','mi'); var o0 = document.createElement('option'); o0.value = ''; o0.textContent = ph; s.appendChild(o0); var list = opts.slice(); if (val && list.indexOf(val) < 0) list.unshift(val); list.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); }); s.value = val || ''; return s; }
-function phFind(A, P){ var na = phNorm(A), np = phNorm(P), all = phRows().filter(function(r){ return r.k === 's' && phNorm(r.p) === np; }); var ex = all.filter(function(r){ return phNorm(r.a) === na; })[0]; if (ex) return ex; return all.length === 1 ? all[0] : null; }
+function phFind(A, P){ var na = phNorm(A), np = phNorm(P), all = phRows().filter(function(r){ return phNorm(r.p) === np; }); var ex = all.filter(function(r){ return phNorm(r.a) === na; })[0]; if (ex) return ex; return all.length === 1 ? all[0] : null; }
 function renderPhAdd(page){
   var row = PH_EDIT ? phRows().filter(function(r){ return r.id === PH_EDIT; })[0] : null, edit = !!row;
   var card = el('div','mcard'); page.appendChild(card);
@@ -2269,17 +2305,18 @@ function renderPhAdd(page){
   var F = {};
   function fld(key, label, node){ var w = el('div','mlf'), s = el('span'); s.textContent = label; w.appendChild(s); w.appendChild(node); g.appendChild(w); F[key] = node; return node; }
   function inp(val, dir){ var x = el('input','mi'); x.type = 'text'; x.value = val || ''; x.setAttribute('autocomplete','off'); if (dir) x.setAttribute('dir', dir); return x; }
-  /* area and post come from the same lists as the PLC form (AREAS / POSTS[area]) */
-  var a = fld('a', 'ناحیه', phSel(AREAS, row ? row.a : '', 'انتخاب ناحیه'));
-  var p = fld('p', 'نام پست', phSel(phPosts(a.value), row ? row.p : '', 'انتخاب نام پست'));
-  function posts(keep){ var cur = keep ? p.value : ''; p.innerHTML = ''; var o0 = document.createElement('option'); o0.value = ''; o0.textContent = a.value ? 'انتخاب نام پست' : 'ابتدا ناحیه را انتخاب کنید'; p.appendChild(o0); var list = phPosts(a.value); if (cur && list.indexOf(cur) < 0) list.unshift(cur); list.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; p.appendChild(o); }); p.value = cur; }
-  a.addEventListener('change', function(){ posts(false); }); posts(true);
-  var kind = null, num = null, intr = null, wI = null;
+  function dig(x, max){ x.setAttribute('inputmode','numeric'); x.setAttribute('pattern','[0-9]*'); x.addEventListener('input', function(){ var v = faDigits(x.value).replace(/\D/g,''); if (max) v = v.slice(0, max); if (v !== x.value) x.value = v; }); return x; }   /* digits only */
+  /* area: a list; post / person: a list of the area's posts and known names, but any text can be typed */
+  var areas = AREAS.slice(); phRows().forEach(function(r){ if (areas.indexOf(r.a) < 0) areas.push(r.a); });
+  var a = fld('a', 'ناحیه', phSel(areas, row ? row.a : '', 'انتخاب ناحیه'));
+  var p = fld('p', 'نام پست/شخص', inp(row ? row.p : '')); p.setAttribute('dir','auto'); p.placeholder = 'انتخاب از فهرست یا تایپ نام پست / شخص';
+  makeCombo(p, {opts: function(){ var seen = {}, out = []; (POSTS[a.value] || []).concat(phRows().filter(function(r){ return !a.value || r.a === a.value; }).map(function(r){ return r.p; })).forEach(function(v){ var k = phNorm(v); if (v && !seen[k]){ seen[k] = 1; out.push(v); } }); return out; }, emptyMsg: function(){ return 'نام پست یا شخص را تایپ کنید'; }}, function(){});
+  var Fp = null, Fd = null, Fi = null, Fm = null;
   if (!edit){
-    kind = el('select','mi'); ['plc','d','m'].forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = PH_KIND[k]; kind.appendChild(o); }); fld('k', 'نوع شماره', kind);
-    num = fld('n', 'شماره تلفن', inp('', 'ltr')); num.setAttribute('inputmode','tel');
-    intr = fld('i', 'داخلی (اختیاری)', inp('', 'ltr')); wI = intr.parentNode;
-    var upd = function(){ wI.style.display = kind.value === 'd' ? '' : 'none'; num.placeholder = kind.value === 'plc' ? 'مثلاً 3221' : kind.value === 'm' ? 'مثلاً 09171234567' : 'مثلاً 07138226436'; }; kind.addEventListener('change', upd); upd();
+    Fp = fld('plc', 'تلفن PLC', dig(inp('', 'ltr'), 5)); Fp.placeholder = 'مثلاً 3221';
+    Fd = fld('d', 'تلفن مستقیم', dig(inp('', 'ltr'), 11)); Fd.placeholder = 'مثلاً 07138226436';
+    Fi = fld('i', 'داخلی (اختیاری)', dig(inp('', 'ltr'), 6));
+    Fm = fld('m', 'تلفن همراه', dig(inp('', 'ltr'), 11)); Fm.placeholder = 'مثلاً 09171234567';
   } else {
     fld('plc', 'تلفن PLC', inp(row.plc, 'ltr')); var td = el('textarea','mi'); td.rows = 2; td.value = row.d || ''; td.setAttribute('dir','ltr'); fld('d', 'تلفن مستقیم', td);
     fld('i', 'داخلی', inp(row.i, 'ltr')); var tm = el('textarea','mi'); tm.rows = 2; tm.value = row.m || ''; tm.setAttribute('dir','auto'); fld('m', 'تلفن همراه', tm);
@@ -2290,30 +2327,31 @@ function renderPhAdd(page){
   function dupMsg(h, k, n){ return 'شماره ' + n + ' تکراری است؛ قبلاً به عنوان ' + PH_KIND[k] + ' برای «' + h.a + ' - ' + h.p + '» ثبت شده است.'; }
   sv.addEventListener('click', function(){
     err.textContent = ''; var A = a.value.trim(), P = p.value.trim();
-    if (!A || !P){ fail('لطفا ناحیه و نام پست را از فهرست انتخاب کنید'); return; }
+    if (!A || !P){ fail('لطفا ناحیه را انتخاب و نام پست/شخص را وارد کنید'); return; }
     if (!edit){
-      var k = kind.value, n = faDigits(num.value.trim()).replace(/\s+/g,'');
-      if (!n){ fail('لطفا شماره تلفن را وارد کنید'); return; }
-      if (!phOk(k, n)){ fail('شماره ی ' + PH_KIND[k] + ' معتبر نیست'); return; }
-      var h = phDup(k, n); if (h){ fail(dupMsg(h, k, n)); return; }
-      var ex = phFind(A, P), iv = faDigits(intr.value.trim());
+      var vals = {plc: faDigits(Fp.value.trim()), d: faDigits(Fd.value.trim()), m: faDigits(Fm.value.trim())}, iv = faDigits(Fi.value.trim()), ks = ['plc','d','m'].filter(function(k){ return vals[k]; }), bad = '';
+      if (!ks.length){ fail('لطفا حداقل یکی از شماره های تلفن PLC، مستقیم یا همراه را وارد کنید'); return; }
+      ks.forEach(function(k){ if (bad) return; if (!phOk(k, vals[k])){ bad = 'شماره ی ' + PH_KIND[k] + ' معتبر نیست'; return; } var h = phDup(k, vals[k]); if (h) bad = dupMsg(h, k, vals[k]); });
+      if (bad){ fail(bad); return; }
+      var ex = phFind(A, P);
       if (ex){
         var o = {a:ex.a, p:ex.p, plc:ex.plc || '', d:ex.d || '', i:ex.i || '', m:ex.m || ''};
-        if (k === 'plc') o.plc = o.plc ? o.plc + ' - ' + n : n; else if (k === 'd'){ o.d = o.d ? o.d + '\n' + n : n; if (iv) o.i = o.i ? o.i + ' - ' + iv : iv; } else o.m = o.m ? o.m + '\n' + n : n;
+        if (vals.plc) o.plc = o.plc ? o.plc + ' - ' + vals.plc : vals.plc;
+        if (vals.d){ o.d = o.d ? o.d + '\n' + vals.d : vals.d; if (iv) o.i = o.i ? o.i + ' - ' + iv : iv; }
+        if (vals.m) o.m = o.m ? o.m + '\n' + vals.m : vals.m;
         PH_OV.ed[ex.id] = o;
-      } else PH_OV.add.push({a:A, p:P, plc:k === 'plc' ? n : '', d:k === 'd' ? n : '', i:k === 'd' ? iv : '', m:k === 'm' ? n : '', k:'s'});
+      } else PH_OV.add.push({a:A, p:P, plc:vals.plc, d:vals.d, i:vals.d ? iv : '', m:vals.m, k:'s'});
     } else {
-      var o2 = {a:A, p:P, plc:F.plc.value.trim(), d:F.d.value.trim(), i:F.i.value.trim(), m:F.m.value.trim()}, old = phNums(row), bad = '';
-      ['plc','d','m'].forEach(function(k2){ if (bad) return; var cur = phNums(o2)[k2], src = k2 === 'plc' ? o2.plc : k2 === 'd' ? o2.d : o2.m, toks = src.match(k2 === 'plc' ? /\d+/g : /[0-9۰-۹]{5,}/g) || [];
-        for (var q = 0; q < toks.length; q++){ var t = toks[q], nn = phNum(t); if (old[k2].indexOf(nn) >= 0) continue; if (!phOk(k2, t)){ bad = 'شماره ی ' + t + ' برای ' + PH_KIND[k2] + ' معتبر نیست'; return; } var hh = phDup(k2, t, row.id); if (hh){ bad = dupMsg(hh, k2, t); return; } if (cur.indexOf(nn) !== cur.lastIndexOf(nn)){ bad = 'شماره ی ' + t + ' در همین ردیف تکراری است'; return; } } });
-      if (bad){ fail(bad); return; }
+      var o2 = {a:A, p:P, plc:F.plc.value.trim(), d:F.d.value.trim(), i:F.i.value.trim(), m:F.m.value.trim()}, old = phNums(row), bad2 = '';
+      ['plc','d','m'].forEach(function(k2){ if (bad2) return; var cur = phNums(o2)[k2], src = k2 === 'plc' ? o2.plc : k2 === 'd' ? o2.d : o2.m, toks = src.match(k2 === 'plc' ? /\d+/g : /[0-9۰-۹]{5,}/g) || [];
+        for (var q = 0; q < toks.length; q++){ var t = toks[q], nn = phNum(t); if (old[k2].indexOf(nn) >= 0) continue; if (!phOk(k2, t)){ bad2 = 'شماره ی ' + t + ' برای ' + PH_KIND[k2] + ' معتبر نیست'; return; } var hh = phDup(k2, t, row.id); if (hh){ bad2 = dupMsg(hh, k2, t); return; } if (cur.indexOf(nn) !== cur.lastIndexOf(nn)){ bad2 = 'شماره ی ' + t + ' در همین ردیف تکراری است'; return; } } });
+      if (bad2){ fail(bad2); return; }
       PH_OV.ed[row.id] = o2;
     }
     phSave(); toast('شماره تلفن ثبت شد'); phBack();
   });
   markTab();
 }
-
 function phSync(area, post, phone){   // PLC form: station PLC phone -> phone book (fix a different number, or add a missing station)
   phone = faDigits(String(phone || '')).replace(/\D/g,''); post = String(post || '').trim();
   if (!post || !/^\d{4}$/.test(phone)) return;
@@ -2359,7 +2397,7 @@ function renderPhone(){
     var t = el('div','mtitle'); t.textContent = 'تعداد: ' + list.length; box.appendChild(t);
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = 'مورد مطابقی پیدا نشد.'; box.appendChild(e1); return; }
     var wrap = el('div','mscroll nofit'), tb = el('table','mrt'), thd = document.createElement('thead'), tr = document.createElement('tr');
-    ['ردیف','ناحیه','نام پست','تلفن PLC','تلفن مستقیم','تلفن همراه'].concat(phAdm() ? ['عملیات'] : []).forEach(function(c){ var th = document.createElement('th'); th.textContent = c; tr.appendChild(th); }); thd.appendChild(tr); tb.appendChild(thd);
+    ['ردیف','ناحیه','نام پست/شخص','تلفن PLC','تلفن مستقیم','تلفن همراه'].concat(phAdm() ? ['عملیات'] : []).forEach(function(c){ var th = document.createElement('th'); th.textContent = c; tr.appendChild(th); }); thd.appendChild(tr); tb.appendChild(thd);
     var tbd = document.createElement('tbody');
     list.forEach(function(r,i){
       var row = document.createElement('tr');
@@ -4949,6 +4987,8 @@ function dcfFix(r){   if (r && r.station === 'دهقاید') r.station = 'دهق
   return r;
 }
 function dcfLoad(){ try { var a = JSON.parse(localStorage.getItem(DCF_KEY) || '[]'); return Array.isArray(a) ? a.map(dcfFix) : []; } catch(e){ return []; } }
+function dcfMine(r){ return !session || session.admin || (r.uid ? r.uid === session.u : String(r.user || '') === String(session.name || session.u || '')); }   /* a user sees only the data-collection records he registered; the admin sees all */
+function dcfVis(){ return dcfLoad().filter(dcfMine); }
 function dcfSave(a){ try { localStorage.setItem(DCF_KEY, JSON.stringify(a)); } catch(e){} }
 function dcfNk(s){ return String(s == null ? '' : s).replace(/[‌‎‏]/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim(); }
 function dcfOffices(){ return Object.keys(dcfD().st); }
@@ -5440,7 +5480,7 @@ function renderDcf(page, h){
 }
 /* ---- «ذخیره ی Excel»: date range of the archive (like the saved forms box); several offices → one zip, folder per registration date ---- */
 function dcfBase(o){ return (dcfD().fn[o] || ('اداره بهره برداری ' + o + '.xlsx')).replace(/\.xlsx$/i, ''); }
-function dcfInRange(f, t){ return dcfLoad().filter(function(r){ var k = dkey(r.date); return k >= f && k <= t; }); }
+function dcfInRange(f, t){ return dcfVis().filter(function(r){ var k = dkey(r.date); return k >= f && k <= t; }); }
 function dcfZipRange(recs, fs, ts, ok, bad, trim){
   var zip = new JSZip(), groups = {}, chain = Promise.resolve();
   recs.forEach(function(r){ var d = String(dkey(r.date) || 'nodate'), g = groups[d] || (groups[d] = {}); (g[r.office] = g[r.office] || []).push(r); });
@@ -5515,8 +5555,8 @@ function dcfMergeSt(recs){   // several records of one station (different days) 
 function dcfCommit(src){
   var rec = dcfClone(src), all = dcfLoad(), ix = -1;
   if (rec.id) all.forEach(function(x, i){ if (x.id === rec.id) ix = i; });   // an edited record is saved over itself (even if station / line changed)
-  rec.date = faDigits(src.date || (info && info.date) || jalaliToday() || ''); rec.user = (session && (session.name || session.u)) || '';
-  if (ix < 0) all.forEach(function(x, i){ if (ix < 0 && x.office === rec.office && dcfNk(x.station) === dcfNk(rec.station) && dkey(x.date) === dkey(rec.date)){ ix = i; rec.devs = x.devs.concat(rec.devs); rec.id = x.id; } });   // same station, same day → the device is added to that day's record
+  rec.date = faDigits(src.date || (info && info.date) || jalaliToday() || ''); rec.user = (session && (session.name || session.u)) || ''; rec.uid = (session && session.u) || '';
+  if (ix < 0) all.forEach(function(x, i){ if (ix < 0 && dcfMine(x) && x.office === rec.office && dcfNk(x.station) === dcfNk(rec.station) && dkey(x.date) === dkey(rec.date)){ ix = i; rec.devs = x.devs.concat(rec.devs); rec.id = x.id; } });   // same station, same day → the device is added to that day's record
   if (!rec.id) rec.id = 'd' + Date.now() + Math.floor(Math.random() * 1000);
   if (ix >= 0) all[ix] = rec; else all.push(rec);
   all = all.filter(function(x){ return x === rec || x.id !== rec.id; });
@@ -5565,7 +5605,7 @@ function dcfShowImage(rec){
 
 /* ---- report of the stations registered in «برداشت اطلاعات» (registered / not yet registered), on screen and as Excel ---- */
 function dcfRepRows(office, status){
-  var all = dcfLoad(), rows = [], sum = [], k = 0;
+  var all = dcfVis(), rows = [], sum = [], k = 0;
   dcfOffices().forEach(function(o){
     if (office && o !== office) return; var tot = 0, reg = 0;
     dcfStations(o).forEach(function(st){
@@ -5626,7 +5666,7 @@ function renderDcfl(page, h){
   var w1 = el('div','mlf'), s1 = el('span'); s1.textContent = 'اداره بهره برداری'; w1.appendChild(s1); w1.appendChild(so); var w2 = el('div','mlf'), s2 = el('span'); s2.textContent = 'جستجوی ایستگاه'; w2.appendChild(s2); w2.appendChild(q); fg.appendChild(w1); fg.appendChild(w2);
   var list = el('div','dcfl'); card.appendChild(list);
   function draw(){
-    list.innerHTML = ''; var all = dcfLoad(), offs = dcfOffices(), n = 0;
+    list.innerHTML = ''; var all = dcfVis(), offs = dcfOffices(), n = 0;
     var f = all.filter(function(r){ return (!DCF_FILT.o || r.office === DCF_FILT.o) && (!DCF_FILT.q.trim() || normFa(r.station).indexOf(normFa(DCF_FILT.q)) >= 0); });
     offs.forEach(function(o){
       var g = f.filter(function(r){ return r.office === o; }); if (!g.length) return;
@@ -5909,6 +5949,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.131', d:'2.2.22', items:[{adm:'دفترچه تلفن: لیست شماره های ارسالی اضافه شد (شماره های تکراری ثبت نمی شود و شماره ی جدید یک پست / شخص به ردیف قبلی او اضافه می شود)؛ ستون «نام پست/شخص»؛ در افزودن شماره، نام پست/شخص قابل تایپ است و شماره های PLC، مستقیم و همراه هر کدام فیلد عددی جدا دارند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.130', d:'2.2.21', items:[{adm:'بایگانی برداشت اطلاعات: هر کاربر فقط رکوردهایی را می بیند که خودش ثبت کرده؛ ادمین همه را می بیند. ثبت روز تکراری یک ایستگاه فقط به رکورد خود همان کاربر اضافه می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.129', d:'2.2.20', items:[{adm:'فرم و Excel برداشت اطلاعات: TPS Terminal با برند Dimat فقط مدل TPU-1 و کارت های ATPU, MWTU, IPTU 1, IPTU 2, IDTU دارد؛ برند SELTA مدل STE-N2 کارت های BBPU, BBPU, TPU BF, CMU ADV, DPU دارد؛ جدول فرم و خروجی Excel و تصویر مطابق برند و مدل انتخابی ساخته می شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.128', d:'2.2.19', items:[{adm:'خروجی Excel و تصویر برداشت اطلاعات: بخش TPS Terminal فقط وقتی تیکش زده شده و اطلاعاتی در آن وارد شده در خروجی می آید؛ در غیر این صورت جدول با PowerSupply Card بخش PLC Terminal تمام می شود و جدول زیر آن نمایش داده نمی شود.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.127', d:'2.2.18', items:[{adm:'ذخیره ی Excel برداشت اطلاعات: خطای نسخه ی 2.2.17 که جدول های شیت ایستگاه ها را در همه ی خروجی های Excel به هم می ریخت برطرف شد؛ شیت ها و جدول ها دوباره دقیقاً مثل قبل در جای خودشان نوشته می شوند.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
