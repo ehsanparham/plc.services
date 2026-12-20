@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.134">
-<meta name="app-display-version" content="2.2.25">
+<meta name="app-version" content="1.9.135">
+<meta name="app-display-version" content="2.2.26">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.25</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.26</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.25</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.26</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -3079,7 +3079,7 @@ function saveRangeZip(f, t, fs, ts){
     var post = safeName(V[R.post]), line = safeName(V[R.line]), num = lineNumOf(r.form, V), d = dayStamp(r.date);
     var gk = [post, line, num, d].join('|');
     var g = groups[gk]; if (!g){ g = groups[gk] = {post: post, line: line, num: num, d: d, f: {}}; order.push(gk); }
-    var cur = g.f[r.form]; if (!cur || r.ts >= cur.ts) g.f[r.form] = r;
+    (g.f[r.form] = g.f[r.form] || []).push(r);   /* every form of the day is kept: two PLC forms of the same station and line are PLC(1) and PLC(2) */
   });
   if (!order.length) return 0;
   var zname = 'PLC Services(' + fs + ')_(' + ts + ').zip', zip = new JSZip(), used = {}, chain = Promise.resolve();
@@ -3087,8 +3087,13 @@ function saveRangeZip(f, t, fs, ts){
     var g = groups[gk], fn = [g.post, g.line].filter(Boolean).join('_'); fn = [fn ? '(' + fn + ')' : '', g.num].filter(Boolean).join('_') || 'Station';   /* the day is the parent folder: no date in the station folder name */
     var base = fn, c = 2, dk0 = g.d + '/'; while (used[dk0 + fn.toLowerCase()]) fn = base + '_' + (c++); used[dk0 + fn.toLowerCase()] = 1;
     ['plc','lmu','selta','abb','dimat'].forEach(function(k){
-      var r = g.f[k]; if (!r) return; var sh = shByKey(k);
-      chain = chain.then(function(){ return buildBlob(sh, recVals(r)).then(function(b){ zip.file((g.d ? g.d.replace(/\D/g, '') + '/' : '') + fn + '/' + nameAll(sh, r.vals, r.date) + '.xlsx', b);  /* one folder per day (14050927), then one folder per station */ }); });
+      var arr = g.f[k]; if (!arr || !arr.length) return; var sh = shByKey(k);
+      arr.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+      arr.forEach(function(r, ri){
+        chain = chain.then(function(){ return buildBlob(sh, recVals(r)).then(function(b){
+          var nm = nameAll(sh, r.vals, r.date); if (arr.length > 1) nm = NAMEPFX[k] + '(' + (ri + 1) + ')' + nm.slice(String(NAMEPFX[k]).length);   /* PLC(1)_603_1405-09-01 */
+          zip.file((g.d ? g.d.replace(/\D/g, '') + '/' : '') + fn + '/' + nm + '.xlsx', b);  /* one folder per day (14050927), then one folder per station */ }); });
+      });
     });
   });
   function fail(e){ console.error(e); toast('خطا در ساخت فایل فشرده: ' + (e && e.message || e)); }
@@ -5973,6 +5978,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.135', d:'2.2.26', items:[{adm:'ذخیره ی فرم ها بر اساس تاریخ (فایل فشرده): اگر برای یک ایستگاه، یک شماره خط و یک تاریخ بیش از یک فرم از یک نوع (PLC، LMU، SELTA، ABB، Dimat) ثبت شده باشد، همه ی آن ها ذخیره می شوند و نام فایل ها به صورت PLC(1)_603_1405-09-01 و PLC(2)_603_1405-09-01 است. قبلاً فقط آخرین فرم هر نوع ذخیره می شد.', usr:'در ذخیره ی فرم ها بر اساس تاریخ، چند فرم هم نوع یک ایستگاه و خط با شماره (1)، (2) و … ذخیره می شوند.'}]},
     {v:'1.9.134', d:'2.2.25', items:[{adm:'پشتیبان گیری و بازیابی: فرم، برداشت اطلاعات، مأموریت یا لوکیشنی که بعد از بازیابی قبلی ویرایش شده باشد، با بازیابی بعدی به روز می شود (نسخه ی جدیدتر ماندگار است)؛ چک لیست روزانه (Daily Telecom Monitor) و نام های ناظر هم در فایل پشتیبان ذخیره می شوند. پیام بازیابی تعداد رکوردهای به روز شده را هم می نویسد.', usr:'پشتیبان گیری حالا چک لیست روزانه و نام های ناظر را هم ذخیره می کند و ویرایش ها هم با بازیابی منتقل می شوند.'}]},
     {v:'1.9.133', d:'2.2.24', items:[{adm:'فرم برداشت اطلاعات: BBPU دوم در SELTA مدل STE-N2 مثل کارت UB یک چک باکس دارد و در حالت عادی خاموش است؛ در Excel و تصویر فقط کارت های UB، E1 و BBPU دوم که اطلاعاتشان وارد شده می آیند و جدول دستگاهی که چیزی در آن وارد نشده (وقتی دستگاه دیگری اطلاعات دارد) در خروجی نیست. شماره خط های سیکل ترکیبی گناوه (825 و 835) که در فرم برداشت اطلاعات وارد شده بود به برنامه اضافه شد.', usr:'در فرم برداشت اطلاعات BBPU دوم (STE-N2) با چک باکس فعال می شود و جدول های خالی در Excel و تصویر نمی آیند.'}]},
     {v:'1.9.132', d:'2.2.23', items:[{adm:'داده های مشترک از فایل پشتیبان ادمین به برنامه اضافه شد: لوکیشن ۷ ایستگاه، شماره خط های ایستگاه ها، شماره خط جدید پست دهرم (موشگان) و شماره ی PLC پست های موشگان، جهاد و نیروگاه جهرم.', usr:'لوکیشن چند ایستگاه و شماره خط های ایستگاه ها به برنامه اضافه شد.'}]},
