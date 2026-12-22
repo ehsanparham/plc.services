@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.135">
-<meta name="app-display-version" content="2.2.26">
+<meta name="app-version" content="1.9.137">
+<meta name="app-display-version" content="2.2.28">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.26</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.28</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.26</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.28</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2635,6 +2635,7 @@ function buildBlob(sh, vals){
         } else if (c.input){
           var def = (c.text === undefined ? '' : String(c.text));
           var v = (vals[c.ref] !== undefined) ? vals[c.ref] : (DEFAULTS[sh.key] && DEFAULTS[sh.key][c.ref] !== undefined ? DEFAULTS[sh.key][c.ref] : def);
+          if (sh.key === 'lmu' && /^(R22|R23|M27|M28|M29|M30)$/.test(c.ref) && /^[+\-\u2212\u00b1]?\s*[\d\u06F0-\u06F9\u0660-\u0669][\d\u06F0-\u06F9\u0660-\u0669.,\u066B]*$/.test(String(v).trim())) v = '\u202A' + String(v).trim() + '\u202C';   /* level / signal numbers: the + or - sign stays on the LEFT of the number, even in a right-to-left cell */
           if (v !== def) xml = setCell(xml, c.ref, v);
         } else if (c.labelInput){
           var u = ((vals[c.ref] !== undefined) ? vals[c.ref] : labelDefault(c)).trim();
@@ -3618,6 +3619,7 @@ function renderMam(page, h, mode){
     var list = mode === 'add' ? MAM.recs.filter(function(r){ return !!lastId && r.id === lastId; }) : mamRange(FR.from, FR.to).slice().reverse(); lbox.innerHTML = '';   /* report: newest mission first */
     if (mode === 'add') info2.textContent = list.length ? '' : 'مأموریتی که ثبت کنید، همین جا نمایش داده می شود'; else info2.textContent = list.length ? (list.length + ' مأموریت' + (MAM.recs.length !== list.length ? ' از ' + MAM.recs.length + ' مورد ثبت شده' : ' ثبت شده')) : (MAM.recs.length ? 'در این بازه مأموریتی ثبت نشده است' : 'هنوز مأموریتی ثبت نشده است');
     if (!list.length) return;
+    function mkTbl(list){   /* one table (row numbers start from 1 in every table) */
     var wrap = el('div','mscroll'), tb = el('table','mrt mamtb'), thd = document.createElement('thead'), htr = document.createElement('tr');
     var allCb = document.createElement('input'); allCb.type = 'checkbox'; allCb.title = 'انتخاب همه'; allCb.checked = list.every(function(r){ return sel[r.id]; });
     allCb.addEventListener('change', function(){ list.forEach(function(r){ sel[r.id] = allCb.checked; }); drawList(); });
@@ -3633,7 +3635,20 @@ function renderMam(page, h, mode){
       e2.addEventListener('click', function(){ if (confirm('این مأموریت حذف شود؟')){ MAM.recs = MAM.recs.filter(function(x){ return x.id !== r.id; }); if (editId === r.id){ editId = null; okBtn.textContent = '✅ ثبت مأموریت'; loadForm(null); } mamSave(); drawList(); } });
       td.appendChild(e1); td.appendChild(e2); tr.appendChild(td); tbd.appendChild(tr);
     });
-    tb.appendChild(tbd); wrap.appendChild(tb); lbox.appendChild(wrap);
+    tb.appendChild(tbd); wrap.appendChild(tb); return wrap; }
+    if (mode === 'add'){ lbox.appendChild(mkTbl(list)); return; }
+    /* archive: a separate table for every Jalali month (by start date), with a title and the number of missions above it */
+    var groups = [], gi = {};
+    list.forEach(function(r){ var k = Math.floor(dkey(r.d1) / 100); if (!(k in gi)){ gi[k] = groups.length; groups.push({k: k, a: []}); } groups[gi[k]].a.push(r); });
+    groups.sort(function(x, y){ return y.k - x.k; });
+    groups.forEach(function(g){
+      var yy = Math.floor(g.k / 100), mm = g.k % 100;
+      var h1 = el('div'); h1.textContent = (mm >= 1 && mm <= 12 ? JMN[mm - 1] + ' ماه ' + yy + ' :' : 'بدون تاریخ معتبر :');
+      h1.style.cssText = 'text-align:center;font-family:"FaTitr","FaNazanin",Tahoma,sans-serif;font-weight:700;font-size:19px;margin:14px 0 2px';
+      var h2 = el('div'); h2.textContent = String(g.a.length).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }) + ' مورد ثبت شده است.';
+      h2.style.cssText = 'text-align:center;font-family:"FaNazanin",Tahoma,sans-serif;font-weight:700;font-size:16px;margin:0 0 6px';
+      lbox.appendChild(h1); lbox.appendChild(h2); lbox.appendChild(mkTbl(g.a));
+    });
   }
   drawList();
   if (mode === 'add' && MAM_EDIT){ var er = MAM.recs.filter(function(x){ return x.id === MAM_EDIT; })[0]; if (er){ editId = er.id; loadForm(er); okBtn.textContent = '💾 ذخیره ی تغییرات'; note('در حال ویرایش مأموریت؛ پس از اصلاح، دکمه ی ذخیره را بزنید', true); } }
@@ -5978,6 +5993,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.137', d:'2.2.28', items:[{adm:'بایگانی مأموریت ها: برای هر ماه شمسی (بر اساس تاریخ شروع) یک جدول جدا ساخته می شود. بالای هر جدول، وسط صفحه، عنوان ماه با فونت B Titr (مثل «آذر ماه 1405 :») و زیر آن تعداد مأموریت ها با فونت B Nazanin (مثل «۱۳ مورد ثبت شده است.») نوشته می شود. ردیف ها در هر جدول از ۱ شروع می شوند و جدول ماه جدیدتر بالاتر است.', usr:'بایگانی مأموریت ها حالا برای هر ماه جدول جدا دارد، با عنوان ماه و تعداد مأموریت های همان ماه بالای جدول.'}]},
+    {v:'1.9.136', d:'2.2.27', items:[{adm:'خروجی Excel فرم LMU: علامت + یا - اعداد اندازه ی لول قبل و بعد از LMU و سطح سیگنال ها (ورودی، خروجی، فرستنده، گیرنده) سمت چپ عدد نوشته می شود، مثلاً -2.3 یا +3.2 (قبلاً سمت راست عدد می افتاد).', usr:'علامت + و - اعداد سطح سیگنال در Excel فرم LMU سمت چپ عدد است.'}]},
     {v:'1.9.135', d:'2.2.26', items:[{adm:'ذخیره ی فرم ها بر اساس تاریخ (فایل فشرده): اگر برای یک ایستگاه، یک شماره خط و یک تاریخ بیش از یک فرم از یک نوع (PLC، LMU، SELTA، ABB، Dimat) ثبت شده باشد، همه ی آن ها ذخیره می شوند و نام فایل ها به صورت PLC(1)_603_1405-09-01 و PLC(2)_603_1405-09-01 است. قبلاً فقط آخرین فرم هر نوع ذخیره می شد.', usr:'در ذخیره ی فرم ها بر اساس تاریخ، چند فرم هم نوع یک ایستگاه و خط با شماره (1)، (2) و … ذخیره می شوند.'}]},
     {v:'1.9.134', d:'2.2.25', items:[{adm:'پشتیبان گیری و بازیابی: فرم، برداشت اطلاعات، مأموریت یا لوکیشنی که بعد از بازیابی قبلی ویرایش شده باشد، با بازیابی بعدی به روز می شود (نسخه ی جدیدتر ماندگار است)؛ چک لیست روزانه (Daily Telecom Monitor) و نام های ناظر هم در فایل پشتیبان ذخیره می شوند. پیام بازیابی تعداد رکوردهای به روز شده را هم می نویسد.', usr:'پشتیبان گیری حالا چک لیست روزانه و نام های ناظر را هم ذخیره می کند و ویرایش ها هم با بازیابی منتقل می شوند.'}]},
     {v:'1.9.133', d:'2.2.24', items:[{adm:'فرم برداشت اطلاعات: BBPU دوم در SELTA مدل STE-N2 مثل کارت UB یک چک باکس دارد و در حالت عادی خاموش است؛ در Excel و تصویر فقط کارت های UB، E1 و BBPU دوم که اطلاعاتشان وارد شده می آیند و جدول دستگاهی که چیزی در آن وارد نشده (وقتی دستگاه دیگری اطلاعات دارد) در خروجی نیست. شماره خط های سیکل ترکیبی گناوه (825 و 835) که در فرم برداشت اطلاعات وارد شده بود به برنامه اضافه شد.', usr:'در فرم برداشت اطلاعات BBPU دوم (STE-N2) با چک باکس فعال می شود و جدول های خالی در Excel و تصویر نمی آیند.'}]},
