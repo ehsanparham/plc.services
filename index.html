@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.143">
-<meta name="app-display-version" content="2.2.34">
+<meta name="app-version" content="1.9.145">
+<meta name="app-display-version" content="2.2.36">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.34</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.36</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.34</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.36</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -1148,7 +1148,53 @@ function optKey(v){ return OPT_MAP[String(v || '').trim().toLowerCase()] || ''; 
 var OPT_OFF = '';   // 'selta' / 'dimat' when the user answered "no need" after archiving a fibre-optic PLC form: the LMU page is then disabled until the device changes or a new service starts
 function lmuOff(){ return !!OPT_OFF && optKey((state.vals.plc || {}).M10) === OPT_OFF; }
 function gotoSheet(key){ for (var i = 0; i < SHEETS.length; i++) if (SHEETS[i].key === key){ state.daily = false; state.report = false; state.search = false; state.phone = false; state.pg = ''; state.active = i; render(); fadeStage(); $('desk').scrollTop = 0; return; } }
+/* two-way lines: every PLC service needs both sides (A to B and B to A with the same line number), each with PLC + LMU + test-sheet forms */
+function visRecs(){ return (typeof RECS === 'undefined' ? [] : RECS).filter(function(r){ return !session || session.admin || r.uid === session.u; }); }
+function dIdx(dk){ dk = +dk || 0; return Math.floor(dk / 10000) * 372 + (Math.floor(dk / 100) % 100) * 31 + dk % 100; }
+function sideOf(r){ return {p: normFa(rv(r,'post')), l: normFa(rv(r,'line')), n: faDigits(String(rv(r,'num') || '')).replace(/\s/g,'')}; }
+function skey(s){ return s.p + '|' + s.l + '|' + s.n; }
+function okey(s){ return s.l + '|' + s.p + '|' + s.n; }
+function devOf(r){ var v = String(rv(r,'device') || '').trim().toLowerCase(); return optKey(v) ? 'opt' : (DEV_FORM[v] || ''); }
+function lineScan(pool, scope){   // list of the sides / forms that are not registered yet for the stations of "scope"
+  var out = [], seen = {};
+  scope.forEach(function(p){
+    var s = sideOf(p); if (!s.p || !s.n) return;
+    var sk = skey(s); if (seen[sk]) return; seen[sk] = 1;
+    var di = dIdx(p.dk), near = function(x){ return Math.abs(dIdx(x.dk) - di) <= 31; };
+    var sids = {}; pool.forEach(function(x){ if (x.form === 'plc' && x.sid && near(x) && skey(sideOf(x)) === sk) sids[x.sid] = 1; });
+    var mine = pool.filter(function(x){ return near(x) && (skey(sideOf(x)) === sk || (x.sid && sids[x.sid])); });
+    var plcs = mine.filter(function(x){ return x.form === 'plc'; });
+    var opp = pool.filter(function(x){ return x.form === 'plc' && near(x) && skey(sideOf(x)) === okey(s); });
+    var miss = [];
+    if (!plcs.length) miss.push('PLC');
+    if (plcs.some(function(x){ return devOf(x) !== 'opt'; }) && !mine.some(function(x){ return x.form === 'lmu'; })) miss.push('LMU');
+    ['selta','abb','dimat'].forEach(function(d){ var np = plcs.filter(function(x){ return devOf(x) === d; }).length; if (np > mine.filter(function(x){ return x.form === d; }).length) miss.push(d.toUpperCase()); });
+    var a = rv(p,'post'), b = rv(p,'line'), n = rv(p,'num');
+    if (miss.length) out.push({n:n, txt:'ایستگاه ' + a + ' به سمت ' + b, miss:miss.join(' - ') + ' ثبت نشده است'});
+    if (!opp.length) out.push({n:n, txt:'ایستگاه ' + b + ' به سمت ' + a, miss:'هیچ فرمی ثبت نشده است (PLC - LMU - فرم دستگاه)'});
+  });
+  return out;
+}
+function sideNotice(items, cont){
+  if (!items.length){ cont(); return; }
+  var esc = function(t){ return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  var rows = items.slice(0, 40).map(function(i){ return '<div style="padding:6px 0;border-bottom:1px solid #e3e8ef">شماره خط <bdi dir="ltr" style="font-weight:800">' + esc(i.n) + '</bdi> - ' + esc(i.txt) + ': <b style="color:#c62828">' + esc(i.miss) + '</b></div>'; }).join('') + (items.length > 40 ? '<div style="padding:6px 0">و ' + (items.length - 40) + ' مورد دیگر</div>' : '');
+  openModal('<h2>سمت تکمیل نشده</h2><div style="font-size:15px;line-height:1.8;margin:6px 0 8px">سرویس ها دو سمته هستند و برای هر سمت ایستگاه باید فرم PLC و LMU و فرم دستگاه تکمیل شود. موارد زیر کامل نیست:</div><div style="max-height:46vh;overflow:auto;font-size:14px;line-height:1.8;margin-bottom:12px">' + rows + '</div><div style="display:flex;gap:8px"><button class="btn pri" id="snGo" style="flex:1;justify-content:center">ادامه ی خروجی</button><button class="btn sec" id="snNo" style="flex:1;justify-content:center">انصراف</button></div>');
+  $('snGo').onclick = function(){ closeModal(); cont(); };
+  $('snNo').onclick = closeModal;
+}
 function afterDevArchive(){   // asked once a SELTA / DIMAT / ABB test sheet has been archived
+  var dkey0 = (SHEETS[state.active] || {}).key, x = (typeof RECS !== 'undefined' && LREG[dkey0]) ? RECS.filter(function(q){ return q.id === LREG[dkey0]; })[0] : null;
+  if (x){   // one LMU is shared by every PLC of the same side of the same line: if it is already registered, ask before registering it again
+    var sk = skey(sideOf(x)), had = RECS.some(function(q){ return q.form === 'lmu' && q.dk === x.dk && skey(sideOf(q)) === sk; });
+    if (had){
+      var esc = function(t){ return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      openModal('<h2>فرم LMU</h2><div style="font-size:16px;line-height:1.9;margin:6px 0 14px">برای این خط (ایستگاه ' + esc(rv(x,'post')) + ' به سمت ' + esc(rv(x,'line')) + ' با شماره خط ' + esc(rv(x,'num')) + ') فرم LMU یک بار ثبت شده است. آیا باز هم نیاز به ثبت مجدد دارید؟</div><div style="display:flex;gap:8px"><button class="btn pri" id="lmAg" style="flex:1;justify-content:center">بله، ثبت مجدد</button><button class="btn sec" id="lmNo" style="flex:1;justify-content:center">خیر</button></div>');
+      $('lmAg').onclick = function(){ closeModal(); gotoSheet('lmu'); };
+      $('lmNo').onclick = function(){ closeModal(); afterLmuArchive(x.date, x); };
+      return true;
+    }
+  }
   openModal('<h2>تکمیل فرم LMU</h2><div style="font-size:16px;line-height:1.9;margin:6px 0 14px">لطفا چک لیست LMU را تکمیل کنید.</div><div style="display:flex;gap:8px"><button class="btn pri" id="lmGo" style="flex:1;justify-content:center">رفتن به فرم LMU</button><button class="btn sec" id="lmOk" style="flex:1;justify-content:center">باشه</button></div>');
   $('lmGo').onclick = function(){ closeModal(); gotoSheet('lmu'); };
   $('lmOk').onclick = closeModal; return true;
@@ -1169,11 +1215,12 @@ function afterPlcArchive(){   // asked once the PLC form has been put in the arc
   return false;
 }
 var NS_FORCE = false;
-function afterLmuArchive(){   // asked once the LMU form has been archived: the whole service is registered, OK starts a new blank service
+function afterLmuArchive(dateOv, rec){   // asked once the LMU form has been archived: the whole service is registered, OK starts a new blank service
   var esc = function(t){ return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
   var lv = state.vals.lmu || {}, pv = state.vals.plc || {};
-  var post = String(pv.G10 || lv.G11 || '').trim(), lname = String(pv.I10 || lv.I11 || '').trim(), lnum = String(pv.K10 || lv.K11 || '').trim(), date = '', sid = curSid();
+  var post = String(pv.G10 || lv.G11 || (rec ? rv(rec,'post') : '')).trim(), lname = String(pv.I10 || lv.I11 || (rec ? rv(rec,'line') : '')).trim(), lnum = String(pv.K10 || lv.K11 || (rec ? rv(rec,'num') : '')).trim(), date = '', sid = curSid();
   var lr = (typeof RECS !== 'undefined' && LREG.lmu) ? RECS.filter(function(x){ return x.id === LREG.lmu; })[0] : null; if (lr) date = lr.date || '';
+  if (!date && dateOv) date = dateOv;
   if (!date) date = faDigits(String((info && info.date) || jalaliToday() || ''));
   var have = {}; RECS.forEach(function(x){ if (x.sid === sid) have[x.form] = 1; });
   var names = [['plc','PLC'],['lmu','LMU'],['selta','SELTA'],['dimat','DIMAT'],['abb','ABB']].filter(function(p){ return have[p[0]]; }).map(function(p){ return p[1]; });
@@ -3053,8 +3100,10 @@ function askSaveAll(){
     var f = dkey($('rgFrom').value), t = dkey($('rgTo').value); if (f && !t){ t = f; $('rgTo').value = $('rgFrom').value; } else if (t && !f){ f = t; $('rgFrom').value = $('rgTo').value; }   // one date = just that day
     if (!f || !t){ msg($('rgMsg'), 'تاریخ را از تقویم انتخاب کنید', false); return; }
     if (f > t){ msg($('rgMsg'), 'تاریخ شروع نباید بعد از تاریخ پایان باشد', false); return; }
-    var cnt = saveRangeZip(f, t, faDigits($('rgFrom').value).replace(/\//g,'-').trim(), faDigits($('rgTo').value).replace(/\//g,'-').trim());
-    if (cnt === 0) msg($('rgMsg'), 'در این بازه فرمی در بایگانی ثبت نشده است', false); else closeModal();
+    var fs0 = faDigits($('rgFrom').value).replace(/\//g,'-').trim(), ts0 = faDigits($('rgTo').value).replace(/\//g,'-').trim();
+    var vr = visRecs(), items = lineScan(vr, vr.filter(function(r){ return r.dk >= f && r.dk <= t && shByKey(r.form); }));
+    var goZip = function(viaNote){ var cnt = saveRangeZip(f, t, fs0, ts0); if (cnt === 0){ if (viaNote){ closeModal(); toast('در این بازه فرمی در بایگانی ثبت نشده است'); } else msg($('rgMsg'), 'در این بازه فرمی در بایگانی ثبت نشده است', false); } else closeModal(); };
+    if (items.length) sideNotice(items, function(){ goZip(true); }); else goZip(false);
   };
   if (done.length) done.forEach(function(s,i){ $('sa'+i).value = nameAll(s, state.vals[s.key]); });
   function clean(v){ return v.replace(/[\\\/:*?"<>|\r\n\t]+/g,'_').replace(/\.xlsx$/i,'').trim().replace(/[. ]+$/,''); }
@@ -3917,18 +3966,22 @@ function renderReport(){
   var trow = el('div'); trow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px'; var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; t2.style.margin = '0'; trow.appendChild(t2); ft.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer;direction:ltr'; if (session && session.admin) trow.appendChild(ft);
   listWrap.appendChild(trow);
   var cntEl = el('div','mhint'); cntEl.style.cssText = 'font-weight:800;font-size:16px;padding:0;margin:0 0 6px;text-align:center;white-space:pre-line;line-height:1.7'; listWrap.appendChild(cntEl);   /* PLC services done this Jalali month = number of PLC forms registered in it */
-  function plcMonthCount(){ var jt = dkey(jalaliToday()), y = Math.floor(jt / 10000), m = Math.floor(jt / 100) % 100, lo = y * 10000 + m * 100, n = 0; RECS.forEach(function(r){ if (r.form !== 'plc') return; if (session && !session.admin && r.uid !== session.u) return; if (r.dk > lo && r.dk <= lo + 31) n++; }); return {n:n, label:(JMN[m - 1] || '') + 'ماه ' + y}; }
+  function plcMonthCount(){ var jt = dkey(jalaliToday()), y = Math.floor(jt / 10000), m = Math.floor(jt / 100) % 100, lo = y * 10000 + m * 100, sides = {}, bad = 0;
+    RECS.forEach(function(r){ if (r.form !== 'plc') return; if (session && !session.admin && r.uid !== session.u) return; if (!(r.dk > lo && r.dk <= lo + 31)) return; var s = sideOf(r); if (!s.p || !s.l || !s.n){ bad++; return; } var k = skey(s); sides[k] = (sides[k] || 0) + 1; });
+    var n = 0, inc = bad, done = {};   // a service = both sides of a line: one registered side alone counts as «not completed»
+    Object.keys(sides).forEach(function(k){ if (done[k]) return; var q = k.split('|'), ok = q[1] + '|' + q[0] + '|' + q[2], a = sides[k], b = sides[ok] || 0; done[k] = done[ok] = 1; n += Math.min(a, b); inc += Math.abs(a - b); });
+    return {n:n, inc:inc, label:(JMN[m - 1] || '') + 'ماه ' + y}; }
   listWrap.appendChild(fg);   /* Filter tick opposite the list title (left side); filter boxes open under the title, then the table */
   var listBox = el('div'); listWrap.appendChild(listBox);
 
   function refresh(){
     var list = filtered();
     listBox.innerHTML = '';
-    var pc = plcMonthCount(); cntEl.textContent = 'تعداد سرویس‌های PLC انجام شده در ' + pc.label + ':\n' + String(pc.n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }) + ' سرویس';
+    var pc = plcMonthCount(); cntEl.textContent = 'تعداد سرویس‌های PLC انجام شده در ' + pc.label + ':\n' + String(pc.n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }) + ' سرویس' + (pc.inc ? '\n' + String(pc.inc).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }) + ' سمت تکمیل نشده' : '');
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = '—'; listBox.appendChild(e1); return; }
     function mkTable(list){ return table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
       var mine = session && (session.admin || r.uid === session.u);
-      if (mine){ var b0 = el('button','btn sec'); b0.textContent = 'Excel'; b0.style.marginInlineEnd = '6px'; b0.addEventListener('click', function(){ exportRecordXlsx(r); }); td.appendChild(b0); }
+      if (mine){ var b0 = el('button','btn sec'); b0.textContent = 'Excel'; b0.style.marginInlineEnd = '6px'; b0.addEventListener('click', function(){ sideNotice(lineScan(visRecs(), [r]), function(){ exportRecordXlsx(r); }); }); td.appendChild(b0); }
       if (mine && can('rep_open')){ var b1 = el('button','btn sec'); b1.textContent = 'مشاهده و اصلاح'; b1.addEventListener('click', function(){ openRecord(r); }); td.appendChild(b1); }
       if (mine && can('rep_delete')){ var b2 = el('button','btn sec'); b2.textContent = 'حذف'; b2.style.marginInlineStart = '6px'; b2.addEventListener('click', function(){ if (confirm('این رکورد حذف شود؟')){ RECS = RECS.filter(function(x){ return x.id !== r.id; }); saveRecs(); refresh(); } }); td.appendChild(b2); }
     }, groupColor); }
@@ -5918,7 +5971,7 @@ function dcfRepBox(host){
   function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function draw(){
     var o = $('drO').value, s = $('drS').value, d = dcfRepRows(o, ''), v = dcfRepRows(o, s), tot = d.rows.length, reg = d.rows.filter(function(r){ return r[3] === 'ثبت شده'; }).length;
-    $('drInfo').textContent = 'از ' + tot + ' ایستگاه، ' + reg + ' ایستگاه ثبت شده و ' + (tot - reg) + ' ایستگاه ثبت نشده است' + (tot ? ' (' + Math.round(reg * 100 / tot) + '%)' : '');
+    var devs = d.rows.reduce(function(a, r){ return a + (parseInt(r[5], 10) || 0); }, 0); $('drInfo').textContent = 'تعداد ' + devs + ' دستگاه در ' + reg + ' ایستگاه ثبت شده است.';
     var h = '<table class="mrt" style="min-width:640px"><thead><tr><th>#</th><th>اداره</th><th>ایستگاه</th><th>وضعیت</th><th>خط ها</th><th>دستگاه</th><th>آخرین تاریخ</th><th>ثبت کننده</th></tr></thead><tbody>';
     v.rows.forEach(function(r, i){ var ok = r[3] === 'ثبت شده'; h += '<tr><td>' + (i + 1) + '</td><td>' + esc(r[1]) + '</td><td class="mtl">' + esc(r[2]) + '</td><td style="font-weight:800;color:' + (ok ? '#1b7a3d' : '#b3261e') + '">' + r[3] + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td dir="ltr">' + esc(r[6]) + '</td><td>' + esc(r[7]) + '</td></tr>'; });
     $('drTab').innerHTML = v.rows.length ? h + '</tbody></table>' : '<div class="mhint" style="text-align:center;padding:14px">موردی پیدا نشد.</div>';
@@ -6224,6 +6277,8 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.145', d:'2.2.36', items:[{adm:'Report: سرویس ها دو سمته حساب می شوند (تعداد سرویس = خط هایی که فرم PLC هر دو سمت دارند، سمت های ناقص جدا نوشته می شوند)؛ هنگام ذخیره ی فرم ها بر اساس تاریخ و Excel هر رکورد، پیام «سمت تکمیل نشده» با فهرست سمت ها و فرم های ثبت نشده؛ بعد از ثبت فرم دستگاه اگر LMU همان خط قبلا ثبت شده بود پرسیده می شود دوباره لازم است یا نه.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
+    {v:'1.9.144', d:'2.2.35', items:[{adm:'بایگانی برداشت اطلاعات، گزارش ایستگاه های ثبت شده: متن بالای جدول فقط تعداد دستگاه ها و ایستگاه های ثبت شده را می نویسد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.143', d:'2.2.34', items:[{adm:'نسخه ی ویندوز: منوی بالای صفحه ی «مأموریت» به «کارکرد و مأموریت» تغییر کرد و ثبت کارکرد و گزارش کارکرد هم در آن آمد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.142', d:'2.2.33', items:[{adm:'گزارش مأموریت و گزارش کارکرد: دکمه های زیر جدول برای هر جدول ماهانه جداگانه زیر همان جدول آمدند و فقط روی رکوردهای همان جدول کار می کنند (دکمه ی بازگشت یک بار در انتها). ثبت کارکرد: اضافه کاری فقط یک فیلد عددی است (جمع آن در Excel و تصویر)، شرح عملیات فقط چهار گزینه دارد (سرویس دوره ای PLC، رفع اشکال PLC، تست تله پروتکشن، نصب و راه اندازی)، فیلدهای ساعت شروع و پایان در موبایل روی هم نمی افتند. فاصله ی بین فیلدهای تاریخ و عنوان ماه کمتر شد. ردیف مأموریت دارای «تعطیل» و ردیف کارکرد دارای تیک تعطیل کاری با رنگ قرمز نمایش داده می شود.', usr:'اصلاح گزارش مأموریت و کارکرد.'}]},
     {v:'1.9.141', d:'2.2.32', items:[{adm:'بخش «کارکرد و مأموریت» (ثبت و گزارش مأموریت، ثبت و گزارش کارکرد) فعلا فقط برای ادمین فعال است و گزینه ی «مدیریت دسترسی ها» برای کاربران دیگر اثری ندارد تا زمانی که کد پرسنلی افراد ثبت شود. هر کاربر در بایگانی مأموریت و گزارش کارکرد فقط رکوردهای خودش را می بیند و ادمین همه را.', usr:'مأموریت و کارکرد فعلا فقط برای ادمین است.'}]},
