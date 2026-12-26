@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.145">
-<meta name="app-display-version" content="2.2.36">
+<meta name="app-version" content="1.9.146">
+<meta name="app-display-version" content="2.2.37">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1079,7 +1079,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.36</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.37</i></span></div></section>
 
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
@@ -1106,7 +1106,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.36</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.37</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -3338,12 +3338,14 @@ function devArea(r){   // SELTA / ABB / Dimat forms have no area: take it from t
 }
 function rv(r, k){ if (k === 'area' && DEVNAME[r.form]){ var own = String(((r.vals||{})[(REFS[r.form]||{}).area] || '')).trim(); return own || devArea(r); } if (k === 'device' && DEVNAME[r.form]) return DEVNAME[r.form]; var R = REFS[r.form] || {}, v = R[k] ? (r.vals||{})[R[k]] : ''; return String(v === undefined ? '' : v).trim(); }
 var FILT = {from:'', to:'', form:'', user:'', q:''}, REP_DINIT = false, FILT_ON = false;
+var MONSEL = 0;   // month shown in Report (year*10000 + month*100); 0 = current month, set when the page opens
 function filtered(){
   var f = dkey(FILT.from), t = dkey(FILT.to); if (f && !t) t = f; else if (t && !f) f = t;   // nothing entered = every record; a single date = just that day; both = a range
   var q = faDigits(FILT.q).trim().toLowerCase();
   return RECS.filter(function(r){
     if (session && !session.admin && r.uid !== session.u) return false;
     if (f && r.dk < f) return false; if (t && r.dk > t) return false;
+    if (!f && !t && MONSEL && !(r.dk > MONSEL && r.dk <= MONSEL + 31)) return false;
     if (FILT.form && r.form !== FILT.form) return false;
     if (FILT.user && r.uid !== FILT.user) return false;
     if (q && faDigits(rv(r,'post')).toLowerCase().indexOf(q) < 0) return false;
@@ -3965,19 +3967,35 @@ function renderReport(){
   var listWrap = el('div','mcard'); listWrap.style.gap = '2px'; page.appendChild(listWrap);
   var trow = el('div'); trow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px'; var t2 = el('div','mtitle'); t2.textContent = 'فهرست فرم‌های ثبت شده'; t2.style.margin = '0'; trow.appendChild(t2); ft.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;cursor:pointer;direction:ltr'; if (session && session.admin) trow.appendChild(ft);
   listWrap.appendChild(trow);
+  MONSEL = 0;
   var cntEl = el('div','mhint'); cntEl.style.cssText = 'font-weight:800;font-size:16px;padding:0;margin:0 0 6px;text-align:center;white-space:pre-line;line-height:1.7'; listWrap.appendChild(cntEl);   /* PLC services done this Jalali month = number of PLC forms registered in it */
-  function plcMonthCount(){ var jt = dkey(jalaliToday()), y = Math.floor(jt / 10000), m = Math.floor(jt / 100) % 100, lo = y * 10000 + m * 100, sides = {}, bad = 0;
-    RECS.forEach(function(r){ if (r.form !== 'plc') return; if (session && !session.admin && r.uid !== session.u) return; if (!(r.dk > lo && r.dk <= lo + 31)) return; var s = sideOf(r); if (!s.p || !s.l || !s.n){ bad++; return; } var k = skey(s); sides[k] = (sides[k] || 0) + 1; });
-    var n = 0, inc = bad, done = {};   // a service = both sides of a line: one registered side alone counts as «not completed»
-    Object.keys(sides).forEach(function(k){ if (done[k]) return; var q = k.split('|'), ok = q[1] + '|' + q[0] + '|' + q[2], a = sides[k], b = sides[ok] || 0; done[k] = done[ok] = 1; n += Math.min(a, b); inc += Math.abs(a - b); });
-    return {n:n, inc:inc, label:(JMN[m - 1] || '') + 'ماه ' + y}; }
+  function plcMonthCount(lo0){ var jt = dkey(jalaliToday()), lo = lo0 || (Math.floor(jt / 100) * 100), y = Math.floor(lo / 10000), m = Math.floor(lo / 100) % 100, sides = {}, nm = {}, bad = 0;
+    RECS.forEach(function(r){ if (r.form !== 'plc') return; if (session && !session.admin && r.uid !== session.u) return; if (!(r.dk > lo && r.dk <= lo + 31)) return; var s = sideOf(r); if (!s.p || !s.l || !s.n){ bad++; return; } var k = skey(s); sides[k] = (sides[k] || 0) + 1; if (!nm[k]) nm[k] = {p:rv(r,'post'), l:rv(r,'line'), n:rv(r,'num')}; });
+    var n = 0, inc = bad, done = {}, miss = [];   // a service = both sides of a line: one registered side alone counts as «not completed»
+    Object.keys(sides).forEach(function(k){ if (done[k]) return; var q = k.split('|'), ok = q[1] + '|' + q[0] + '|' + q[2], a = sides[k], b = sides[ok] || 0; done[k] = done[ok] = 1; n += Math.min(a, b); inc += Math.abs(a - b);
+      if (a > b) miss.push('ایستگاه ' + nm[k].l + ' به سمت ' + nm[k].p + ' - خط ' + nm[k].n + (a - b > 1 ? ' (' + (a - b) + ' دستگاه)' : ''));
+      else if (b > a) miss.push('ایستگاه ' + nm[ok].l + ' به سمت ' + nm[ok].p + ' - خط ' + nm[ok].n + (b - a > 1 ? ' (' + (b - a) + ' دستگاه)' : '')); });
+    if (bad) miss.push(bad + ' فرم PLC بدون نام پست، نام خط یا شماره خط');
+    return {n:n, inc:inc, miss:miss, lo:lo, label:(JMN[m - 1] || '') + ' ماه ' + y}; }
+  function monthOpts(){ var set = {}, jt = dkey(jalaliToday()); set[Math.floor(jt / 100) * 100] = 1; if (MONSEL) set[MONSEL] = 1;
+    RECS.forEach(function(r){ if (session && !session.admin && r.uid !== session.u) return; if (r.dk) set[Math.floor(r.dk / 100) * 100] = 1; });
+    return Object.keys(set).map(Number).sort(function(a, b){ return b - a; }); }
+  function faD(n){ return String(n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }); }
   listWrap.appendChild(fg);   /* Filter tick opposite the list title (left side); filter boxes open under the title, then the table */
   var listBox = el('div'); listWrap.appendChild(listBox);
 
   function refresh(){
     var list = filtered();
     listBox.innerHTML = '';
-    var pc = plcMonthCount(); cntEl.textContent = 'تعداد سرویس‌های PLC انجام شده در ' + pc.label + ':\n' + String(pc.n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }) + ' سرویس' + (pc.inc ? '\n' + String(pc.inc).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }) + ' سمت تکمیل نشده' : '');
+    var jt1 = dkey(jalaliToday()); if (!MONSEL) MONSEL = Math.floor(jt1 / 100) * 100;
+    var pc = plcMonthCount(MONSEL); cntEl.innerHTML = '';
+    var cl1 = el('div'); cl1.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap'; var ct = el('span'); ct.textContent = 'تعداد سرویس‌های PLC انجام شده در'; cl1.appendChild(ct);
+    var msel = el('select'); msel.style.cssText = 'font:inherit;font-weight:800;padding:4px 10px;border-radius:10px;border:1.5px solid #9db4d8;background:#fff;color:#0b2447;min-width:130px;text-align:center'; monthOpts().forEach(function(lo){ var o = el('option'); o.value = String(lo); o.textContent = (JMN[Math.floor(lo / 100) % 100 - 1] || '') + ' ماه ' + Math.floor(lo / 10000); if (lo === MONSEL) o.selected = true; msel.appendChild(o); });
+    msel.addEventListener('change', function(){ MONSEL = +msel.value; refresh(); }); cl1.appendChild(msel); var ct2 = el('span'); ct2.textContent = ':'; cl1.appendChild(ct2); cntEl.appendChild(cl1);
+    var cl2 = el('div'); cl2.textContent = faD(pc.n) + ' سرویس'; cntEl.appendChild(cl2);
+    if (pc.inc){ var cl3 = el('div'); cl3.appendChild(document.createTextNode(faD(pc.inc) + ' سمت تکمیل نشده ')); var vw = el('button','btn sec'); vw.type = 'button'; vw.textContent = '(مشاهده)'; vw.style.cssText = 'padding:2px 10px;font-size:14px;min-height:0;display:inline;background:none;border:0;box-shadow:none;color:#c62828;text-decoration:underline;font-weight:800;cursor:pointer';
+      vw.addEventListener('click', function(){ var esc = function(t){ return String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }; openModal('<h2>سمت های تکمیل نشده</h2><div style="font-size:14px;color:#33465c;margin:2px 0 8px">' + esc(pc.label) + '</div><div style="max-height:52vh;overflow:auto;font-size:15px;line-height:1.9;margin-bottom:12px">' + pc.miss.map(function(t){ return '<div style="padding:5px 0;border-bottom:1px solid #e3e8ef;color:#c62828;font-weight:800">' + esc(t) + '</div>'; }).join('') + '</div><button class="btn pri" id="mcClose" style="width:100%;justify-content:center">بستن</button>'); $('mcClose').onclick = closeModal; });
+      cl3.appendChild(vw); cntEl.appendChild(cl3); }
     if (!list.length){ var e1 = el('div','mhint'); e1.textContent = '—'; listBox.appendChild(e1); return; }
     function mkTable(list){ return table(['ردیف','ناحیه','نام پست','نام خط','شماره خط','نام فرم','تاریخ','ثبت‌کننده','عملیات'], list.map(function(r,i){ return [String(i+1), rv(r,'area') || '—', rv(r,'post') || '—', rv(r,'line') || '—', rv(r,'num') || '—', tabName(r.form), r.date, r.user, r]; }), function(td, r){
       var mine = session && (session.admin || r.uid === session.u);
@@ -6277,6 +6295,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.146', d:'2.2.37', items:[{adm:'Report: فهرست فرم های ثبت شده ماهیانه شد (منوی کشویی ماه، پیش فرض ماه جاری)؛ تعداد سرویس ها و سمت های تکمیل نشده بر اساس ماه انتخاب شده و کنار «تکمیل نشده» دکمه ی (مشاهده) که سمت های ناقص را در پنجره ی کوچک قرمز نشان می دهد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.145', d:'2.2.36', items:[{adm:'Report: سرویس ها دو سمته حساب می شوند (تعداد سرویس = خط هایی که فرم PLC هر دو سمت دارند، سمت های ناقص جدا نوشته می شوند)؛ هنگام ذخیره ی فرم ها بر اساس تاریخ و Excel هر رکورد، پیام «سمت تکمیل نشده» با فهرست سمت ها و فرم های ثبت نشده؛ بعد از ثبت فرم دستگاه اگر LMU همان خط قبلا ثبت شده بود پرسیده می شود دوباره لازم است یا نه.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.144', d:'2.2.35', items:[{adm:'بایگانی برداشت اطلاعات، گزارش ایستگاه های ثبت شده: متن بالای جدول فقط تعداد دستگاه ها و ایستگاه های ثبت شده را می نویسد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.143', d:'2.2.34', items:[{adm:'نسخه ی ویندوز: منوی بالای صفحه ی «مأموریت» به «کارکرد و مأموریت» تغییر کرد و ثبت کارکرد و گزارش کارکرد هم در آن آمد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
