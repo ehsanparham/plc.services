@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.146">
-<meta name="app-display-version" content="2.2.37">
+<meta name="app-version" content="1.9.147">
+<meta name="app-display-version" content="2.2.38">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -107,6 +107,15 @@ body[data-view="info"] .bar, body[data-view="info"] .desk{display:none}
 body[data-view="app"] .screen{display:none}
 .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:#0e2841 center/cover no-repeat;z-index:60;overflow:auto}
 body[data-view="login"] #vLogin, body[data-view="info"] #vInfo{display:flex}
+/* non-admin lock page (LOCK_NONADMIN) */
+body[data-view="lock"] .bar, body[data-view="lock"] .desk{display:none}
+body[data-view="lock"] #vLock{display:flex}
+#vLock{flex-direction:column}
+#vLock .lockbox{position:relative;z-index:2;width:min(420px,100%);text-align:center;color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:26px 22px 20px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+#vLock .logo{width:96px;height:auto;display:block;margin:0 auto 10px}
+#vLock .login-co{font-size:17px;font-weight:800;margin-bottom:14px}
+#vLock .lockmsg{font-size:21px;font-weight:800;line-height:2;margin:6px 0 16px}
+#vLock .lockout{background:transparent;border:1px solid rgba(255,255,255,.45);color:#e6efff;border-radius:12px;padding:6px 22px;font:inherit;font-size:14px;cursor:pointer}
 .screen::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(8,24,44,.55),rgba(8,24,44,.78))}
 .card{position:relative;width:min(420px,100%);background:rgba(255,255,255,.95);border-radius:20px;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:rise .5s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -1079,8 +1088,9 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.37</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.38</i></span></div></section>
 
+<section class="screen" id="vLock"><div class="lockbox"><img class="logo" data-logo alt="شرکت تعمیرات نیروی برق فارس"><div class="login-co">شرکت تعمیرات نیروی برق فارس</div><p class="lockmsg">سامانه در حال بروزرسانی است.<br>لطفاً بعداً مراجعه کنید.</p><button type="button" class="lockout" id="lockOut">خروج</button></div></section>
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
   <p class="sub">لطفاً تاریخ روز را تایید کنید</p>
   <input type="hidden" id="inSup">
@@ -1106,7 +1116,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.37</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.38</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -4521,6 +4531,7 @@ function sha256(ascii){
 function pwHash(u, pw){ return sha256(unescape(encodeURIComponent('plc|'+u+'|'+pw))); }
 
 var USER_KEY = 'plc_users_v1', SESS_KEY = 'plc_session_v1';
+var LOCK_NONADMIN = true;   // true = every non-admin user only sees the «سامانه در حال بروزرسانی است» page after login; set to false to open the app for everyone again
 var PERM_KEY = 'plc_perms_v1', PERMS = {};
 try { PERMS = JSON.parse(localStorage.getItem(PERM_KEY) || '{}') || {}; } catch(e){ PERMS = {}; }
 function savePerms(){ try { localStorage.setItem(PERM_KEY, JSON.stringify(PERMS)); } catch(e){} }
@@ -4575,7 +4586,7 @@ function clearLabelOverrides(re){
   SHEETS.forEach(function(sh){ sh.cells.forEach(function(c){ if (c.labelInput && re.test(String(c.text||'').trim())) delete state.vals[sh.key][c.ref]; }); });
   saveStore();
 }
-function setView(v){ document.body.setAttribute('data-view', v); }
+function setView(v){ if (LOCK_NONADMIN && v !== 'login' && session && !session.admin) v = 'lock'; document.body.setAttribute('data-view', v); }
 function sessGet(){ try { return JSON.parse(sessionStorage.getItem(SESS_KEY) || 'null'); } catch(e){ return null; } }
 function sessSet(o){ try { if (o) sessionStorage.setItem(SESS_KEY, JSON.stringify(o)); else sessionStorage.removeItem(SESS_KEY); } catch(e){} }
 
@@ -4746,6 +4757,7 @@ $('miRecs').addEventListener('click', function(){ UREC_SEL = ''; goPg('urec'); }
 $('miRest').addEventListener('click', function(){ goPg('rest'); });
 $('miLog').addEventListener('click', function(){ showLogins(''); });
 $('miHist').addEventListener('click', function(){ if (window.__showHistory) window.__showHistory(); });
+$('lockOut').addEventListener('click', function(){ $('miOut').click(); });
 $('miOut').addEventListener('click', function(){
   logTouch(true); session = null; sessSet(null); purgeSamples(); info = {sup:'', date:''}; $('lgU').value=''; $('lgP').value=''; loadUserLook();
   setView('login'); focusSoon('lgU');
@@ -6295,6 +6307,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.147', d:'2.2.38', items:[{adm:'قفل کاربران غیرادمین: بعد از ورود فقط صفحه ی «سامانه در حال بروزرسانی است. لطفاً بعداً مراجعه کنید.» نمایش داده می شود (برای باز کردن دوباره: LOCK_NONADMIN = false)', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.146', d:'2.2.37', items:[{adm:'Report: فهرست فرم های ثبت شده ماهیانه شد (منوی کشویی ماه، پیش فرض ماه جاری)؛ تعداد سرویس ها و سمت های تکمیل نشده بر اساس ماه انتخاب شده و کنار «تکمیل نشده» دکمه ی (مشاهده) که سمت های ناقص را در پنجره ی کوچک قرمز نشان می دهد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.145', d:'2.2.36', items:[{adm:'Report: سرویس ها دو سمته حساب می شوند (تعداد سرویس = خط هایی که فرم PLC هر دو سمت دارند، سمت های ناقص جدا نوشته می شوند)؛ هنگام ذخیره ی فرم ها بر اساس تاریخ و Excel هر رکورد، پیام «سمت تکمیل نشده» با فهرست سمت ها و فرم های ثبت نشده؛ بعد از ثبت فرم دستگاه اگر LMU همان خط قبلا ثبت شده بود پرسیده می شود دوباره لازم است یا نه.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.144', d:'2.2.35', items:[{adm:'بایگانی برداشت اطلاعات، گزارش ایستگاه های ثبت شده: متن بالای جدول فقط تعداد دستگاه ها و ایستگاه های ثبت شده را می نویسد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
