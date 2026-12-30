@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.147">
-<meta name="app-display-version" content="2.2.38">
+<meta name="app-version" content="1.9.148">
+<meta name="app-display-version" content="2.2.39">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1088,7 +1088,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.38</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.39</i></span></div></section>
 
 <section class="screen" id="vLock"><div class="lockbox"><img class="logo" data-logo alt="شرکت تعمیرات نیروی برق فارس"><div class="login-co">شرکت تعمیرات نیروی برق فارس</div><p class="lockmsg">سامانه در حال بروزرسانی است.<br>لطفاً بعداً مراجعه کنید.</p><button type="button" class="lockout" id="lockOut">خروج</button></div></section>
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
@@ -1116,7 +1116,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.38</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.39</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -5846,13 +5846,23 @@ function dcfZipRange(recs, fs, ts, ok, bad, trim){
   var zn = (trim ? 'PLC Data Collection - Registered Sheets(' : 'PLC Data Collection(') + fs + ')_(' + ts + ').zip';
   chain.then(function(){ return zip.generateAsync({type: 'blob', compression: 'DEFLATE'}); }).then(function(b){ downloadBlob(b, zn); ok('فایل فشرده ذخیره شد: ' + zn); }).catch(function(e){ bad((e && e.msg) || 'خطا در ساخت فایل فشرده'); });
 }
+function dcfZipOffices(recs, fs, ts, ok, bad){   // one zip, one workbook per operating office: every registered station of the range (all dates stacked in its sheet), only sheets with data
+  var zip = new JSZip(), groups = {}, order = [], chain = Promise.resolve();
+  recs.forEach(function(r){ if (!groups[r.office]){ groups[r.office] = []; order.push(r.office); } groups[r.office].push(r); });
+  order.forEach(function(o){
+    groups[o].sort(function(a, b){ return (dkey(a.date) - dkey(b.date)) || ((a.ts || 0) - (b.ts || 0)); });
+    chain = chain.then(function(){ return dcfXlsx(o, groups[o].map(dcfClone), true); }).then(function(b){ zip.file(dcfBase(o) + '.xlsx', b); });
+  });
+  var zn = 'PLC Data Collection - All Offices(' + fs + ')_(' + ts + ').zip';
+  chain.then(function(){ return zip.generateAsync({type: 'blob', compression: 'DEFLATE'}); }).then(function(b){ downloadBlob(b, zn); ok('فایل فشرده ذخیره شد: ' + zn + ' (' + order.length + ' اداره)'); }).catch(function(e){ bad((e && e.msg) || 'خطا در ساخت فایل فشرده'); });
+}
 function dcfRangeBox(d0){
   if (!window.JSZip){ toast('خطا: کتابخانه ی ساخت فایل بارگذاری نشده است'); return; }
   var td = d0 || dcfToday();
   openModal('<h2>ذخیره ی Excel برداشت اطلاعات</h2><div style="font-size:15px;color:#6b7a8c">بازه ی تاریخ ثبت برداشت اطلاعات در بایگانی را مشخص کنید.</div>' +
     '<div style="display:flex;gap:10px;margin-top:8px"><div style="flex:1"><label class="fl" for="dxFrom">از تاریخ</label><input class="in" id="dxFrom" dir="ltr" inputmode="none" autocomplete="off" placeholder="1405/01/01" style="text-align:center"></div><div style="flex:1"><label class="fl" for="dxTo">تا تاریخ</label><input class="in" id="dxTo" dir="ltr" inputmode="none" autocomplete="off" placeholder="1405/12/29" style="text-align:center"></div></div>' +
     '<div id="dxInfo" style="font-size:15px;color:#33465c;margin:10px 0 2px;text-align:center"></div><div class="msg" id="dxMsg"></div>' +
-    '<button class="btn pri" id="dxOne" style="width:100%;margin:6px 0 8px;justify-content:center">⬇ ذخیره ی فایل Excel</button><button class="btn pri" id="dxZip" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره به صورت فایل فشرده (پوشه ی هر تاریخ)</button><button class="btn pri" id="dxZipT" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره شیت های ثبت شده اکسل (پوشه ی هر تاریخ)</button><div class="row2"><button class="btn sec" id="dxCancel">انصراف</button></div>');
+    '<button class="btn pri" id="dxOne" style="width:100%;margin:6px 0 8px;justify-content:center">📚 ذخیره اکسل تمام امورها به تفکیک</button><button class="btn pri" id="dxZip" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره به صورت فایل فشرده (پوشه ی هر تاریخ)</button><button class="btn pri" id="dxZipT" style="width:100%;margin:0 0 10px;justify-content:center">🗜 ذخیره شیت های ثبت شده اکسل (پوشه ی هر تاریخ)</button><div class="row2"><button class="btn sec" id="dxCancel">انصراف</button></div>');
   $('dxFrom').value = td; $('dxTo').value = td; $('dxCancel').onclick = closeModal;
   function sel(){
     var f = dkey($('dxFrom').value), t = dkey($('dxTo').value); if (f && !t) t = f; else if (t && !f) f = t;
@@ -5869,9 +5879,8 @@ function dcfRangeBox(d0){
   $('dxOne').onclick = function(){
     var r = sel(); if (!r){ msg($('dxMsg'), 'تاریخ را از تقویم انتخاب کنید', false); return; }
     if (!r.length){ msg($('dxMsg'), 'در این بازه اطلاعاتی در بایگانی ثبت نشده است', false); return; }
-    var offs = {}; r.forEach(function(x){ offs[x.office] = 1; });
-    if (Object.keys(offs).length > 1){ msg($('dxMsg'), 'در این بازه اطلاعات چند اداره بهره برداری ثبت شده است؛ برای ذخیره ی همه، فایل فشرده را انتخاب کنید', false); return; }
-    var o = Object.keys(offs)[0]; closeModal(); dcfExport(o, r.map(dcfClone), function(m){ toast(m); }, function(m){ toast(m); });
+    var fs = faDigits($('dxFrom').value).replace(/\//g, '-').trim(), ts = faDigits($('dxTo').value || $('dxFrom').value).replace(/\//g, '-').trim();
+    closeModal(); toast('در حال ساخت فایل فشرده ...'); dcfZipOffices(r, fs, ts, function(m){ toast(m); }, function(m){ toast(m); });
   };
   function zipGo(trim){
     var r = sel(); if (!r){ msg($('dxMsg'), 'تاریخ را از تقویم انتخاب کنید', false); return; }
@@ -6307,6 +6316,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.148', d:'2.2.39', items:[{adm:'بایگانی برداشت اطلاعات، ذخیره ی Excel بازه ی زمانی: گزینه ی «ذخیره ی فایل Excel» شد «ذخیره اکسل تمام امورها به تفکیک»؛ یک فایل فشرده با یک فایل Excel برای هر اداره بهره برداری (همه ی تاریخ های بازه در همان فایل، فقط شیت ایستگاه های ثبت شده)', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.147', d:'2.2.38', items:[{adm:'قفل کاربران غیرادمین: بعد از ورود فقط صفحه ی «سامانه در حال بروزرسانی است. لطفاً بعداً مراجعه کنید.» نمایش داده می شود (برای باز کردن دوباره: LOCK_NONADMIN = false)', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.146', d:'2.2.37', items:[{adm:'Report: فهرست فرم های ثبت شده ماهیانه شد (منوی کشویی ماه، پیش فرض ماه جاری)؛ تعداد سرویس ها و سمت های تکمیل نشده بر اساس ماه انتخاب شده و کنار «تکمیل نشده» دکمه ی (مشاهده) که سمت های ناقص را در پنجره ی کوچک قرمز نشان می دهد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.145', d:'2.2.36', items:[{adm:'Report: سرویس ها دو سمته حساب می شوند (تعداد سرویس = خط هایی که فرم PLC هر دو سمت دارند، سمت های ناقص جدا نوشته می شوند)؛ هنگام ذخیره ی فرم ها بر اساس تاریخ و Excel هر رکورد، پیام «سمت تکمیل نشده» با فهرست سمت ها و فرم های ثبت نشده؛ بعد از ثبت فرم دستگاه اگر LMU همان خط قبلا ثبت شده بود پرسیده می شود دوباره لازم است یا نه.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
