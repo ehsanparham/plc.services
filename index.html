@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.9.148">
-<meta name="app-display-version" content="2.2.39">
+<meta name="app-version" content="1.9.149">
+<meta name="app-display-version" content="2.2.40">
 <style>html,body{background:#dbe8f7}body{margin:0}
 /* notifications: rise from the bottom to the middle of the screen, stay 3 seconds; green = done, red = error / warning */
 body .toast{position:fixed !important;top:50% !important;bottom:auto !important;left:50% !important;right:auto !important;margin:0 !important;width:max-content;max-width:88vw !important;text-align:center;line-height:1.8;z-index:100050 !important;opacity:0 !important;pointer-events:none;transform:translate(-50%, 60vh) !important;transition:transform .55s cubic-bezier(.18,.9,.28,1.08),opacity .35s !important;font-size:18px !important}
@@ -1088,7 +1088,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
   <div class="err" id="lgErr"></div>
   <button class="btn go" type="submit">ورود</button>
   </div>
-</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.39</i></span></div></section>
+</form><div class="copy"><span dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.40</i></span></div></section>
 
 <section class="screen" id="vLock"><div class="lockbox"><img class="logo" data-logo alt="شرکت تعمیرات نیروی برق فارس"><div class="login-co">شرکت تعمیرات نیروی برق فارس</div><p class="lockmsg">سامانه در حال بروزرسانی است.<br>لطفاً بعداً مراجعه کنید.</p><button type="button" class="lockout" id="lockOut">خروج</button></div></section>
 <section class="screen" id="vInfo"><div class="welcome" id="welcome"><i>✓</i><span id="welcomeTxt"></span></div><form class="card" id="infoForm" autocomplete="off">
@@ -1116,7 +1116,7 @@ body[data-theme="dark"] .devimg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0
 <main class="desk" id="desk"><div class="holder" id="holder"><div class="stage" id="stage"></div></div>
 <div class="savewrap"><button class="btn primary arch" id="btnArchive">🗂 ثبت در بایگانی</button><button class="btn primary" id="btnSave">⬇ ذخیره فایل Excel</button></div>
 <div class="savewrap sw2"><button class="btn primary arch" id="btnImg">🖼 نمایش تصویر خروجی</button></div>
-<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.39</i></div></main>
+<div class="credit" dir="ltr">Designed &amp; Developed by <b>Ehsan Parham</b><br><i style="font-style:normal;font-size:12.5px;font-weight:400">All Rights Reserved © 2026 | Version 2.2.40</i></div></main>
 <div id="updBar"><div class="ubox"><b>🔔 نسخه ی جدید برنامه آماده است</b><p id="updTxt"></p><div class="ub"><button class="go" id="updGo">بروزرسانی</button><button class="lt" id="updLater">بعداً</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
@@ -2035,6 +2035,16 @@ function renderModern(){
 
 
 function relayoutDimat(stage){
+  function hid(e){   // phones only: reference cells are hidden in the app; the Excel file is not touched
+    var t = e.textContent.replace(/\s+/g, ' ').trim();
+    if (/^(Put test load switch in terminal position|signal|Nominal|Freq\. \(HZ\)|level \(db\)|pilot|signaling|FC±180|FC±120|14|17|7\.8|10\.8|Frequency|800|Whole Band)$/.test(t) || /^(HF Output Levels|Nominal Out Put|ZOPC - BB1|ZBBA\.14)/.test(t)){ e.style.display = 'none'; return true; }
+    return false;
+  }
+  function hidR(e){   // phones only: Receive reference cells (Measurement Point, Channel 1/2, fixed -6 / 7 values)
+    var t = e.textContent.replace(/\s+/g, ' ').trim();
+    if (/^(Measurement Point|Channel 1|Channel 2|-6|7)$/.test(t)){ e.style.display = 'none'; return true; }
+    return false;
+  }
   var phone = window.innerWidth <= 760;
   function ga(e){ var m = /(\d+)\s*\/\s*(\d+)\s*\/\s*span\s*(\d+)\s*\/\s*(\d+)/.exec(e.style.gridArea || ''); return m ? [+m[1], +m[2], +m[3], +m[4]] : null; }
   function sa(e, r, c, rs, ce){ e.style.gridArea = r + ' / ' + c + ' / span ' + rs + ' / ' + ce; }
@@ -2044,23 +2054,24 @@ function relayoutDimat(stage){
       kids.forEach(function(e){ var a = ga(e); if (!a) return;
         if (/mlf/.test(e.className) && /^(Test inspector|Date|Signature)/i.test(e.textContent.trim())){
           var k = /Test inspector/i.test(e.textContent) ? 0 : /Date/i.test(e.textContent) ? 1 : 2;
-          if (phone){ if (k === 0) sa(e, 4, 1, 1, 6); else if (k === 1) sa(e, 5, 1, 1, 3); else sa(e, 5, 3, 1, 6); }
+          if (phone){ if (k === 0) sa(e, 3, 1, 1, 6); else if (k === 1) sa(e, 4, 1, 1, 3); else sa(e, 4, 3, 1, 6); }
           else { sa(e, a[0], [1,5,9][k], 1, [5,9,13][k]); }
-        } else if (phone){ var cm = {1:1,3:2,6:3,9:4,11:5}, em = {3:2,6:3,9:4,11:5,13:6}; sa(e, a[0], cm[a[1]] || 1, a[2], em[a[3]] || 6); }
+        } else if (phone){ if (hid(e) || hidR(e)) return; if (a[1] === 1) sa(e, a[0], 1, a[2], 2); else sa(e, a[0] - 1, 2, a[2], 6); }
       });
       if (phone){ sc.classList.add('dimt','nofit'); g.classList.add('dimT3'); }
     } else if (phone && /3\.RECEIVE/.test(tx)){
       var cm = {1:1,3:2,6:3,9:4,11:5}, em = {3:2,6:3,9:4,11:5,13:6};
       kids.forEach(function(e){ var a = ga(e); if (!a) return; var r = a[0], c = a[1], rs = a[2], ce = a[3];
+        if (hid(e) || hidR(e)) return;
         if (r === 1) sa(e, 1, 1, 1, 6);
-        else if (r === 2){ if (c === 1) sa(e, 2, 1, 2, 2); else if (c === 3) sa(e, 2, 2, 1, 4); else sa(e, 2, 4, 1, 6); }
-        else if (r === 3) sa(e, 3, cm[c], 1, em[ce]);
-        else if (r === 5){ if (c === 11) sa(e, 4, 5, 1, 6); else sa(e, 4, cm[c], 2, em[ce]); }
-        else if (r === 6) sa(e, 5, 5, 1, 6);
+        else if (r === 2) sa(e, 2, 1, 1, 2);
+        else if (r === 3) sa(e, 2, 2, 1, 6);
+        else if (r === 5) sa(e, 3, 1, 1, 2);
+        else if (r === 6) sa(e, 3, 2, 1, 6);
       });
       sc.classList.add('dimt','nofit'); g.classList.add('dimT3');
     } else if (/1\.TRANSMIT/.test(tx)){
-      kids.forEach(function(e){ var a = ga(e); if (!a) return; var r = a[0], c = a[1], rs = a[2], ce = a[3], t = e.textContent.trim();
+      kids.forEach(function(e){ var a = ga(e); if (!a) return; if (phone && hid(e)) return; var r = a[0], c = a[1], rs = a[2], ce = a[3], t = e.textContent.trim();
         if (c === 1 && ce === 13){ sa(e, r, 1, 1, phone ? 7 : 11); return; }
         if (c <= 6){
           if (/^(%\s*Modulation|injection point|Channel [12])$/i.test(t) || (c === 2 && (r === 7 || r === 9))){ e.style.display = 'none'; return; }
@@ -2084,10 +2095,24 @@ function relayoutDimat(stage){
         }
       });
       if (phone){
-        [['pilot', 11], ['signaling', 14]].forEach(function(q){ var d = document.createElement('div'); d.className = 'mchip dimadd'; d.textContent = q[0]; sa(d, q[1], 1, 1, 7); g.appendChild(d); });
+        [['Pilot', 11], ['Signaling', 14]].forEach(function(q){ var d = document.createElement('div'); d.className = 'mchip dimadd'; d.textContent = q[0]; sa(d, q[1], 1, 1, 7); g.appendChild(d); });
+        Array.prototype.forEach.call(g.children, function(e){ if (e.style.display === 'none') return; var a = ga(e); if (a) sa(e, a[0] >= 16 ? a[0] - 8 : a[0] >= 13 ? a[0] - 7 : a[0] >= 8 ? a[0] - 6 : a[0], a[1], a[2], a[3]); });
         sc.classList.add('dimt','nofit'); g.classList.add('dimT1');
       } else g.style.gridTemplateColumns = '1.3fr 1fr 1fr .25fr repeat(6,minmax(0,1fr))';
     }
+  });
+  dimatRelabel(stage);
+}
+
+function dimatRelabel(stage){   // DiMAT form wording on screen only (the Excel file and its picture keep the original wording)
+  var M = {'Application:': 'Usage:', 'IP Address:': 'Line No:', 'Serial number:': 'Serial Number:'};
+  var rx = Array.prototype.filter.call(stage.querySelectorAll('.mtitle .mt, .mt'), function(t){ return /3\.RECEIVE LEVELS/.test(t.textContent); })[0];
+  Array.prototype.forEach.call(stage.querySelectorAll('.mt'), function(t){
+    var x = t.textContent.trim(); if (!x) return;
+    if (M[x]){ t.textContent = M[x]; return; }
+    var inRx = rx && t !== rx && (rx.compareDocumentPosition(t) & 4);
+    if (inRx){ if (x === 'VFT') t.textContent = 'Pilot'; else if (x === 'Teleprotection') t.textContent = 'Signaling'; }
+    else if (x === 'pilot') t.textContent = 'Pilot'; else if (x === 'signaling') t.textContent = 'Signaling';
   });
 }
 
@@ -6316,6 +6341,7 @@ window.__app = {state: state, SHEETS: SHEETS, render: render, sha256: sha256, US
 (function(){
   // NEWEST FIRST. Add one entry for every new version: {v:'x.y.z', items:['...', '...']}
   var CHANGELOG = [
+    {v:'1.9.149', d:'2.2.40', items:[{adm:'فرم DiMAT: Application به Usage، IP Address به Line No، Serial number به Serial Number؛ در Receive Levels واژه ی VFT به Pilot و Teleprotection به Signaling؛ در Transmit Levels واژه های pilot و signaling با حرف بزرگ (خروجی Excel بدون تغییر)؛ فقط در موبایل چند ردیف مرجع Transmit/Receive از صفحه برداشته شد', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.148', d:'2.2.39', items:[{adm:'بایگانی برداشت اطلاعات، ذخیره ی Excel بازه ی زمانی: گزینه ی «ذخیره ی فایل Excel» شد «ذخیره اکسل تمام امورها به تفکیک»؛ یک فایل فشرده با یک فایل Excel برای هر اداره بهره برداری (همه ی تاریخ های بازه در همان فایل، فقط شیت ایستگاه های ثبت شده)', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.147', d:'2.2.38', items:[{adm:'قفل کاربران غیرادمین: بعد از ورود فقط صفحه ی «سامانه در حال بروزرسانی است. لطفاً بعداً مراجعه کنید.» نمایش داده می شود (برای باز کردن دوباره: LOCK_NONADMIN = false)', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
     {v:'1.9.146', d:'2.2.37', items:[{adm:'Report: فهرست فرم های ثبت شده ماهیانه شد (منوی کشویی ماه، پیش فرض ماه جاری)؛ تعداد سرویس ها و سمت های تکمیل نشده بر اساس ماه انتخاب شده و کنار «تکمیل نشده» دکمه ی (مشاهده) که سمت های ناقص را در پنجره ی کوچک قرمز نشان می دهد.', usr:'برخی از اطلاعات سامانه بروز شد.'}]},
